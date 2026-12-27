@@ -7,11 +7,13 @@ node_modules/
 # Generated explainer videos (upload to YouTube, keep scripts in git)
 videos/*.mp4
 
-# YouTube Data API OAuth credentials & tokens (never commit)
+# YouTube Data API & Analytics/Search Console OAuth credentials & tokens (never commit)
 scripts/client_secrets.json
 scripts/youtube_token.json
+scripts/analytics_token.json
 *client_secrets*.json
 *youtube_token*.json
+*analytics_token*.json
 .env
 .env.*
 *.pem
