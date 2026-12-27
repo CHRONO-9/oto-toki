@@ -15,9 +15,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import socket
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+
+# Windows + httplib2 で IPv6 接続がタイムアウトするのを防ぐため IPv4 を使用
+_orig_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    return _orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+
+
+socket.getaddrinfo = _ipv4_getaddrinfo
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
