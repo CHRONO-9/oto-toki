@@ -30,7 +30,7 @@ window.OTOTOKI_LEADSHEETS = [
     "theory": "ハ長調・4/4拍子・8小節という極めて簡潔な二部形式（4小節＋4小節）で構成され、音楽学習の入門教材として理想的な完成度を備えています。メロディは第7音（シ）を省いた六音音階を基調とし、冒頭2小節で同じリズム動機を反復しつつ終止音をラからドへ引き上げることで自然な高揚感を生みます。前半はトニック（C）からサブドミナント（F）を経てドミナント（G7）の半終止へ進み、後半はAm–F–C–G7–Cと機能和声の基本構造を網羅。譜読み・コード付け・移調練習の最初の一曲として最適です。",
     "solfege_xml": "scores/leadsheets_solfege/001_haru_ga_kita.musicxml",
     "solfege_pdf": "scores/leadsheets_solfege/pdf/001_haru_ga_kita.pdf",
-    "vocal_audio": "audio/solfege/001_haru_ga_kita.wav"
+    "vocal_audio": "audio/solfege/001_haru_ga_kita.mp3"
   },
   {
     "id": "002_haru_no_ogawa",
@@ -43,7 +43,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1947没・作曲1941没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 16,
     "scale": "第4音（ファ）を省いた長音階",
     "chords": [
@@ -61,7 +61,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（大正元年）発行の『尋常小学唱歌』第四学年用に収められた文部省唱歌です。高野辰之が東京・代々木付近を流れていた河骨川（こうほねがわ）の情景を詞にし、岡野貞一が作曲しました。のちの改訂で口語表現へ整えられつつも、自然のささやきを音に写した傑作として世代を超えて歌い継がれています。",
     "theory": "ハ長調・4/4拍子・16小節の整った構造を持ち、第4音（ファ）を省いた澄んだ長音階が小川の軽やかな流れを描写します。8分音符を交えた跳ねすぎない付点・順次進行の反復が心地よい推進力を生み、メロディ自体がコードトーン（CとFのアルペジオ要素）を美しくなぞっているため、聴音やコード聴き取りの訓練に最適です。前半8小節でトニックとサブドミナントの柔らかな往復を味わい、後半で高音域へ展開して完全終止へ導く設計は、作曲における「A–A'–B–A'」形式の模範と言えます。",
     "solfege_xml": "scores/leadsheets_solfege/002_haru_no_ogawa.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/002_haru_no_ogawa.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/002_haru_no_ogawa.pdf",
+    "vocal_audio": "audio/solfege/002_haru_no_ogawa.mp3"
   },
   {
     "id": "003_oborozukiyo",
@@ -74,7 +75,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1947没・作曲1941没（PD確定）",
     "key": "D",
     "time": "3/4",
-    "tempo": 120,
+    "tempo": 84,
     "measures": 16,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -92,7 +93,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1914年（大正3年）の『尋常小学唱歌』第六学年用に発表された文部省唱歌です。高野辰之が故郷・長野県飯山市の菜の花畑と春の夕月を詠み、岡野貞一が作曲しました。高学年向けの教材として、日本の叙情美と西洋の三拍子・和声感を融合させた高度な芸術性が高く評価されています。",
     "theory": "ニ長調（♯2つ）・3/4拍子・16小節のワルツ形式です。第7音を省いた六音音階的な柔らかな響きを持ちながら、3拍子の揺らぎの中に8分音符の装飾的な順次進行を織り込むことで、春の霞のような叙情性を表現しています。和声はD–A7–Gの主要三和音を中心に、小節ごとの明確な機能交代（T–D–T–S–T–D–T）で構成されており、3拍子伴奏のボイシングやベースライン作り、さらにはリハーモナイズ（代理和音の導入）を学ぶうえで極めて洗練された題材です。",
     "solfege_xml": "scores/leadsheets_solfege/003_oborozukiyo.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/003_oborozukiyo.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/003_oborozukiyo.pdf",
+    "vocal_audio": "audio/solfege/003_oborozukiyo.mp3"
   },
   {
     "id": "004_koinobori",
@@ -105,7 +107,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1913年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 104,
     "measures": 16,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -123,7 +125,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1913年（大正2年）発行の『尋常小学唱歌』第五学年用に収録された文部省唱歌です。「甍（いらか）の波と雲の波」という格調高い文語調の歌詞で、端午の節句に大空を泳ぐ鯉のぼりの雄大さを描いています。作詞・作曲者は公式には無記名ですが、文部省の編纂委員会によって音楽的完成度を追求して作られました。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・16小節。第7音を省いた六音音階を軸に、完全4度・5度の力強い跳躍と伸びやかな長音を組み合わせることで、大空を泳ぐスケール感を表現しています。和声進行はF–C7の明快な軸にサブドミナント代理のGm7（ii7）が加わり、「ii7–V7–I」の自然なツーファイブ終止を体感できます。メロディのフレーズ長が4小節単位で整っているため、呼吸法やフレージング、管楽器・声楽のレガート表現の学習にも非常に適しています。",
     "solfege_xml": "scores/leadsheets_solfege/004_koinobori.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/004_koinobori.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/004_koinobori.pdf",
+    "vocal_audio": "audio/solfege/004_koinobori.mp3"
   },
   {
     "id": "005_chatsumi",
@@ -154,7 +157,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（明治45年）の『尋常小学唱歌』第三学年用に発表された文部省唱歌です。立春から数えて八十八夜の新茶の季節、茶畑に響く手拍子や掛け声を情景豊かに描いています。日本の伝統的な労働歌の軽快さを学校音楽へ昇華させた名作として、手遊び歌としても広く親しまれています。",
     "theory": "ト長調（♯1つ）・4/4拍子・16小節。ファとシを完全に省いた純粋な「ヨナ抜き長音階（長五音音階：G–A–B–D–E）」で構成されており、日本唱歌の旋律美学を学ぶ教科書的存在です。半音階（ファ・シ）を含まないためどの音を重ねても濁りにくく、GとD7のシンプルな2コードだけでも成立する強固な旋律構造を持ちます。ペンタトニックスケールによるアドリブ導入や、リズムのノリを掴む練習曲として抜群の学習効果があります。",
     "solfege_xml": "scores/leadsheets_solfege/005_chatsumi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/005_chatsumi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/005_chatsumi.pdf",
+    "vocal_audio": "audio/solfege/005_chatsumi.mp3"
   },
   {
     "id": "006_natsu_wa_kinu",
@@ -185,7 +189,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1896年（明治29年）刊行の『新編教育唱歌集』で発表された明治唱歌の名作です。作詞は歌人・国文学者の佐佐木信綱、作曲は東京音楽学校教授の小山作之助。卯の花やホトトギス、五月雨など日本の初夏の風物を雅な言葉で織り込み、西洋音楽の様式と和歌的感性を結びつけた初期唱歌の金字塔です。",
     "theory": "ハ長調・4/4拍子・8小節の凝縮された構成です。第7音を省いた六音音階を用い、冒頭の弱起（アウフタクト）から付点リズムで軽やかに踏み出す旋律設計が特徴的です。わずかな小節数の中でC–F–C–G7–Cとトニック・サブドミナント・ドミナントが過不足なく機能し、付点4分音符＋8分音符の均整の取れたリズムが言葉の抑揚と見事に合致しています。短い尺で弱起と付点リズム、基本カデンツを一度に学べる優れた教材です。",
     "solfege_xml": "scores/leadsheets_solfege/006_natsu_wa_kinu.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/006_natsu_wa_kinu.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/006_natsu_wa_kinu.pdf",
+    "vocal_audio": "audio/solfege/006_natsu_wa_kinu.mp3"
   },
   {
     "id": "007_umi_matsubara",
@@ -198,7 +203,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1913年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 105,
+    "tempo": 96,
     "measures": 33,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -216,7 +221,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1913年（大正2年）の『尋常小学唱歌』第五学年用に収められた文部省唱歌です。「松原遠く消ゆるところ」の歌い出しで知られ、穏やかな磯辺と沖合の白帆、かもめの飛ぶ情景を格調高く詠んでいます。日本の海岸風景を西洋の三拍子系・抒情旋律で描いた高学年向けの代表的教材です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子で展開される伸びやかな七音の長音階（メジャースケール）作品です。ヨナ抜きにとどまらず第4音・第7音（B♭・E）を丁寧に経過音・導音として活用しており、西洋機能和声の緊張と解決を自然に耳で覚えることができます。F–C7の軸にGm7（ii7）を挟む滑らかな和声進行がメロディの起伏を支え、ロングトーンと順次進行の対比から、メロディの抑揚（クレッシェンド／デクレッシェンド）設計を学ぶのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/007_umi_matsubara.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/007_umi_matsubara.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/007_umi_matsubara.pdf",
+    "vocal_audio": "audio/solfege/007_umi_matsubara.mp3"
   },
   {
     "id": "008_ware_wa_umi_no_ko",
@@ -229,7 +235,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1910年文部省公表（PD確定）",
     "key": "Eb",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -247,7 +253,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1910年（明治43年）の『尋常小学読本唱歌』で初出し、『尋常小学唱歌』第六学年用にも採録された文部省唱歌です。海辺に育つ少年のたくましさと海洋への憧れを力強く歌い上げ、明治後期の国民的愛唱歌となりました。格調高い文語と雄大な旋律が一体となった名曲です。",
     "theory": "変ホ長調（♭3つ）・4/4拍子・16小節。七音の長音階をフルに使い、分散和音（E♭のアルペジオ）で堂々と立ち上がる冒頭動機が圧倒的な存在感を放ちます。和声はE♭–B♭7の力強い主軸に加え、平行短調のCm（vi）を織り込むことでドラマチックな陰影を生み出しています。フラット3つの調号読譜の練習になるだけでなく、アルペジオ主体の力強いメロディ構築や、付点リズムによる行進曲的な推進力を学ぶ理想的なスコアです。",
     "solfege_xml": "scores/leadsheets_solfege/008_ware_wa_umi_no_ko.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/008_ware_wa_umi_no_ko.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/008_ware_wa_umi_no_ko.pdf",
+    "vocal_audio": "audio/solfege/008_ware_wa_umi_no_ko.mp3"
   },
   {
     "id": "009_fuji_no_yama",
@@ -260,7 +267,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1933没・1910年公表（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 92,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -278,7 +285,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1910年（明治43年）の『尋常小学読本唱歌』および翌年の『尋常小学唱歌』第二学年用に収録された文部省唱歌です。作詞は児童文学者の巌谷小波。「あたまを雲の上に出し」という視覚的で壮大な比喩により、日本一の霊峰・富士山の威容を子どもにも分かりやすく伝えています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・16小節。七音の長音階を用い、冒頭で主音から段階的に音高を押し上げながら、山の稜線を描くような見事なアーチ型メロディ（音型描写）を形成しています。D–A7の明快なやり取りからサブドミナントGで頂点を作る王道構成は、音楽における「クライマックスの作り方」を直感的に理解させてくれます。シャープ2つの調号と基本的なカデンツ、音域の広がりを無理なく学べる洗練された一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/009_fuji_no_yama.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/009_fuji_no_yama.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/009_fuji_no_yama.pdf",
+    "vocal_audio": "audio/solfege/009_fuji_no_yama.mp3"
   },
   {
     "id": "010_momiji",
@@ -309,7 +317,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第二学年用で発表された文部省唱歌です。作詞・高野辰之、作曲・岡野貞一。高野が信越本線の車窓から見た碓氷峠の紅葉に着想を得て作詞したと伝えられます。二部輪唱（カノン）としても歌えるよう巧みに設計された教育音楽の傑作です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・16小節。七音の長音階による流れるような順次進行が特徴で、実はカノン（輪唱）として重ねても美しい3度・6度の協和音程が生まれるよう厳密な対位法的配慮がなされています。FとC7を軸としたシンプルな和声基盤の上に、細やかな8分音符の動きが乗ることで、錦を織るような秋の色彩感を表現。単旋律の美しさだけでなく、ポリフォニー（対位法）やハーモニーの仕組みを学ぶ最良の教材です。",
     "solfege_xml": "scores/leadsheets_solfege/010_momiji.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/010_momiji.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/010_momiji.pdf",
+    "vocal_audio": "audio/solfege/010_momiji.mp3"
   },
   {
     "id": "011_mushi_no_koe",
@@ -322,7 +331,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1910年文部省公表（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 10,
     "scale": "第4音（ファ）を省いた長音階",
     "chords": [
@@ -340,7 +349,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1910年（明治43年）の『尋常小学読本唱歌』および『尋常小学唱歌』第三学年用に収められた文部省唱歌です。マツムシ、スズムシ、コオロギなど秋の虫の鳴き声を擬音語（チンチロリン、リンリン等）でリズミカルに織り込み、日本の季節感と音の楽しさを伝える名曲です。",
     "theory": "ハ長調・4/4拍子・10小節。第4音（ファ）を省いた澄んだ長音階で構成され、同音連打と軽快な8分音符のリズムが虫の鳴き声を鮮やかに模写しています。和声はC–F–G7の主要三和音だけで完結し、メロディの跳躍が自然で歌いやすいため、初学者がコード伴奏を付けながらリズム感を養うのに最適です。言葉のアクセント（擬音）と音楽のリズムを同期させる作曲技法のお手本でもあります。",
     "solfege_xml": "scores/leadsheets_solfege/011_mushi_no_koe.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/011_mushi_no_koe.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/011_mushi_no_koe.pdf",
+    "vocal_audio": "audio/solfege/011_mushi_no_koe.mp3"
   },
   {
     "id": "012_muramatsuri",
@@ -353,7 +363,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1912年文部省公表（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 116,
     "measures": 8,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -371,7 +381,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（明治45年）の『尋常小学唱歌』第三学年用に収録された文部省唱歌です。鎮守の社の秋祭りをテーマに、「どんどんひゃらら」という太鼓と笛の囃子を取り入れ、村の賑わいと感謝の心を生き生きと描いています。明治の農村文化を音で伝える貴重な文化遺産でもあります。",
     "theory": "ニ長調（♯2つ）・4/4拍子・8小節。第7音を省いた六音音階を基調に、跳ねるようなリズムと掛け声的な反復動機が祭りの躍動感を生みます。8小節というコンパクトな枠組みの中でD–G–A7–Dの主要三和音がリズミカルに循環し、メロディ自体が打楽器的なビート感を持っています。2拍・4拍のアクセント意識や、少ない小節数で強い印象を残すモチーフ設計の学習に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/012_muramatsuri.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/012_muramatsuri.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/012_muramatsuri.pdf",
+    "vocal_audio": "audio/solfege/012_muramatsuri.mp3"
   },
   {
     "id": "013_kakashi",
@@ -384,7 +395,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 104,
     "measures": 16,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -402,7 +413,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第二学年用で発表された文部省唱歌です。山田の中に一本足で立つ案山子のユーモラスな姿を、親しみやすい語り口で歌っています。観察眼と遊び心を育む低学年向け教材として、長く愛されてきました。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・16小節。第7音を省いた六音音階をベースに、軽やかなリズムと反復フレーズで物語を語るように進みます。F–Gm7–C7–Fとサブドミナント代理のii7を自然に含む和声進行は、単調になりがちな童謡進行に洗練された彩りを加えています。リズムの刻み方と「I–ii7–V7–I」の定番進行を体で覚えるための格好の練習曲です。",
     "solfege_xml": "scores/leadsheets_solfege/013_kakashi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/013_kakashi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/013_kakashi.pdf",
+    "vocal_audio": "audio/solfege/013_kakashi.mp3"
   },
   {
     "id": "014_mura_no_kajiya",
@@ -415,7 +427,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1912年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 8,
     "scale": "第4音（ファ）を省いた長音階",
     "chords": [
@@ -433,7 +445,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（大正元年）の『尋常小学唱歌』第四学年用に収められた文部省唱歌です。早朝から火花を散らして鉄を打つ鍛冶屋の勤勉な姿を、力強いリズムと語彙で描いています。働く人々の尊さを子どもたちに伝える生活唱歌の代表作です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。第4音を省いた明快な長音階を用い、規則正しい4分音符と8分音符の連打が、槌で鉄を打つ力強いビートを象徴しています。和声はFとC7の潔い交代を基本とし、強拍にコードトーンが的確に配置されているため、リズムキープとコードチェンジのタイミングを掴む実践練習に非常に適しています。",
     "solfege_xml": "scores/leadsheets_solfege/014_mura_no_kajiya.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/014_mura_no_kajiya.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/014_mura_no_kajiya.pdf",
+    "vocal_audio": "audio/solfege/014_mura_no_kajiya.mp3"
   },
   {
     "id": "015_makiba_no_asa",
@@ -464,7 +477,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1932年（昭和7年）の『新訂尋常小学唱歌』第四学年用に収録された文部省唱歌です。作詞はジャーナリストの杉村楚人冠、作曲は船橋栄吉。霧に包まれた朝の牧場から子牛の鳴き声や鈴の音が響く爽やかな情景を描き、昭和期の唱歌教育を代表する名曲となりました。",
     "theory": "ハ長調・4/4拍子・20小節。七音の長音階を伸びやかに使い、広い音域と起伏に富んだフレージングで朝の解放感を表現しています。C–G7–Fの基本和声の枠組みの中で、前半の静かな導入から後半の広がりへと展開する構成力は見事です。長めのフレーズ（20小節）を通してブレスの位置やダイナミクスを計画する、表現力向上の教材として優れています。",
     "solfege_xml": "scores/leadsheets_solfege/015_makiba_no_asa.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/015_makiba_no_asa.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/015_makiba_no_asa.pdf",
+    "vocal_audio": "audio/solfege/015_makiba_no_asa.mp3"
   },
   {
     "id": "016_fuyugeshiki",
@@ -495,7 +509,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1913年（大正2年）の『尋常小学唱歌』第五学年用に発表された文部省唱歌です。早朝の港の霧、日中の小春日和、夕暮れの麦畑と、冬の1日の移ろいを三番構成の繊細な文語詩で描き出した芸術性の高い唱歌です。",
     "theory": "ト長調（♯1つ）・3/4拍子・16小節。七音の長音階による流麗な三拍子旋律に、和声面ではG–E7–Am7–D7–Gというセカンダリードミナント（V7/ii）を含む洗練された循環進行が美しく適合します。単なる三和音を超えた「VI7→ii7→V7→I」のジャズやポップスにも直結するコード進行を、美しい日本の唱歌を通して学べる貴重な一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/016_fuyugeshiki.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/016_fuyugeshiki.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/016_fuyugeshiki.pdf",
+    "vocal_audio": "audio/solfege/016_fuyugeshiki.mp3"
   },
   {
     "id": "017_fuyu_no_yoru",
@@ -508,7 +523,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1912年文部省公表（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 70,
+    "tempo": 76,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -526,7 +541,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（明治45年）の『尋常小学唱歌』第三学年用に収められた文部省唱歌です。囲炉裏の火を囲みながら母が着物を縫い、父が縄をない、昔の話を聞くという、明治時代の日本の温かい家庭の団らんを静かに描いた名作です。",
     "theory": "ト長調（♯1つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）で紡がれた温かみのある旋律が特徴です。Gから平行短調のEm（vi）へ寄り添う和声進行（G–Em–D7–G）が、冬の夜のしんみりとした温もりを巧みに演出しています。メジャーとマイナーの代理関係（Iとvi）の響きの違いを耳で体感するのに最適な教材です。",
     "solfege_xml": "scores/leadsheets_solfege/017_fuyu_no_yoru.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/017_fuyu_no_yoru.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/017_fuyu_no_yoru.pdf",
+    "vocal_audio": "audio/solfege/017_fuyu_no_yoru.mp3"
   },
   {
     "id": "018_furusato",
@@ -539,7 +555,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1947没・作曲1941没（PD確定）",
     "key": "G",
     "time": "3/4",
-    "tempo": 100,
+    "tempo": 86,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -557,7 +573,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1914年（大正3年）の『尋常小学唱歌』第六学年用で発表された、日本を代表する文部省唱歌です。作詞・高野辰之、作曲・岡野貞一。離れて暮らす故郷の山川や父母・友への想いを普遍的な言葉で綴り、世代や国境を超えて歌い継がれています。",
     "theory": "ト長調（♯1つ）・3/4拍子・16小節。七音の長音階を用い、冒頭の同音連打「ソ・ソ・ソ」から順次上行して頂点（高いミ）へ到達し、穏やかに解決する旋律線は完璧な黄金比を描きます。和声もG–Am7–D7–Gと機能和声の王道を歩み、3拍子の重心の置き方、フレーズの頂点設計、さらにはジャズ風リハーモナイズまであらゆる音楽理論学習の基準となる名曲です。",
     "solfege_xml": "scores/leadsheets_solfege/018_furusato.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/018_furusato.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/018_furusato.pdf",
+    "vocal_audio": "audio/solfege/018_furusato.mp3"
   },
   {
     "id": "019_momotaro",
@@ -570,7 +587,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作曲1941没・1911年公表（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 116,
     "measures": 12,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -588,7 +605,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収録された文部省唱歌です。作曲は岡野貞一。昔話『桃太郎』の軽快な掛け合いを歌にし、入学間もない子どもたちが楽しく拍子や音程に親しめるよう作られた入門教材の傑作です。",
     "theory": "ニ長調（♯2つ）・4/4拍子・12小節。ヨナ抜き長音階（長五音音階）の明るい響きと、付点リズムを含む弾むような動機が特徴です。D–A7の明快な骨格にEm7（ii7）が加わり、12小節という三部的な構成の中で起承転結を鮮やかに描きます。リズムの跳ね感とシャープ2つの調号、ペンタトニックの歌いやすさを楽しく学べる一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/019_momotaro.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/019_momotaro.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/019_momotaro.pdf",
+    "vocal_audio": "audio/solfege/019_momotaro.mp3"
   },
   {
     "id": "020_urashima_taro",
@@ -601,7 +619,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 100,
     "measures": 8,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -619,7 +637,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第二学年用に発表された文部省唱歌です。亀を助けて竜宮城へ招かれる『浦島太郎』の物語を、親しみやすい節回しで全6番にわたって歌い上げます。物語唱歌の定番として広く知られています。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。第7音を省いた六音音階を基調に、均等な音価と分かりやすい反復構造で物語を淀みなく伝えます。FとC7の2コード（トニックとドミナント）の明確な往復だけで音楽が成立しており、和声の最も基本的な「緊張（V7）と解決（I）」の感覚を掴むための入門教材として最適です。",
     "solfege_xml": "scores/leadsheets_solfege/020_urashima_taro.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/020_urashima_taro.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/020_urashima_taro.pdf",
+    "vocal_audio": "audio/solfege/020_urashima_taro.mp3"
   },
   {
     "id": "021_ushiwakamaru",
@@ -632,7 +651,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -650,7 +669,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収録された文部省唱歌です。京の五条の橋で弁慶の薙刀をひらりとかわす牛若丸の軽業を、生き生きとした短い言葉と躍動的なメロディで描いています。",
     "theory": "ト長調（♯1つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）の明快な旋律に、G–C–G–Am7–D7–Gという機能和声のフルコース（T–S–T–ii7–D–T）が8小節の中に美しく収まっています。軽快な8分音符の動きと跳躍音程が牛若丸の俊敏さを表現しており、短い尺で基本コード進行とアーティキュレーションを学ぶのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/021_ushiwakamaru.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/021_ushiwakamaru.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/021_ushiwakamaru.pdf",
+    "vocal_audio": "audio/solfege/021_ushiwakamaru.mp3"
   },
   {
     "id": "022_hanasaka_jijii",
@@ -663,7 +683,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1922没・作曲1943没（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -681,7 +701,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1901年（明治34年）の『幼年唱歌』で発表され、のち『尋常小学唱歌』第一学年用にも採録された明治童謡・唱歌の名作です。作詞・石原和三郎、作曲・田村虎蔵。言文一致（口語体）を唱歌に導入し、子どもたちから絶大な支持を集めました。",
     "theory": "ト長調（♯1つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）による明朗な旋律と、G–C–D7–Gの主要三和音による揺るぎない和声設計が光ります。言葉のアクセントと強拍が完全に一致しているため、譜読みの初期段階でもリズムを直感的に捉えやすく、伴奏付けや移調練習の教材としても極めて優秀です。",
     "solfege_xml": "scores/leadsheets_solfege/022_hanasaka_jijii.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/022_hanasaka_jijii.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/022_hanasaka_jijii.pdf",
+    "vocal_audio": "audio/solfege/022_hanasaka_jijii.mp3"
   },
   {
     "id": "023_katatsumuri",
@@ -694,7 +715,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 92,
+    "tempo": 96,
     "measures": 6,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -711,7 +732,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用で発表された文部省唱歌です。「でんでんむしむし かたつむり」の親しみやすい呼びかけで、雨上がりの身近な生き物を観察する楽しさを歌った不朽の入門曲です。",
     "theory": "ニ長調（♯2つ）・4/4拍子・6小節という珍しい均整の取れた短縮形式です。第7音を省いた六音音階を用い、2小節ずつの3フレーズ構成（問いかけ→発展→解決）で簡潔に完結します。D–Em7–A7–Dとii7–V7–Iの進行が自然に組み込まれており、短いメロディの中でフレーズのまとまりと終止感を学ぶ好教材です。",
     "solfege_xml": "scores/leadsheets_solfege/023_katatsumuri.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/023_katatsumuri.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/023_katatsumuri.pdf",
+    "vocal_audio": "audio/solfege/023_katatsumuri.mp3"
   },
   {
     "id": "024_hinomaru",
@@ -724,7 +746,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1947没・作曲1941没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -742,7 +764,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用の巻頭を飾った文部省唱歌です。作詞・高野辰之、作曲・岡野貞一。白地に赤い日の丸の旗が風に翻る明快な視覚イメージを、シンプルかつ堂々としたメロディに託しています。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。純粋なヨナ抜き長音階（長五音音階）を用い、主和音Fの分散和音を中心に力強く構成されています。FとC7の潔い2コード交代により調性感が一点の曇りもなく確立されており、音程の安定（ド・ミ・ソの体感）と明確な拍節感を養う基礎トレーニングとして最適です。",
     "solfege_xml": "scores/leadsheets_solfege/024_hinomaru.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/024_hinomaru.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/024_hinomaru.pdf",
+    "vocal_audio": "audio/solfege/024_hinomaru.mp3"
   },
   {
     "id": "025_ike_no_koi",
@@ -755,7 +778,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 104,
     "measures": 12,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -773,7 +796,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収められた文部省唱歌です。池の鯉に麩（ふ）をやりながら呼びかける子どもの優しい眼差しを、明るく伸びやかな節回しで描いています。",
     "theory": "ト長調（♯1つ）・4/4拍子・12小節。第7音を省いた六音音階をベースに、波紋のように上下する滑らかな音型が水面の動きを連想させます。G–C–D7–G–Am7と主要三和音にii7を交えた無理のない進行で構成され、12小節の均整の取れたフレージングとト長調の譜読みを定着させるのに最適な練習曲です。",
     "solfege_xml": "scores/leadsheets_solfege/025_ike_no_koi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/025_ike_no_koi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/025_ike_no_koi.pdf",
+    "vocal_audio": "audio/solfege/025_ike_no_koi.mp3"
   },
   {
     "id": "026_asagao",
@@ -786,7 +810,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 96,
     "measures": 6,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -804,7 +828,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収録された文部省唱歌です。夏の朝早くに開く朝顔の花を子どもらしい素直な言葉で愛でる一曲で、自然観察と朝の生活習慣を結びつけた教育唱歌の典型です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・6小節の簡潔な構成です。ヨナ抜き長音階（長五音音階）によって濁りのない爽やかな響きを作り、FとB♭のトニック–サブドミナント往復（プラガル的色彩）が穏やかな朝の空気感を演出しています。短い6小節の中に明確な問いかけと収束があり、初学者の読譜・歌唱導入に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/026_asagao.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/026_asagao.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/026_asagao.pdf",
+    "vocal_audio": "audio/solfege/026_asagao.mp3"
   },
   {
     "id": "027_taue",
@@ -817,7 +842,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 104,
     "measures": 20,
     "scale": "第4音（ファ）を省いた長音階",
     "chords": [
@@ -835,7 +860,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第二学年用に発表された文部省唱歌です。初夏の水田に早苗を植える日本の伝統的な農作業を題材とし、自然と共生する暮らしのリズムを明るく歌い上げています。",
     "theory": "ハ長調・4/4拍子・20小節。第4音（ファ）を省いた伸びやかな長音階で構成され、CとG7を軸とした明快な拍節感が田植えの掛け声のような規則的リズムを支えます。20小節というゆとりある構成の中で反復と変化のバランスを学べ、安定したテンポキープの訓練にも適しています。",
     "solfege_xml": "scores/leadsheets_solfege/027_taue.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/027_taue.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/027_taue.pdf",
+    "vocal_audio": "audio/solfege/027_taue.mp3"
   },
   {
     "id": "028_aoba",
@@ -848,7 +874,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1912年文部省公表（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 96,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -866,7 +892,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（明治45年）の『尋常小学唱歌』第三学年用に収録された文部省唱歌です。新緑の季節に山野を覆う瑞々しい青葉の生命力を、格調高くも親しみやすい言葉で描いています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・16小節。七音の長音階を丁寧に用い、D–Em7–A7–D–Gという機能和声の王道進行（I–ii7–V7–I–IV）がメロディの広がりを支えています。経過音としての第4音・第7音の扱いが自然で、シャープ2つの長音階と基本コード進行を同時に身につけるのに理想的な教材です。",
     "solfege_xml": "scores/leadsheets_solfege/028_aoba.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/028_aoba.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/028_aoba.pdf",
+    "vocal_audio": "audio/solfege/028_aoba.mp3"
   },
   {
     "id": "029_tsuki",
@@ -879,7 +906,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 92,
     "measures": 6,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -896,7 +923,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収められた文部省唱歌です。「でたでた月が まあるいまあるい まんまるい」という愛らしい反復表現で、夜の満月を見上げる感動を伝えます。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・6小節。純粋なヨナ抜き長音階（長五音音階）を用い、F–B♭–F–C7–Fという主要三和音（T–S–T–D–T）の完全な機能循環をわずか6小節に凝縮しています。音域が狭く順次進行中心のため、幼児や楽器入門者が最初に和声の機能を耳で理解する教材として抜群の完成度を誇ります。",
     "solfege_xml": "scores/leadsheets_solfege/029_tsuki.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/029_tsuki.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/029_tsuki.pdf",
+    "vocal_audio": "audio/solfege/029_tsuki.mp3"
   },
   {
     "id": "030_oedo_nihonbashi",
@@ -909,7 +937,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "江戸時代伝承民謡（PD確定）",
     "key": "Gm",
     "time": "4/4",
-    "tempo": 133,
+    "tempo": 116,
     "measures": 16,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -927,7 +955,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代から東海道の起点・日本橋の賑わいを歌い継いできた東京都の代表的民謡・俗謡です。お行列の掛け声や宿場町の情景を軽快に織り込み、明治以降は童謡・唱歌としても広く親しまれました。",
     "theory": "ト短調（♭2つ）・4/4拍子・16小節。日本の伝統的な民謡旋法・自然的短音階を基調とし、Gm–E♭–Cm–Gmというモーダルな短調進行が粋で軽快な江戸の情緒を醸し出します。8分音符主体の歯切れよいアーティキュレーションと、西洋短調とは一味違う日本旋法のフレーズ感を学ぶのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/030_oedo_nihonbashi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/030_oedo_nihonbashi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/030_oedo_nihonbashi.pdf",
+    "vocal_audio": "audio/solfege/030_oedo_nihonbashi.mp3"
   },
   {
     "id": "031_tako_no_uta",
@@ -940,7 +969,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 104,
     "measures": 8,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -958,7 +987,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収録された文部省唱歌です。正月の空高く舞い上がる凧を「たこたこあがれ」と応援する、冬の伝統遊びを題材にした元気な一曲です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。第7音を省いた六音音階を用い、上行音型によって凧が空へ昇る動きを音楽的に描写しています。F–C7–F–B♭–Fと主要三和音が明快に配置されており、音の上下動と歌詞のイメージを結びつける表現学習の好例です。",
     "solfege_xml": "scores/leadsheets_solfege/031_tako_no_uta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/031_tako_no_uta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/031_tako_no_uta.pdf",
+    "vocal_audio": "audio/solfege/031_tako_no_uta.mp3"
   },
   {
     "id": "032_kamakura",
@@ -971,7 +1001,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1910年文部省公表（PD確定）",
     "key": "Em",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 92,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -989,7 +1019,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1910年（明治43年）の『尋常小学読本唱歌』および『尋常小学唱歌』第六学年用に収められた文部省唱歌です。七里ヶ浜や鶴岡八幡宮など古都・鎌倉の歴史と風景を詠み込んだ、高学年向けの叙事的唱歌です。",
     "theory": "ホ短調（♯1つ）・4/4拍子・12小節。自然的短音階・日本民謡旋法の落ち着いた響きを持ち、Em–B7–Em–Am–B7–Emという短調の標準的な機能和声（i–V7–i–iv–V7–i）で厳粛な歴史の重みを表現します。長調が多い唱歌の中で、短調のドミナント（B7）の引き締まった解決感を学べる貴重な教材です。",
     "solfege_xml": "scores/leadsheets_solfege/032_kamakura.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/032_kamakura.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/032_kamakura.pdf",
+    "vocal_audio": "audio/solfege/032_kamakura.mp3"
   },
   {
     "id": "033_densha_gokko",
@@ -1002,7 +1033,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 135,
+    "tempo": 120,
     "measures": 12,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1020,7 +1051,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に発表された文部省唱歌です。明治末期に都市部へ普及し始めた路面電車を題材に、子どもたちの電車ごっこの楽しさを描いています。",
     "theory": "ハ長調・4/4拍子・12小節。ヨナ抜き長音階（長五音音階）の明るい旋律と、CとFの軽快なやり取りが電車の走るリズムを生み出します。反復動機が多いため初見視奏がしやすく、一定のビートを保ちながら強弱やテンポ感をコントロールする練習に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/033_densha_gokko.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/033_densha_gokko.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/033_densha_gokko.pdf",
+    "vocal_audio": "audio/solfege/033_densha_gokko.mp3"
   },
   {
     "id": "034_okiagari_koboshi",
@@ -1033,7 +1065,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1911年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 104,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1051,7 +1083,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1911年（明治44年）の『尋常小学唱歌』第一学年用に収録された文部省唱歌です。倒してもすぐ起き上がる伝統玩具「起き上がり小法師」を通じて、親しみやすく前向きな心を育む低学年教材です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）の素朴な旋律に、F–Gm7–C7–Fという「I–ii7–V7–I」の洗練されたツーファイブ進行が綺麗に寄り添います。わずか8小節でジャズやポップスにも通じるコード進行の基礎を体感できる優れものです。",
     "solfege_xml": "scores/leadsheets_solfege/034_okiagari_koboshi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/034_okiagari_koboshi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/034_okiagari_koboshi.pdf",
+    "vocal_audio": "audio/solfege/034_okiagari_koboshi.mp3"
   },
   {
     "id": "035_inaka_no_shiki",
@@ -1064,7 +1097,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1912年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 96,
     "measures": 12,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1082,7 +1115,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（大正元年）の『尋常小学唱歌』第四学年用に収められた文部省唱歌です。春夏秋冬それぞれの農村の風物と喜びを4番構成で描いた、日本の田園風景を象徴する名唱歌です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・12小節。ヨナ抜き長音階（長五音音階）の明朗な響きを持ち、FとC7の明快な機能対比が4小節×3の均整の取れた構成を支えます。無駄のない音使いで大きな情景を描く、文部省唱歌ならではの洗練された旋律構成が学べます。",
     "solfege_xml": "scores/leadsheets_solfege/035_inaka_no_shiki.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/035_inaka_no_shiki.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/035_inaka_no_shiki.pdf",
+    "vocal_audio": "audio/solfege/035_inaka_no_shiki.mp3"
   },
   {
     "id": "036_shiki_no_ame",
@@ -1095,7 +1129,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1912年文部省公表（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 88,
     "measures": 13,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -1113,7 +1147,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1912年（大正元年）の『尋常小学唱歌』第四学年用で発表された文部省唱歌です。春雨・夕立・秋雨・時雨と、四季折々の雨の表情を繊細な言葉で描き分けた叙情的な一曲です。",
     "theory": "ト長調（♯1つ）・4/4拍子・13小節。七音の長音階（メジャースケール）を用い、細やかな順次進行が雨粒の落ちる様子を優雅に表現します。G–C–D7–Gの王道和声の中で、非対称なフレーズ展開（13小節）の面白さとレガート奏法の表現力を養うことができます。",
     "solfege_xml": "scores/leadsheets_solfege/036_shiki_no_ame.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/036_shiki_no_ame.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/036_shiki_no_ame.pdf",
+    "vocal_audio": "audio/solfege/036_shiki_no_ame.mp3"
   },
   {
     "id": "037_fuurin",
@@ -1126,7 +1161,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1913年文部省公表（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 96,
     "measures": 12,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1144,7 +1179,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1913年（大正2年）の『尋常小学唱歌』第五学年用に収録された文部省唱歌です。軒先に吊るされた風鈴が涼風を受けて鳴る夏の情緒を、透明感のある詩情で描いています。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・12小節。ヨナ抜き長音階（長五音音階）による軽やかで涼しげな旋律が特徴です。FとC7の明快なハーモニーの上で、跳躍音程と軽快なリズムが風鈴のチリンという響きを連想させ、音色やニュアンスを意識した演奏練習に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/037_fuurin.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/037_fuurin.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/037_fuurin.pdf",
+    "vocal_audio": "audio/solfege/037_fuurin.mp3"
   },
   {
     "id": "038_aoba_no_fue",
@@ -1175,7 +1211,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1906年（明治39年）に発表された明治唱歌の代表作です。作詞・大和田建樹、作曲・田村虎蔵。平敦盛と熊谷直実の一ノ谷の合戦にまつわる名笛「青葉の笛」の悲話を、美しい三拍子の哀歌として描き出しました。",
     "theory": "ニ短調（♭1つ）・3/4拍子・16小節。和声的短音階（導音C♯を含む）を用いた本格的な西洋短調様式で、Dm–Gm–A7–Dmという王道の短調機能和声が深い哀愁を湛えます。3拍子のゆったりした揺らぎと導音の解決感を学ぶうえで、クラシック歌曲への橋渡しとなる名曲です。",
     "solfege_xml": "scores/leadsheets_solfege/038_aoba_no_fue.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/038_aoba_no_fue.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/038_aoba_no_fue.pdf",
+    "vocal_audio": "audio/solfege/038_aoba_no_fue.mp3"
   },
   {
     "id": "039_tetsudo_shoka",
@@ -1188,7 +1225,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1910没・作曲1920没（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 92,
+    "tempo": 108,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1206,7 +1243,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1900年（明治33年）に発表され、日本中を熱狂させた大ヒット明治唱歌です。作詞・大和田建樹、作曲・多梅稚。新橋から神戸まで東海道線の駅名と名所を全66番で歌い上げ、地理教育と音楽を結びつけました。",
     "theory": "ト長調（♯1つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）と軽快な付点リズム（タッカ・タッカ）の組み合わせが、蒸気機関車の疾走感を鮮やかに表現しています。G–C–G–D7–Gという黄金の8小節進行は、何度繰り返しても飽きない完璧な循環構造であり、リズムとモチーフ設計の極致と言えます。",
     "solfege_xml": "scores/leadsheets_solfege/039_tetsudo_shoka.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/039_tetsudo_shoka.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/039_tetsudo_shoka.pdf",
+    "vocal_audio": "audio/solfege/039_tetsudo_shoka.mp3"
   },
   {
     "id": "040_aogeba_toutoshi",
@@ -1219,7 +1257,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "1884年文部省公表（PD確定）",
     "key": "E",
     "time": "3/4",
-    "tempo": 100,
+    "tempo": 74,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -1237,7 +1275,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1884年（明治17年）の『小学唱歌集』第三編で発表された、日本の卒業式を象徴する文部省唱歌です。師の恩と学び舎での歳月への感謝を綴った格調高い歌詞と荘厳な旋律は、140年以上にわたり歌い継がれています。",
     "theory": "ホ長調（♯4つ）・3/4拍子・16小節。七音の長音階を用い、E–A–E–B7–Eの重厚で美しい機能和声が荘厳な感動を生み出します。シャープ4つの調号読譜の絶好の教材であると同時に、3拍子系（原曲6/8的な流れ）の大きな拍感、付点リズムの歌い回し、クライマックスでの高音への跳躍表現を学ぶ最良の一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/040_aogeba_toutoshi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/040_aogeba_toutoshi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/040_aogeba_toutoshi.pdf",
+    "vocal_audio": "audio/solfege/040_aogeba_toutoshi.mp3"
   },
   {
     "id": "041_hana",
@@ -1250,7 +1289,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1967没・作曲1903没（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 96,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -1268,7 +1307,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1900年（明治33年）刊行の組歌『四季』の第1曲として発表された、滝廉太郎の代表作です。作詞は武島羽衣。春の隅田川に咲き誇る桜と舟遊びの華やぎを、日本人による初の本格的な西洋芸術歌曲・二部合唱曲として結実させました。",
     "theory": "ト長調（♯1つ）・4/4拍子・16小節。七音の長音階を縦横に使いこなし、川面のさざ波のような軽快な8分音符の動きと華やかな跳躍が春の躍動感を描きます。G–C–D7–Gの明快な機能和声の上に、西洋古典派的な均整の取れた楽節構造（16小節）が築かれており、日本の西洋音楽受容の到達点を体感できます。",
     "solfege_xml": "scores/leadsheets_solfege/041_hana.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/041_hana.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/041_hana.pdf",
+    "vocal_audio": "audio/solfege/041_hana.mp3"
   },
   {
     "id": "042_kojo_no_tsuki",
@@ -1281,7 +1321,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1952没・作曲1903没（PD確定）",
     "key": "Bm",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 76,
     "measures": 16,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -1300,7 +1340,7 @@ window.OTOTOKI_LEADSHEETS = [
     "theory": "ロ短調（♯2つ）・4/4拍子・16小節。西洋の短音階と日本の都節・民謡旋法の語法が奇跡的に融合した旋律で、Bm–Em–F#7–Bm（さらに後半のG＝VI）という端正な短調機能和声が深い余韻を生みます。4小節×4段の厳格な対称構造と、余白（休符と長音）の使い方は、メロディ作曲の究極の手本です。",
     "solfege_xml": "scores/leadsheets_solfege/042_kojo_no_tsuki.musicxml",
     "solfege_pdf": "scores/leadsheets_solfege/pdf/042_kojo_no_tsuki.pdf",
-    "vocal_audio": "audio/solfege/042_kojo_no_tsuki.wav"
+    "vocal_audio": "audio/solfege/042_kojo_no_tsuki.mp3"
   },
   {
     "id": "043_hakone_hachiri",
@@ -1313,7 +1353,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1917没・作曲1903没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 32,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1331,7 +1371,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1901年（明治34年）の『中学唱歌』に収められた、滝廉太郎作曲・鳥居忱作詞の名唱歌です。険しい箱根峠を越える旅人の気概を、歴史上の名将に重ねて勇壮に歌い上げています。",
     "theory": "ハ長調・4/4拍子・32小節。ヨナ抜き長音階（長五音音階）を基調としながら、付点リズムと力強い跳躍音程を駆使して行進曲のような推進力を生み出しています。C–F–G7–Cの揺るぎない和声骨格の中で32小節の大きな構成（A–A–B–A的展開）を学べる、ダイナミックな教材です。",
     "solfege_xml": "scores/leadsheets_solfege/043_hakone_hachiri.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/043_hakone_hachiri.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/043_hakone_hachiri.pdf",
+    "vocal_audio": "audio/solfege/043_hakone_hachiri.mp3"
   },
   {
     "id": "044_kintaro",
@@ -1344,7 +1385,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1922没・作曲1943没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 116,
     "measures": 6,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1359,7 +1400,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1900年（明治33年）の『幼年唱歌』で発表された、石原和三郎作詞・田村虎蔵作曲の明治童謡です。「まさかりかついだ金太郎」の元気な歌い出しで、口語体の言文一致唱歌ブームを切り開きました。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・6小節。純粋なヨナ抜き長音階（長五音音階）で書かれ、FとC7の2コード交代だけで力強い躍動感を生み出します。わずか6小節の簡潔な構成に力強いリズム動機が凝縮されており、初心者でも即座にコード伴奏とメロディ演奏を合わせられます。",
     "solfege_xml": "scores/leadsheets_solfege/044_kintaro.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/044_kintaro.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/044_kintaro.pdf",
+    "vocal_audio": "audio/solfege/044_kintaro.mp3"
   },
   {
     "id": "045_issun_boshi",
@@ -1372,7 +1414,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1933没・作曲1943没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 8,
     "scale": "第4音（ファ）を省いた長音階",
     "chords": [
@@ -1390,7 +1432,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1905年（明治38年）の『幼年唱歌』で発表された、巌谷小波作詞・田村虎蔵作曲の物語唱歌です。小さな体に大きな望みを抱き、お椀の舟で都へ上る一寸法師の冒険心を軽快に描いています。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。第4音を省いた明快な長音階を用い、小気味よい8分音符の動きと反復フレーズで物語をテンポよく運びます。FとC7の基本機能和声による8小節構成で、リズムのキレとフレーズの区切り方を学ぶのに適しています。",
     "solfege_xml": "scores/leadsheets_solfege/045_issun_boshi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/045_issun_boshi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/045_issun_boshi.pdf",
+    "vocal_audio": "audio/solfege/045_issun_boshi.mp3"
   },
   {
     "id": "046_usagi_to_kame",
@@ -1403,7 +1446,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1922没・作曲1936没（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 116,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1421,7 +1464,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1901年（明治34年）の『幼年唱歌』で発表された、石原和三郎作詞・納所弁次郎作曲の大人気童謡です。イソップ寓話『ウサギとカメ』をユーモラスな対話形式で歌い、日本の子どもたちに広く定着しました。",
     "theory": "ニ長調（♯2つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）の親しみやすい旋律に、D–A7の主軸へ平行短調Bm（vi）を織り込むことで豊かな表情を与えています。8小節という短い尺の中で「I–V7–I–vi–V7–I」の転回的魅力を体感できる秀作です。",
     "solfege_xml": "scores/leadsheets_solfege/046_usagi_to_kame.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/046_usagi_to_kame.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/046_usagi_to_kame.pdf",
+    "vocal_audio": "audio/solfege/046_usagi_to_kame.mp3"
   },
   {
     "id": "047_sarukani",
@@ -1434,7 +1478,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1922没・作曲1936没（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1452,7 +1496,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1901年（明治34年）の『幼年唱歌』に収録された、石原和三郎作詞・納所弁次郎作曲の物語童謡です。日本の昔話『さるかに合戦』をリズミカルな歌詞と覚えやすい旋律で語り伝えています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）とD–A7の2コード構造による極めて明快な構成です。装飾を排した骨格だけの美しさがあり、メロディの聴き取り（耳コピ）や簡単な伴奏アレンジの第一歩として最適な素材です。",
     "solfege_xml": "scores/leadsheets_solfege/047_sarukani.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/047_sarukani.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/047_sarukani.pdf",
+    "vocal_audio": "audio/solfege/047_sarukani.mp3"
   },
   {
     "id": "048_akatombo",
@@ -1465,7 +1510,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1964没・作曲1965没（PD確定）",
     "key": "Eb",
     "time": "3/4",
-    "tempo": 90,
+    "tempo": 80,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1480,7 +1525,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年に三木露風が発表した詩に、1927年（昭和2年）山田耕筰が作曲した日本童謡・抒情歌の最高傑作です。夕焼け空に舞う赤とんぼを通じて幼少期の郷愁を静かに描き、日本の原風景を象徴する歌となりました。",
     "theory": "変ホ長調（♭3つ）・3/4拍子・8小節。わずか8小節・純粋なヨナ抜き長音階（長五音音階）でありながら、完全4度の上行弱起から高いE♭へ昇りつめ、緩やかに降りてくる旋律線は奇跡的な完成度を誇ります。E♭–A♭–E♭–B♭7–E♭の簡潔な和声は、ジャズやボサノバへのリハーモナイズ素材としても国内外の音楽家に愛されています。",
     "solfege_xml": "scores/leadsheets_solfege/048_akatombo.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/048_akatombo.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/048_akatombo.pdf",
+    "vocal_audio": "audio/solfege/048_akatombo.mp3"
   },
   {
     "id": "049_kono_michi",
@@ -1493,7 +1539,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1965没（PD確定）",
     "key": "G#m",
     "time": "3/4",
-    "tempo": 98,
+    "tempo": 76,
     "measures": 8,
     "scale": "都節音階（陰旋法）",
     "chords": [
@@ -1510,7 +1556,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1926年（大正15年）に北原白秋が作詞し、翌年山田耕筰が作曲した名歌曲です。白秋が北海道旅行で見たアカシアの並木道や母との記憶を重ね合わせ、山田が日本語の自然な抑揚（イントネーション）をそのまま旋律に昇華させました。",
     "theory": "3/4拍子・8小節の凝縮された叙情旋律です。日本語のアクセントに寄り添う繊細な音程の揺らぎと、日本的な旋法感覚（陰旋法・五音音階的色彩）と西洋和声の柔らかな融合が見どころです。短い小節数の中に深い感情のうねりが込められており、テンポ・ルバートやフレージング表現の学習に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/049_kono_michi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/049_kono_michi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/049_kono_michi.pdf",
+    "vocal_audio": "audio/solfege/049_kono_michi.mp3"
   },
   {
     "id": "050_pechika",
@@ -1540,7 +1587,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1924年（大正13年）刊行の『満州唱歌集』で発表された、北原白秋作詞・山田耕筰作曲の冬の童謡です。雪の降る夜にロシア式暖炉（ペチカ）を囲んで栗を焼く温かな情景を、柔らかな旋律で描いています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・6小節という愛らしい短縮形式です。第7音を省いた六音音階を用い、DとGの柔らかな往復（トニックとサブドミナントの温かい響き）が暖炉のぬくもりを象徴します。6小節の非対称なまとまりが生む素朴な余韻は、作曲における形式の自由さを教えてくれます。",
     "solfege_xml": "scores/leadsheets_solfege/050_pechika.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/050_pechika.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/050_pechika.pdf",
+    "vocal_audio": "audio/solfege/050_pechika.mp3"
   },
   {
     "id": "051_machibouke",
@@ -1553,7 +1601,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1965没（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 100,
     "measures": 8,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -1571,7 +1619,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1924年（大正13年）に北原白秋が作詞し、山田耕筰が作曲した童謡の名作です。中国の故事「守株（しゅしゅ）」を題材に、一度ウサギが切り株にぶつかった幸運を当てにして働きをやめた農夫の滑稽さを描いています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・8小節。七音の長音階を用い、言葉を話すような軽妙なリズムと跳躍音程が物語のユーモアを際立たせます。DとA7の明快な機能和声の上で、休符とスタッカート気味の刻みを活かす表現が学べる楽しい教材です。",
     "solfege_xml": "scores/leadsheets_solfege/051_machibouke.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/051_machibouke.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/051_machibouke.pdf",
+    "vocal_audio": "audio/solfege/051_machibouke.mp3"
   },
   {
     "id": "052_awate_tokoya",
@@ -1584,7 +1633,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1965没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 116,
     "measures": 14,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1602,7 +1651,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1919年（大正8年）に雑誌『赤い鳥』で発表された北原白秋の詩に、山田耕筰が作曲した童謡です。春の小川でカニの床屋がウサギの耳をうっかり切ってしまうという愛嬌たっぷりの物語を描いています。",
     "theory": "ハ長調・4/4拍子・14小節。ヨナ抜き長音階（長五音音階）の明るい響きに、C–F–C–Am–Fと平行短調Am（vi）を織り込んだ表情豊かなコード進行が合わさります。14小節の伸びやかな構成の中で、物語の場面転換に合わせた音域の変化を学べます。",
     "solfege_xml": "scores/leadsheets_solfege/052_awate_tokoya.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/052_awate_tokoya.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/052_awate_tokoya.pdf",
+    "vocal_audio": "audio/solfege/052_awate_tokoya.mp3"
   },
   {
     "id": "053_shabondama",
@@ -1615,7 +1665,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1952没（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 88,
     "measures": 6,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -1632,7 +1682,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1922年（大正11年）に雑誌『金の船』で発表された、野口雨情作詞・中山晋平作曲の代表作です。空へ舞い上がってすぐに消えてしまうシャボン玉の儚さに、幼くして亡くなった我が子への想いが込められているとも伝えられます。",
     "theory": "ニ長調（♯2つ）・4/4拍子・6小節。第7音を省いた六音音階を基調に、D–G–D–A7–Dの主要三和音が過不足なく機能します。わずか6小節の簡潔な枠組みの中で、軽やかな8分音符の連なりとフレーズ末の休符が、シャボン玉がふわりと浮かんで消える情景を見事に表現しています。",
     "solfege_xml": "scores/leadsheets_solfege/053_shabondama.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/053_shabondama.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/053_shabondama.pdf",
+    "vocal_audio": "audio/solfege/053_shabondama.mp3"
   },
   {
     "id": "054_amefuri_otsukisan",
@@ -1645,7 +1696,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1952没（PD確定）",
     "key": "C",
     "time": "3/4",
-    "tempo": 92,
+    "tempo": 84,
     "measures": 24,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1663,7 +1714,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1925年（大正14年）に雑誌『コドモノクニ』で発表された、野口雨情作詞・中山晋平作曲の童謡です。雨の夜に雲の陰から覗くお月さまを、嫁入り行列の情景になぞらえて幻想的に描いています。",
     "theory": "ハ長調・3/4拍子・24小節。ヨナ抜き長音階（長五音音階）とゆったりした3拍子の組み合わせが、雨夜のしっとりした情緒を醸し出します。CとG7を軸とした素朴な和声の上で、24小節の緩やかな旋律のうねりを丁寧に歌い込むフレージング学習に適しています。",
     "solfege_xml": "scores/leadsheets_solfege/054_amefuri_otsukisan.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/054_amefuri_otsukisan.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/054_amefuri_otsukisan.pdf",
+    "vocal_audio": "audio/solfege/054_amefuri_otsukisan.mp3"
   },
   {
     "id": "055_shojoji_no_tanukibayashi",
@@ -1676,7 +1728,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1952没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 118,
     "measures": 8,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -1694,7 +1746,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1925年（大正14年）に雑誌『金の星』で発表された、野口雨情作詞・中山晋平作曲の痛快な童謡です。千葉県木更津市の證城寺に伝わる狸の腹鼓伝説を題材にし、国内外で広く愛唱されています。",
     "theory": "ハ長調・4/4拍子・8小節。第7音を省いた六音音階を用い、冒頭の同音連打と跳ねるリズムが腹鼓のビートを鮮やかに表現します。和声はC–G7–C–Dm7–G7–Cと「ii7–V7–I」の洗練された終止を備え、軽快なグルーヴ感と基本コード進行を楽しく学べます。",
     "solfege_xml": "scores/leadsheets_solfege/055_shojoji_no_tanukibayashi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/055_shojoji_no_tanukibayashi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/055_shojoji_no_tanukibayashi.pdf",
+    "vocal_audio": "audio/solfege/055_shojoji_no_tanukibayashi.mp3"
   },
   {
     "id": "056_koganemushi",
@@ -1707,7 +1760,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1952没（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 96,
     "measures": 8,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -1725,7 +1778,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1922年（大正11年）に雑誌『金の星』で発表された、野口雨情作詞・中山晋平作曲の童謡です。金属光沢を持つコガネムシを「金持ち」に見立て、水飴を買いに行くという子どもらしい空想をユーモラスに歌っています。",
     "theory": "ニ短調（♭1つ）・4/4拍子・8小節。自然的短音階・日本民謡旋法の味わい深い響きに、Dm–Gm–A7–Dmの短調主要三和音が引き締まった推進力を与えます。短調でありながら暗くなりすぎない軽快なリズム設計は、マイナーキーの表現の幅を広げる好教材です。",
     "solfege_xml": "scores/leadsheets_solfege/056_koganemushi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/056_koganemushi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/056_koganemushi.pdf",
+    "vocal_audio": "audio/solfege/056_koganemushi.mp3"
   },
   {
     "id": "057_ano_machi_kono_machi",
@@ -1738,7 +1792,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1952没（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 92,
     "measures": 8,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -1756,7 +1810,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1924年（大正13年）に雑誌『コドモノクニ』で発表された、野口雨情作詞・中山晋平作曲の夕暮れの童謡です。日が暮れて帰り道を急ぐ子どもの少し心細い心情を、優しい短調旋律で包み込んでいます。",
     "theory": "ニ短調（♭1つ）・4/4拍子・8小節。自然的短音階・日本民謡旋法を用い、Dm–Gm–A7–Dmの端正な短調進行が夕暮れの哀愁を的確に描き出します。8小節という短い尺の中に、短調のトニック・サブドミナント・ドミナントの響きが明快に凝縮されています。",
     "solfege_xml": "scores/leadsheets_solfege/057_ano_machi_kono_machi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/057_ano_machi_kono_machi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/057_ano_machi_kono_machi.pdf",
+    "vocal_audio": "audio/solfege/057_ano_machi_kono_machi.mp3"
   },
   {
     "id": "058_sunayama",
@@ -1769,7 +1824,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1952没（PD確定）",
     "key": "Em",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 76,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -1787,7 +1842,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1922年（大正11年）に北原白秋が新潟市の海岸を訪れた際の印象を詩にし、中山晋平が作曲した童謡・抒情歌です。荒れる日本海と佐渡ヶ島、砂山に響く雀の声を情感豊かに描いています。",
     "theory": "ホ短調（♯1つ）・4/4拍子・12小節。自然的短音階・日本民謡旋法の哀切なメロディラインと、Em–B7の強いドミナント解決が波のうねりのような緊張と緩和を生み出します。12小節の構成の中で、短調の深い表現力とダイナミクスを学ぶのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/058_sunayama.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/058_sunayama.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/058_sunayama.pdf",
+    "vocal_audio": "audio/solfege/058_sunayama.mp3"
   },
   {
     "id": "059_sendou_kouta",
@@ -1800,7 +1856,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1952没（PD確定）",
     "key": "Cm",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 74,
     "measures": 20,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -1818,7 +1874,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に発表された、野口雨情作詞・中山晋平作曲の大正時代を代表する大ヒット抒情歌です。「おれは河原の枯れすすき」の詞で知られる哀愁の名曲で、日本の歌謡曲の源流とも評されます。",
     "theory": "ハ短調（♭3つ）・4/4拍子・20小節。ヨナ抜き短音階・民謡旋法的な叙情旋律に、Cm–Fm–Cm–G7–Cmという重厚な短調機能和声が寄り添います。フラット3つの短調読譜と、ゆったりしたテンポでの情感豊かな歌い回しを学ぶ好題材です。",
     "solfege_xml": "scores/leadsheets_solfege/059_sendou_kouta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/059_sendou_kouta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/059_sendou_kouta.pdf",
+    "vocal_audio": "audio/solfege/059_sendou_kouta.mp3"
   },
   {
     "id": "060_gondola_no_uta",
@@ -1831,7 +1888,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1960没・作曲1952没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 92,
+    "tempo": 82,
     "measures": 9,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1849,7 +1906,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1915年（大正4年）に芸術座の劇中歌として発表された、吉井勇作詞・中山晋平作曲の抒情歌です。「いのち短し恋せよ少女」の美しい言葉とともに大正ロマンを象徴する名曲となり、のち映画『生きる』でも象徴的に使われました。",
     "theory": "ハ長調・4/4拍子・9小節。ヨナ抜き長音階（長五音音階）の甘美で切ない旋律を、CとG7のシンプルな和声が優しく支えます。長調でありながら郷愁と切なさを湛えるメロディ設計は、音階とリズムのニュアンスが感情表現に与える力を教えてくれます。",
     "solfege_xml": "scores/leadsheets_solfege/060_gondola_no_uta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/060_gondola_no_uta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/060_gondola_no_uta.pdf",
+    "vocal_audio": "audio/solfege/060_gondola_no_uta.mp3"
   },
   {
     "id": "061_katyusha_no_uta",
@@ -1862,7 +1920,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1918/1950没・作曲1952没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 96,
     "measures": 10,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1880,7 +1938,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1914年（大正3年）に島村抱月・相馬御風が作詞、中山晋平が作曲し、芸術座の舞台『復活』で松井須磨子が歌って大流行した日本初の本格的レコードヒット歌謡です。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・10小節。純粋なヨナ抜き長音階（長五音音階）と西洋的な行進・歌謡リズムを融合させた「晋平節」の原点です。FとC7の明快なハーモニーの上で、覚えやすい反復動機が力強く響く大衆音楽作曲の古典的手本です。",
     "solfege_xml": "scores/leadsheets_solfege/061_katyusha_no_uta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/061_katyusha_no_uta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/061_katyusha_no_uta.pdf",
+    "vocal_audio": "audio/solfege/061_katyusha_no_uta.mp3"
   },
   {
     "id": "062_sekurabe",
@@ -1893,7 +1952,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1925没・作曲1952没（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 100,
     "measures": 18,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -1911,7 +1970,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1919年（大正8年）に海野厚が作詞、中山晋平が作曲した端午の節句の童謡です。柱の傷を見ながら弟の成長を愛おしむ兄の眼差しを、温かい言葉と旋律で描いています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・18小節。第7音を省いた六音音階を用い、D–G–A7–Dの主要三和音で素直な温もりを表現しています。18小節の物語的な展開の中で、Aセクションの親しみやすさからBセクションの語りかけへの変化を学べます。",
     "solfege_xml": "scores/leadsheets_solfege/062_sekurabe.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/062_sekurabe.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/062_sekurabe.pdf",
+    "vocal_audio": "audio/solfege/062_sekurabe.mp3"
   },
   {
     "id": "063_amefuri",
@@ -1924,7 +1984,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1952没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 12,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -1942,7 +2002,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1925年（大正14年）に北原白秋が作詞、中山晋平が作曲した梅雨の季節を代表する童謡です。「あめあめふれふれかあさんが」の軽やかなリズムと、蛇の目傘で迎えに来る母への安心感を生き生きと歌っています。",
     "theory": "ハ長調・4/4拍子・12小節。ヨナ抜き長音階（長五音音階）による弾むようなリズムと、「ピッチピッチ チャップチャップ」の軽快な音型が魅力です。C–F–G7–Cの王道進行の上で、8分音符と付点リズムの切り替えを楽しく身につけられます。",
     "solfege_xml": "scores/leadsheets_solfege/063_amefuri.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/063_amefuri.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/063_amefuri.pdf",
+    "vocal_audio": "audio/solfege/063_amefuri.mp3"
   },
   {
     "id": "064_nanatsu_no_ko",
@@ -1955,7 +2016,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1945没（PD確定）",
     "key": "Em",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 84,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -1973,7 +2034,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に雑誌『金の船』で発表された、野口雨情作詞・本居長世作曲の童謡です。「烏なぜ啼くの」という問いかけを通じて、山の巣で待つ七羽の子への親鳥の深い愛情を描いています。",
     "theory": "ホ短調（♯1つ）・4/4拍子・12小節。自然的短音階・日本民謡旋法の素朴な響きを持ち、Em–D–Emという導音を使わないモーダルな進行（i–VII–i）が夕焼け空の静けさと優しさを表現します。西洋のV7とは異なるモーダル和声の美しさを体感できる一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/064_nanatsu_no_ko.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/064_nanatsu_no_ko.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/064_nanatsu_no_ko.pdf",
+    "vocal_audio": "audio/solfege/064_nanatsu_no_ko.mp3"
   },
   {
     "id": "065_akai_kutsu",
@@ -2004,7 +2066,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に野口雨情が発表し、翌年本居長世が作曲した童謡の名作です。異人さんに連れられて横浜の埠頭から船に乗った女の子の哀切な物語が、多くの人々の心に残っています。",
     "theory": "ハ短調（♭3つ）・4/4拍子・8小節。自然的短音階・日本民謡旋法の哀愁ある旋律に、Cm–Fm–Cm–A♭–G7–Cmとサブドミナント代理のA♭（VI）からG7（V7）へ導くドラマチックな和声が美しく響きます。8小節で短調の豊かな和声色彩を学べる傑作です。",
     "solfege_xml": "scores/leadsheets_solfege/065_akai_kutsu.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/065_akai_kutsu.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/065_akai_kutsu.pdf",
+    "vocal_audio": "audio/solfege/065_akai_kutsu.mp3"
   },
   {
     "id": "066_aoi_me_no_ningyo",
@@ -2017,7 +2080,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1945没（PD確定）",
     "key": "Em",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 96,
     "measures": 20,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2035,7 +2098,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に雑誌『金の船』で発表された、野口雨情作詞・本居長世作曲の童謡です。アメリカ生まれのセルロイド人形が日本の港に着いて「日本の言葉がわからない」と泣く、異文化への優しい共感を描いています。",
     "theory": "ホ短調（♯1つ）・4/4拍子・20小節。自然的短音階・日本民謡旋法を用い、Em–B7–Em–Am–B7–Emの端正な短調進行が20小節の物語を支えます。規則的なリズムの中にわずかな哀愁を宿すメロディ設計は、表現力ある演奏の好教材です。",
     "solfege_xml": "scores/leadsheets_solfege/066_aoi_me_no_ningyo.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/066_aoi_me_no_ningyo.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/066_aoi_me_no_ningyo.pdf",
+    "vocal_audio": "audio/solfege/066_aoi_me_no_ningyo.mp3"
   },
   {
     "id": "067_jugoya_otsukisan",
@@ -2048,7 +2112,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1945没（PD確定）",
     "key": "Em",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 84,
     "measures": 8,
     "scale": "都節音階（陰旋法）",
     "chords": [
@@ -2066,7 +2130,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1920年（大正9年）に雑誌『金の船』で発表された、野口雨情作詞・本居長世作曲の童謡です。中秋の名月を見上げながら、幼い頃の婆やとの記憶を懐かしむ静かな名曲です。",
     "theory": "ホ短調（♯1つ）・4/4拍子・8小節。日本の伝統的な「都節音階（陰旋法）」の繊細な半音進行を含み、Am–B7–Em–Am–Emとサブドミナントから柔らかく入る和声展開が幻想的な月夜の雰囲気を醸し出します。陰旋法と西洋和声の融合を学ぶ貴重な教材です。",
     "solfege_xml": "scores/leadsheets_solfege/067_jugoya_otsukisan.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/067_jugoya_otsukisan.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/067_jugoya_otsukisan.pdf",
+    "vocal_audio": "audio/solfege/067_jugoya_otsukisan.mp3"
   },
   {
     "id": "068_hamabe_no_uta",
@@ -2079,7 +2144,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1947没・作曲1945没（PD確定）",
     "key": "A",
     "time": "3/4",
-    "tempo": 92,
+    "tempo": 82,
     "measures": 16,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -2097,7 +2162,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1916年（大正5年）に発表された、林古渓作詞・成田為三作曲の日本抒情歌を代表する傑作です。林が少年時代を過ごした湘南の海岸の思い出を綴り、成田が波の満ち引きを思わせる流麗な旋律を付けました。",
     "theory": "イ長調（♯3つ）・3/4拍子（原曲6/8拍子系）・16小節。第7音を省いた六音音階的な伸びやかさと、A–D–E7–Aの透明感あふれる機能和声が一体となっています。弱起から優雅に弧を描くメロディラインは、管楽器や声楽のレガートと呼吸法を磨く最高峰の教材です。",
     "solfege_xml": "scores/leadsheets_solfege/068_hamabe_no_uta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/068_hamabe_no_uta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/068_hamabe_no_uta.pdf",
+    "vocal_audio": "audio/solfege/068_hamabe_no_uta.mp3"
   },
   {
     "id": "069_akai_tori_kotori",
@@ -2110,7 +2176,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1945没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 92,
+    "tempo": 88,
     "measures": 9,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2128,7 +2194,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1918年（大正7年）に児童文学誌『赤い鳥』創刊号の表紙詩として北原白秋が発表し、成田為三が作曲した大正童謡運動の象徴的作品です。赤い実・白い実・青い実と鮮やかな色彩対比で小鳥の姿を描いています。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・9小節。純粋なヨナ抜き長音階（長五音音階）を用い、FとC7の軽やかな機能対比の中で鮮やかな色彩感を生み出します。シンプルでありながら洗練された9小節構成は、初学者でも楽しく弾き語れる名小品です。",
     "solfege_xml": "scores/leadsheets_solfege/069_akai_tori_kotori.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/069_akai_tori_kotori.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/069_akai_tori_kotori.pdf",
+    "vocal_audio": "audio/solfege/069_akai_tori_kotori.mp3"
   },
   {
     "id": "070_kutsu_ga_naru",
@@ -2141,7 +2208,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1951没・作曲1952没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 16,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2159,7 +2226,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1919年（大正8年）に雑誌『少女号』で発表された、清水かつら作詞・弘田龍太郎作曲の軽快な童謡です。手をつないで野道を歩く子どもたちの弾む足音を、明るい言葉とリズムで描いています。",
     "theory": "ハ長調・4/4拍子・16小節。ヨナ抜き長音階（長五音音階）の明朗なメロディに、C–Am–Dm7–G7–Cというポップス・ジャズの王道「循環コード（I–vi–ii7–V7–I）」が驚くほど自然に適合します。16小節の中で循環進行の心地よい流れを体感できる名教材です。",
     "solfege_xml": "scores/leadsheets_solfege/070_kutsu_ga_naru.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/070_kutsu_ga_naru.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/070_kutsu_ga_naru.pdf",
+    "vocal_audio": "audio/solfege/070_kutsu_ga_naru.mp3"
   },
   {
     "id": "071_shikararete",
@@ -2172,7 +2240,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1951没・作曲1952没（PD確定）",
     "key": "Fm",
     "time": "4/4",
-    "tempo": 92,
+    "tempo": 82,
     "measures": 22,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2190,7 +2258,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1920年（大正9年）に雑誌『少女号』で発表された、清水かつら作詞・弘田龍太郎作曲の抒情的な童謡です。叱られてお地蔵さまの道へとぼとぼ歩く子どもの切ない心情を、温かく寄り添うように描いています。",
     "theory": "ヘ短調（♭4つ）・4/4拍子・22小節。自然的短音階・日本民謡旋法の深い陰影を持ち、C7–Fm–A♭–Fm–E♭と平行長調（A♭）へ柔らかく揺らぐ和声進行が心の揺れを見事に表現します。フラット4つの短調読譜と豊かな表情付けを学べる名曲です。",
     "solfege_xml": "scores/leadsheets_solfege/071_shikararete.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/071_shikararete.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/071_shikararete.pdf",
+    "vocal_audio": "audio/solfege/071_shikararete.mp3"
   },
   {
     "id": "072_hamachidori",
@@ -2203,7 +2272,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1954没・作曲1952没（PD確定）",
     "key": "C",
     "time": "3/4",
-    "tempo": 92,
+    "tempo": 80,
     "measures": 31,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2221,7 +2290,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1919年（大正8年）に雑誌『金の船』で発表された、鹿島鳴秋作詞・弘田龍太郎作曲の童謡です。青い月夜の浜辺で親を呼んで鳴く千鳥の姿を、幻想的で美しい旋律で描いています。",
     "theory": "ハ長調・3/4拍子・31小節。ヨナ抜き長音階（長五音音階）の澄んだ響きを3拍子の揺らぎに乗せ、C–F–C–G7–Cの基本和声で月夜の海辺の静けさを表します。31小節のゆったりした展開を通して、三拍子の大きなフレージングを身につけることができます。",
     "solfege_xml": "scores/leadsheets_solfege/072_hamachidori.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/072_hamachidori.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/072_hamachidori.pdf",
+    "vocal_audio": "audio/solfege/072_hamachidori.mp3"
   },
   {
     "id": "073_suzume_no_gakkou",
@@ -2234,7 +2304,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1951没・作曲1952没（PD確定）",
     "key": "D",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 116,
     "measures": 16,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -2252,7 +2322,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に雑誌『コドモ』で発表された、清水かつら作詞・弘田龍太郎作曲の楽しい童謡です。「チーチーパッパ」の掛け声とともに、雀の先生と生徒たちが元気に学ぶ姿をユーモラスに描いています。",
     "theory": "ニ長調（♯2つ）・4/4拍子・16小節。第7音を省いた六音音階を用い、付点リズムと8分音符の軽快な掛け合いが教室の賑やかさを演出します。G–D–A7の明快な和声と弾むビートにより、リズムのキレと強弱のコントラストを楽しく練習できます。",
     "solfege_xml": "scores/leadsheets_solfege/073_suzume_no_gakkou.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/073_suzume_no_gakkou.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/073_suzume_no_gakkou.pdf",
+    "vocal_audio": "audio/solfege/073_suzume_no_gakkou.mp3"
   },
   {
     "id": "074_haru_yo_koi",
@@ -2265,7 +2336,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1950没・作曲1952没（PD確定）",
     "key": "A",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2283,7 +2354,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1923年（大正12年）に雑誌『金の船』で発表された、相馬御風作詞・弘田龍太郎作曲の童謡です。歩き始めたばかりの幼い「みいちゃん」が赤い鼻緒のじょじょ（草履）を履いて春を待つ愛らしい情景を描いています。",
     "theory": "イ長調（♯3つ）・4/4拍子・8小節。純粋なヨナ抜き長音階（長五音音階）を用い、A–E7–A–D–Aという主要三和音の王道進行が8小節の中に端正に収まっています。シャープ3つの調号に親しみながら、明るく素直なメロディ作りを学べる好教材です。",
     "solfege_xml": "scores/leadsheets_solfege/074_haru_yo_koi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/074_haru_yo_koi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/074_haru_yo_koi.pdf",
+    "vocal_audio": "audio/solfege/074_haru_yo_koi.mp3"
   },
   {
     "id": "075_ame_furimasu",
@@ -2296,7 +2368,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1952没（PD確定）",
     "key": "Cm",
     "time": "4/4",
-    "tempo": 100,
+    "tempo": 92,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2314,7 +2386,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1920年（大正9年）に北原白秋が作詞し、弘田龍太郎が作曲した童謡です。「雨がふります 雨がふる」と、遊びに行きたいのに雨が降り続く子どものもどかしさと優しさを描いています。",
     "theory": "ハ短調（♭3つ）・4/4拍子・12小節。自然的短音階・日本民謡旋法のしっとりと落ち着いた旋律に、Cm–Fm–G7–Cmの短調主要三和音が雨音の情緒を添えます。12小節の整った構造の中で、短調の穏やかなレガート表現を練習するのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/075_ame_furimasu.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/075_ame_furimasu.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/075_ame_furimasu.pdf",
+    "vocal_audio": "audio/solfege/075_ame_furimasu.mp3"
   },
   {
     "id": "076_yurikago_no_uta",
@@ -2327,7 +2400,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1942没・作曲1948没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 76,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2345,7 +2418,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に雑誌『小学女生』で発表された、北原白秋作詞・草川信作曲の優しい子守唄です。カナリアや木鼠、びわの実など温かい自然のイメージを重ね、日本の創作子守唄の代表作となりました。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。純粋なヨナ抜き長音階（長五音音階）の柔らかな順次進行と、F–C7の穏やかな揺りかごのような和声往復が深い安らぎを与えます。わずか8小節の静かな構成で、弱音（ピアノ）の美しいコントロールを学ぶのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/076_yurikago_no_uta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/076_yurikago_no_uta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/076_yurikago_no_uta.pdf",
+    "vocal_audio": "audio/solfege/076_yurikago_no_uta.mp3"
   },
   {
     "id": "077_dokokade_haru_ga",
@@ -2358,7 +2432,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1955没・作曲1948没（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 92,
     "measures": 14,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -2376,7 +2450,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1923年（大正12年）に百田宗治が作詞し、草川信が作曲した早春の童謡です。まだ寒さの残る季節に、目には見えなくとも「どこかで春が生まれてる」と希望を託す瑞々しい感性が愛されています。",
     "theory": "ト長調（♯1つ）・4/4拍子・14小節。第7音を省いた六音音階を用い、G–Em–Am7–D7–Gという王道の循環進行（I–vi–ii7–V7–I）が春の芽吹きのような自然な流れを作ります。14小節の中で代理和音とツーファイブの滑らかな接続を味わえる名教材です。",
     "solfege_xml": "scores/leadsheets_solfege/077_dokokade_haru_ga.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/077_dokokade_haru_ga.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/077_dokokade_haru_ga.pdf",
+    "vocal_audio": "audio/solfege/077_dokokade_haru_ga.mp3"
   },
   {
     "id": "078_midori_no_soyokaze",
@@ -2389,7 +2464,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1951没・作曲1948没（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 16,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -2407,7 +2482,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1948年（昭和23年）にラジオ番組を通じて広まった、清水かつら作詞・草川信作曲の爽やかな童謡です。戦後の新しい時代に向けて、新緑の風と明るい希望を軽快に歌い上げました。",
     "theory": "ト長調（♯1つ）・4/4拍子・16小節。七音の長音階（メジャースケール）を晴れやかに使い、G–D7の明快な軸を中心に16小節の均整の取れた二部構成を描きます。明るく張りのあるメロディラインは、伸びやかなブレスと軽快なアーティキュレーションの練習に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/078_midori_no_soyokaze.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/078_midori_no_soyokaze.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/078_midori_no_soyokaze.pdf",
+    "vocal_audio": "audio/solfege/078_midori_no_soyokaze.mp3"
   },
   {
     "id": "079_donguri_korokoro",
@@ -2420,7 +2496,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1935没・作曲1959没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 60,
+    "tempo": 114,
     "measures": 8,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -2438,7 +2514,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1921年（大正10年）に青木存義が作詞し、梁田貞が作曲した日本中で愛される童謡です。池に落ちたどんぐりとどじょうの微笑ましい交流を、弾むようなリズムと親しみやすい言葉で描いています。",
     "theory": "ハ長調・4/4拍子・8小節。七音の長音階を用い、冒頭から細やかな16分音符・8分音符が転がり落ちるように動く描写的なメロディ（音画法）が見事です。C–G7–C–F–G7–Cと主要三和音がリズミカルに展開し、8小節で跳ねるリズムと滑らかな音階進行を楽しく学べます。",
     "solfege_xml": "scores/leadsheets_solfege/079_donguri_korokoro.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/079_donguri_korokoro.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/079_donguri_korokoro.pdf",
+    "vocal_audio": "audio/solfege/079_donguri_korokoro.mp3"
   },
   {
     "id": "080_soshunfu",
@@ -2451,7 +2528,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1916没・作曲1931没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 86,
     "measures": 13,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -2469,7 +2546,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1913年（大正2年）の『新作唱歌』第三集で発表された、吉丸一昌作詞・中田章作曲の抒情歌・唱歌です。長野県安曇野の早春を舞台に、暦の上では春でもまだ冷たい風が吹く情景を格調高く詠んでいます。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・13小節。第7音を省いた六音音階的な透明感と、F–B♭–C7–Fの清楚な機能和声が早春の澄んだ空気を描き出します。緩やかな上行跳躍から静かに下降する美しいフレージングは、表現力を高める歌曲学習の定番です。",
     "solfege_xml": "scores/leadsheets_solfege/080_soshunfu.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/080_soshunfu.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/080_soshunfu.pdf",
+    "vocal_audio": "audio/solfege/080_soshunfu.mp3"
   },
   {
     "id": "081_kamome_no_suiheisan",
@@ -2482,7 +2560,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1945没・作曲1946没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 116,
     "measures": 8,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2500,7 +2578,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1937年（昭和12年）に武内俊子が作詞、河村光陽が作曲した昭和初期のヒット童謡です。横浜港のメリケン波止場に並ぶ白いカモメを可愛らしい水兵さんに見立て、明るく軽快に歌っています。",
     "theory": "ハ長調・4/4拍子・8小節。ヨナ抜き長音階（長五音音階）の親しみやすいメロディに、C–Am–Dm7–G7–Cという洗練された代理和音進行（I–vi–ii7）が心地よくハマります。行進曲風の軽快なリズムと循環コードの響きを8小節で体感できます。",
     "solfege_xml": "scores/leadsheets_solfege/081_kamome_no_suiheisan.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/081_kamome_no_suiheisan.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/081_kamome_no_suiheisan.pdf",
+    "vocal_audio": "audio/solfege/081_kamome_no_suiheisan.mp3"
   },
   {
     "id": "082_omocha_no_march",
@@ -2513,7 +2592,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1925没・作曲1959没（PD確定）",
     "key": "F",
     "time": "4/4",
-    "tempo": 125,
+    "tempo": 118,
     "measures": 8,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -2531,7 +2610,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1923年（大正12年）に海野厚が作詞し、小田島樹人が作曲した童謡です。おもちゃの兵隊たちが勢ぞろいして行進する楽しい光景を、元気いっぱいのマーチに乗せて描いています。",
     "theory": "ヘ長調（♭1つ）・4/4拍子・8小節。七音の長音階による明快な行進曲旋律と、F–C7の歯切れよい機能交代が特徴です。1・3拍目の明確なビート感と付点リズムを保ちながら演奏する、基礎リズム強化の教材として優れています。",
     "solfege_xml": "scores/leadsheets_solfege/082_omocha_no_march.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/082_omocha_no_march.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/082_omocha_no_march.pdf",
+    "vocal_audio": "audio/solfege/082_omocha_no_march.mp3"
   },
   {
     "id": "083_hotaru_no_hikari",
@@ -2544,7 +2624,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1913没・民謡（PD確定）",
     "key": "G",
     "time": "4/4",
-    "tempo": 106,
+    "tempo": 74,
     "measures": 16,
     "scale": "ヨナ抜き長音階（長五音音階）",
     "chords": [
@@ -2562,7 +2642,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1881年（明治14年）の『小学唱歌集』初編で発表された文部省唱歌です。スコットランド民謡『オールド・ラング・サイン』の旋律に稲垣千穎が日本語詞を付け、日本の卒業式や別れの場面に欠かせない名曲となりました。",
     "theory": "ト長調（♯1つ）・4/4拍子・16小節。純粋なヨナ抜き長音階（長五音音階）で構成されているため、西洋の民謡でありながら日本の感性と完全に調和しています。G–Am7–D7–G–Cの豊かな機能和声と弱起からの4度跳躍は、ペンタトニック旋律の普遍的な美しさを教えてくれます。",
     "solfege_xml": "scores/leadsheets_solfege/083_hotaru_no_hikari.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/083_hotaru_no_hikari.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/083_hotaru_no_hikari.pdf",
+    "vocal_audio": "audio/solfege/083_hotaru_no_hikari.mp3"
   },
   {
     "id": "084_hanyu_no_yado",
@@ -2575,7 +2656,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1886没・作曲1855没（PD確定）",
     "key": "C",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 76,
     "measures": 24,
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
@@ -2593,7 +2674,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1889年（明治22年）の『中等唱歌集』で発表された文部省唱歌です。ヘンリー・ビショップ作曲『ホーム・スイート・ホーム』に里見義が雅な日本語訳詞を付け、質素でも心安らぐ我が家の尊さを歌い上げました。",
     "theory": "ハ長調・4/4拍子・24小節。七音の長音階（メジャースケール）による端正な西洋歌曲様式で、C–F–G7–Cの王道カデンツが24小節の優雅な楽節を支えます。付点リズムとレガートの美しい歌い回し、古典的な二部形式の均整を学ぶ格好の教材です。",
     "solfege_xml": "scores/leadsheets_solfege/084_hanyu_no_yado.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/084_hanyu_no_yado.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/084_hanyu_no_yado.pdf",
+    "vocal_audio": "audio/solfege/084_hanyu_no_yado.mp3"
   },
   {
     "id": "085_ryoshu",
@@ -2606,7 +2688,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "作詞1943没・作曲1880没（PD確定）",
     "key": "Bb",
     "time": "4/4",
-    "tempo": 92,
+    "tempo": 80,
     "measures": 12,
     "scale": "第7音（シ）を省いた六音音階",
     "chords": [
@@ -2624,7 +2706,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1907年（明治40年）の『中等教育唱歌集』で発表された明治唱歌です。アメリカの作曲家オードウェイの『家と母を夢見て』に犬童球渓が秋の旅の哀愁を綴った名訳詞を付け、日本の愛唱歌として定着しました。",
     "theory": "変ロ長調（♭2つ）・4/4拍子・12小節。第7音を省いた六音音階的な柔らかな響きに、B♭–E♭–F7–B♭の温かな機能和声が寄り添います。フラット2つの調号読譜（吹奏楽・管楽器の基準調）と、ゆったりした叙情フレージングの練習に最適です。",
     "solfege_xml": "scores/leadsheets_solfege/085_ryoshu.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/085_ryoshu.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/085_ryoshu.pdf",
+    "vocal_audio": "audio/solfege/085_ryoshu.mp3"
   },
   {
     "id": "086_sakura_sakura",
@@ -2637,7 +2720,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "江戸時代伝承曲（PD確定）",
     "key": "Am",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 72,
     "measures": 14,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2655,7 +2738,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代末期に箏（こと）の入門曲『咲いた桜』として生まれた日本古謡です。明治21年に東京音楽学校編『箏曲集』に収められ、日本を象徴する旋律として世界中で知られています。",
     "theory": "イ短調・4/4拍子・14小節。本来は半音を含む日本の「都節音階（陰旋法：A–B–C–E–F）」で構築されており、本リードシートではAm–E7–F–C–Dmという自然な機能和声でリハモナイズしています。日本古来の旋法と西洋コード進行の接点を学ぶ最良の一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/086_sakura_sakura.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/086_sakura_sakura.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/086_sakura_sakura.pdf",
+    "vocal_audio": "audio/solfege/086_sakura_sakura.mp3"
   },
   {
     "id": "087_usagi",
@@ -2668,7 +2752,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝承曲（PD確定）",
     "key": "Am",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 96,
     "measures": 5,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2686,7 +2770,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代から伝わる日本古謡で、1911年（明治44年）の『尋常小学唱歌』第一学年用にも採録されました。「うさぎうさぎ なにみてはねる」と十五夜の月を見上げる愛らしい情景を歌い継いでいます。",
     "theory": "イ短調・4/4拍子・5小節という極めて簡潔な古謡形式です。日本民謡旋法の素朴な音使いに、Dm–E7–Amというサブドミナント〜ドミナント〜トニックの簡明な和声が寄り添います。わずか5小節で日本の伝統旋法のエッセンスを体感できる貴重な素材です。",
     "solfege_xml": "scores/leadsheets_solfege/087_usagi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/087_usagi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/087_usagi.pdf",
+    "vocal_audio": "audio/solfege/087_usagi.mp3"
   },
   {
     "id": "088_edo_komoriuta",
@@ -2699,7 +2784,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "江戸時代伝承曲（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 70,
     "measures": 8,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2717,7 +2802,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代から東京を中心に全国へ広まった日本古謡・子守唄の代表作です。「ねんねんころりよ おころりよ」の優しい響きは、日本人の心の原風景として何世代にもわたり歌い継がれてきました。",
     "theory": "ニ短調（♭1つ）・4/4拍子・8小節。日本の伝統的な民謡旋法・自然的短音階を基調とし、Dm–A7–Dm–Cの落ち着いた和声が揺れるような静けさを生み出します。少ない音数とゆったりしたリズムが醸す「間（ま）」の美学を学ぶことができます。",
     "solfege_xml": "scores/leadsheets_solfege/088_edo_komoriuta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/088_edo_komoriuta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/088_edo_komoriuta.pdf",
+    "vocal_audio": "audio/solfege/088_edo_komoriuta.mp3"
   },
   {
     "id": "089_zuizuizukkorobashi",
@@ -2730,7 +2816,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統わらべうた（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 16,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2748,7 +2834,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代から伝わる日本の代表的なわらべうたです。お茶壺道中を題材に、子どもたちが輪になって拳を出し合う手遊び歌として現代まで親しまれています。",
     "theory": "ニ短調（♭1つ）・4/4拍子・16小節。日本の民謡旋法（律・民謡音階的要素）と軽快な8分音符の反復リズムが特徴です。Gm–Dmの落ち着いた短調往復が遊び歌の軽妙なノリを支え、言葉のリズムと拍子の関係を体感する格好の教材です。",
     "solfege_xml": "scores/leadsheets_solfege/089_zuizuizukkorobashi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/089_zuizuizukkorobashi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/089_zuizuizukkorobashi.pdf",
+    "vocal_audio": "audio/solfege/089_zuizuizukkorobashi.mp3"
   },
   {
     "id": "090_kagome_kagome",
@@ -2761,7 +2848,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統わらべうた（PD確定）",
     "key": "Cm",
     "time": "4/4",
-    "tempo": 90,
+    "tempo": 96,
     "measures": 6,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2776,7 +2863,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代から伝わる日本の伝統的なわらべうたです。輪になって鬼を囲み、「後ろの正面だあれ」と当て合う集団遊びの歌として、独特の神秘的な響きとともに語り継がれています。",
     "theory": "ハ短調（♭3つ）・4/4拍子・6小節。狭い音域の民謡旋法（核音を中心とした反復）で書かれており、Cm–Fm–Cm–A♭–Cmの静かな短調進行が不思議な浮遊感と緊張感を演出します。少ない音数で強い雰囲気を作るモーダル作曲のヒントに富んでいます。",
     "solfege_xml": "scores/leadsheets_solfege/090_kagome_kagome.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/090_kagome_kagome.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/090_kagome_kagome.pdf",
+    "vocal_audio": "audio/solfege/090_kagome_kagome.mp3"
   },
   {
     "id": "091_toryanse",
@@ -2789,7 +2877,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統わらべうた（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 107,
+    "tempo": 96,
     "measures": 19,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2807,7 +2895,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代から関東地方を中心に伝わるわらべうたです。川越の三芳野神社への参拝を題材にしたとも伝えられ、「行きはよいよい 帰りはこわい」の掛け合いと独特の哀愁で知られます。",
     "theory": "ニ短調（♭1つ）・4/4拍子・19小節。日本の陰旋法・民謡旋法の要素を色濃く残し、Dm–A7–Dm–B♭–Gmと短調のダイアトニック和声を辿りながら物語の明暗を描き分けます。19小節の語り歌的な構造から、日本伝統音楽の自由なフレーズ感を学べます。",
     "solfege_xml": "scores/leadsheets_solfege/091_toryanse.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/091_toryanse.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/091_toryanse.pdf",
+    "vocal_audio": "audio/solfege/091_toryanse.mp3"
   },
   {
     "id": "092_antagata_dokosa",
@@ -2820,7 +2909,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統わらべうた（PD確定）",
     "key": "Gm",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 112,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2838,7 +2927,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "熊本県（肥後）を中心に伝わる手まり歌・わらべうたです。「さ」の音のタイミングで足をくぐらせる手まり遊びと結びつき、軽快な掛け合いが全国に広まりました。",
     "theory": "ト短調（♭2つ）・4/4拍子・12小節。日本の民謡旋法による歯切れよいリズムと、Gm–D7の明快な短調進行が弾むようなビートを生み出します。言葉のアクセント（「さ」の位置）に合わせて拍感を取るリズムトレーニングに最適な一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/092_antagata_dokosa.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/092_antagata_dokosa.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/092_antagata_dokosa.pdf",
+    "vocal_audio": "audio/solfege/092_antagata_dokosa.mp3"
   },
   {
     "id": "093_hana_ichimonme",
@@ -2851,7 +2941,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統わらべうた（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 110,
+    "tempo": 108,
     "measures": 12,
     "scale": "ヨナ抜き短音階",
     "chords": [
@@ -2869,7 +2959,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "江戸時代末期から明治にかけて広まった日本の伝統的な集団遊びのわらべうたです。二組に分かれて掛け合いながら進む軽快なリズムが、今も子どもたちに親しまれています。",
     "theory": "ニ短調（♭1つ）・4/4拍子・12小節。ヨナ抜き短音階的な明快な5音構造を持ち、DmとGmのトニック–サブドミナント往復だけで躍動感あるコール＆レスポンスを形成しています。ペンタトニックの短調版を体で覚えるのに最適です。",
     "solfege_xml": "scores/leadsheets_solfege/093_hana_ichimonme.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/093_hana_ichimonme.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/093_hana_ichimonme.pdf",
+    "vocal_audio": "audio/solfege/093_hana_ichimonme.mp3"
   },
   {
     "id": "094_soran_bushi",
@@ -2882,7 +2973,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統民謡（PD確定）",
     "key": "Am",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 104,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2900,7 +2991,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "北海道の日本海沿岸で行われたニシン漁の労作歌として生まれた日本を代表する民謡です。「ヤーレンソーラン」の力強い掛け声とともに網を引く漁師の息遣いが込められています。",
     "theory": "イ短調・4/4拍子・12小節。力強い民謡旋法（ラ–ド–レ–ミ–ソ）を基調とし、Am–G–Am–Dm–Amという導音を使わないモーダルな短調進行（i–VII–i–iv–i）が海の男たちの豪快なエネルギーを支えます。ロックやジャズフュージョン風のアレンジにも抜群に映える名旋律です。",
     "solfege_xml": "scores/leadsheets_solfege/094_soran_bushi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/094_soran_bushi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/094_soran_bushi.pdf",
+    "vocal_audio": "audio/solfege/094_soran_bushi.mp3"
   },
   {
     "id": "095_aizu_bandaisan",
@@ -2913,7 +3005,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統民謡（PD確定）",
     "key": "Am",
     "time": "4/4",
-    "tempo": 95,
+    "tempo": 100,
     "measures": 8,
     "scale": "都節音階（陰旋法）",
     "chords": [
@@ -2931,7 +3023,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "福島県会津地方に伝わる盆踊り唄・座敷唄の代表作です。霊峰・磐梯山と小原庄助さんのユーモラスな逸話を軽快な囃子詞に乗せて歌い、全国的な人気民謡となりました。",
     "theory": "イ短調・4/4拍子・8小節。都節音階（陰旋法）の味わい深い響きに、Am–Dm–Am–G–Cと平行長調Cへ一瞬明るく抜ける和声進行が粋なコントラストを生みます。8小節という引き締まった尺で、民謡のグルーヴと和声アレンジの妙を楽しめます。",
     "solfege_xml": "scores/leadsheets_solfege/095_aizu_bandaisan.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/095_aizu_bandaisan.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/095_aizu_bandaisan.pdf",
+    "vocal_audio": "audio/solfege/095_aizu_bandaisan.mp3"
   },
   {
     "id": "096_hanagasa_ondo",
@@ -2944,7 +3037,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統民謡（PD確定）",
     "key": "Em",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 108,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2962,7 +3055,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "山形県尾花沢市での土木工事の作業唄（土突き唄）から発展し、戦後は「山形花笠まつり」の踊り唄として全国に広まった東北を代表する民謡です。",
     "theory": "ホ短調（♯1つ）・4/4拍子・12小節。民謡旋法の明快なリズムと掛け声（「ヤッショ マカショ」）が特徴で、平行長調のG–C–GからB7–Emへと力強く解決する和声展開が祭りの高揚感を演出します。長短の響きを行き来するアレンジの好例です。",
     "solfege_xml": "scores/leadsheets_solfege/096_hanagasa_ondo.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/096_hanagasa_ondo.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/096_hanagasa_ondo.pdf",
+    "vocal_audio": "audio/solfege/096_hanagasa_ondo.mp3"
   },
   {
     "id": "097_kiso_bushi",
@@ -2975,7 +3069,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統民謡（PD確定）",
     "key": "Dm",
     "time": "4/4",
-    "tempo": 133,
+    "tempo": 104,
     "measures": 6,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -2993,7 +3087,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "長野県木曽谷に伝わる名民謡です。木曽の御嶽山と豊かな森林、中山道の宿場町の風情をゆったりした節回しと「ナンジャラホイ」の囃子で歌い継いでいます。",
     "theory": "ニ短調（♭1つ）・4/4拍子・6小節。日本の民謡旋法が持つ素朴な陰影を、C–Dm–C–F–Gmという平行長調Fを含む柔らかなモーダル進行で包み込んでいます。6小節の簡潔な繰り返しの中に、山の雄大さと温もりが凝縮されています。",
     "solfege_xml": "scores/leadsheets_solfege/097_kiso_bushi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/097_kiso_bushi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/097_kiso_bushi.pdf",
+    "vocal_audio": "audio/solfege/097_kiso_bushi.mp3"
   },
   {
     "id": "098_sado_okesa",
@@ -3006,7 +3101,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統民謡（PD確定）",
     "key": "Am",
     "time": "4/4",
-    "tempo": 80,
+    "tempo": 88,
     "measures": 12,
     "scale": "自然的短音階・日本民謡旋法",
     "chords": [
@@ -3024,7 +3119,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "新潟県佐渡島に伝わる日本三大民謡のひとつです。九州のハイヤ節が北前船の航路を通じて佐渡へ伝わり、洗練された哀調と優雅な踊りを備えた名曲へと昇華しました。",
     "theory": "イ短調・4/4拍子・12小節。独特の揺らぎを持つ民謡旋法に、Am–E7の引き締まった和声が寄り添い、情緒あふれる緩やかなビートを生み出します。装飾音やこぶしのニュアンスを意識しながら、メロディの歌い回しを磨くのに最適な一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/098_sado_okesa.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/098_sado_okesa.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/098_sado_okesa.pdf",
+    "vocal_audio": "audio/solfege/098_sado_okesa.mp3"
   },
   {
     "id": "099_kuroda_bushi",
@@ -3037,7 +3133,7 @@ window.OTOTOKI_LEADSHEETS = [
     "pd_basis": "伝統民謡（PD確定）",
     "key": "Gm",
     "time": "4/4",
-    "tempo": 120,
+    "tempo": 72,
     "measures": 16,
     "scale": "都節音階（陰旋法）",
     "chords": [
@@ -3055,7 +3151,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "福岡県（筑前）に伝わる日本屈指の格調高い民謡です。平安時代の雅楽『越天楽』の旋律を源流とし、黒田藩の武士・母里太兵衛が名槍「日本号」を飲み取った豪快な逸話を歌います。",
     "theory": "ト短調（♭2つ）・4/4拍子・16小節。雅楽の律旋法・都節音階（陰旋法）の荘厳な響きを現代のコード進行（Gm–Cm–Gm–D7–Gm）へと橋渡しした歴史的価値の高い旋律です。ゆったりしたロングトーンと力強い跳躍から、日本音楽の古典美を学べます。",
     "solfege_xml": "scores/leadsheets_solfege/099_kuroda_bushi.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/099_kuroda_bushi.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/099_kuroda_bushi.pdf",
+    "vocal_audio": "audio/solfege/099_kuroda_bushi.mp3"
   },
   {
     "id": "100_itsuki_no_komoriuta",
@@ -3083,6 +3180,7 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "熊本県球磨郡五木村に伝わる子守唄です。貧しい時代、子守り奉公に出された少女たちの切ない心情と故郷への想いが込められた、日本民謡の中でも屈指の叙情を誇る名曲です。",
     "theory": "イ短調・3/4拍子・9小節。自然的短音階・日本民謡旋法の哀切な旋律を、Am–Dmの穏やかなトニック–サブドミナント進行が静かに支えます。9小節という非対称な尺と3拍子の揺らぎが深い余韻を生み、感情を込めた表現の到達点として味わいたい一曲です。",
     "solfege_xml": "scores/leadsheets_solfege/100_itsuki_no_komoriuta.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/100_itsuki_no_komoriuta.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/100_itsuki_no_komoriuta.pdf",
+    "vocal_audio": "audio/solfege/100_itsuki_no_komoriuta.mp3"
   }
 ];

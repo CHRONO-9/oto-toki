@@ -54,10 +54,10 @@
         <direction-type>
           <metronome>
             <beat-unit>quarter</beat-unit>
-            <per-minute>95</per-minute>
+            <per-minute>100</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="95"/>
+        <sound tempo="100"/>
       </direction>
       <note>
         <rest/>

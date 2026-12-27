@@ -82,10 +82,10 @@
         <direction-type>
           <metronome>
             <beat-unit>quarter</beat-unit>
-            <per-minute>135</per-minute>
+            <per-minute>120</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="135"/>
+        <sound tempo="120"/>
       </direction>
       <harmony print-frame="no">
         <root>
