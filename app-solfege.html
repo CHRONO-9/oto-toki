@@ -789,45 +789,55 @@
       });
     };
 
+    let labSeqTimers = [];
+    function clearLabSeqTimers() {
+      labSeqTimers.forEach(t => clearTimeout(t));
+      labSeqTimers = [];
+    }
+
     window.playLabScale = function () {
+      clearLabSeqTimers();
       const sc = SCALES[labScale];
       const seq = [...sc.semis, 12];
       seq.forEach((semi, idx) => {
-        setTimeout(() => {
+        const tid = setTimeout(() => {
           const m = 60 + labKey + semi;
           const syl = semi === 12 ? 'do' : sc.syls[idx];
-          playLabNote(m, 0.46, syl);
+          playLabNote(m, 0.76, syl);
           lightLabKeyByMidi(m);
           showLabInfo(semi % 12, syl, m);
-        }, idx * 380);
+        }, idx * 720);
+        labSeqTimers.push(tid);
       });
     };
 
     window.playLabPhrase = function (type) {
+      clearLabSeqTimers();
       const base = 60 + labKey;
       const phrases = {
         guide: [
-          { semi: 2, syl: 're', dur: 0.4 },
-          { semi: 5, syl: 'fa', dur: 0.5 },
-          { semi: 4, syl: 'mi', dur: 0.8 },
-          { semi: 11, syl: 'ti', dur: 0.45 },
-          { semi: 12, syl: 'do', dur: 0.9 }
+          { semi: 2, syl: 're', dur: 0.55 },
+          { semi: 5, syl: 'fa', dur: 0.65 },
+          { semi: 4, syl: 'mi', dur: 0.85 },
+          { semi: 11, syl: 'ti', dur: 0.60 },
+          { semi: 12, syl: 'do', dur: 0.90 }
         ],
         yona: [
-          { semi: 7, syl: 'sol', dur: 0.45 },
-          { semi: 4, syl: 'mi', dur: 0.45 },
-          { semi: 2, syl: 're', dur: 0.45 },
-          { semi: 0, syl: 'do', dur: 0.9 }
+          { semi: 7, syl: 'sol', dur: 0.58 },
+          { semi: 4, syl: 'mi', dur: 0.58 },
+          { semi: 2, syl: 're', dur: 0.58 },
+          { semi: 0, syl: 'do', dur: 0.90 }
         ]
       };
       const items = phrases[type] || phrases.yona;
       items.forEach((it, idx) => {
-        setTimeout(() => {
+        const tid = setTimeout(() => {
           const m = base + it.semi;
           playLabNote(m, it.dur, it.syl);
           lightLabKeyByMidi(m);
           showLabInfo(it.semi % 12, it.syl, m);
-        }, idx * 450);
+        }, idx * 600);
+        labSeqTimers.push(tid);
       });
     };
 
