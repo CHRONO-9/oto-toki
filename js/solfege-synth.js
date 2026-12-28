@@ -1,76 +1,61 @@
 /**
- * オトトキ — Solfege Singing Synthesizer (Yoko DiffSinger Corpus Sampler + Formant Fallback)
+ * オトトキ — Solfege Singing Synthesizer
+ * Uses dedicated studio-rendered Yoko DiffSinger 3-register sprite (audio/solfege/yoko_syllables.mp3)
+ * with Web Audio formant synthesis fallback for offline/file:// environments.
  */
 (function () {
-  let noiseBuf = null;
   const bufferCache = {};
   const loadingPromises = {};
-
-  // Curated long, clean syllable clips from existing Yoko DiffSinger MP3 tracks
-  const CORPUS_CLIPS = {
-    do:  { song: '007_umi_matsubara', start: 13.125, dur: 1.15, midi: 65 },
-    re:  { song: '007_umi_matsubara', start: 2.500,  dur: 0.58, midi: 67 },
-    mi:  { song: '007_umi_matsubara', start: 33.750, dur: 1.15, midi: 69 },
-    fa:  { song: '007_umi_matsubara', start: 5.000,  dur: 0.58, midi: 70 },
-    sol: { song: '007_umi_matsubara', start: 20.625, dur: 1.15, midi: 72 },
-    la:  { song: '007_umi_matsubara', start: 35.625, dur: 1.15, midi: 74 },
-    ti:  { song: '007_umi_matsubara', start: 10.000, dur: 0.58, midi: 64 },
-    me:  { song: '049_kono_michi',    start: 8.684,  dur: 1.10, midi: 71 },
-    le:  { song: '049_kono_michi',    start: 7.105,  dur: 0.72, midi: 64 },
-    te:  { song: '049_kono_michi',    start: 6.316,  dur: 0.72, midi: 66 },
-    ra:  { song: '049_kono_michi',    start: 11.053, dur: 0.72, midi: 69 },
-    fi:  { song: '105_santa_lucia',   start: 20.625, dur: 0.30, midi: 66 },
-    se:  { song: '105_santa_lucia',   start: 9.688,  dur: 0.30, midi: 66 }
-  };
+  const SPRITE_ID = 'yoko_syllables';
 
   function getCtx() {
-    const ctx = window.getSharedAudioCtx ? window.getSharedAudioCtx() : null;
-    if (!ctx) return null;
-    if (!noiseBuf) {
-      const len = ctx.sampleRate * 0.25;
-      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-    }
-    return ctx;
+    return window.getSharedAudioCtx ? window.getSharedAudioCtx() : null;
   }
 
-  function loadSongBuffer(songId) {
-    if (bufferCache[songId]) return Promise.resolve(bufferCache[songId]);
-    if (loadingPromises[songId]) return loadingPromises[songId];
+  function loadAudioBuffer(fileKey) {
+    if (bufferCache[fileKey]) return Promise.resolve(bufferCache[fileKey]);
+    if (loadingPromises[fileKey]) return loadingPromises[fileKey];
     const ctx = getCtx();
     if (!ctx) return Promise.resolve(null);
-    loadingPromises[songId] = fetch(`audio/solfege/${songId}.mp3`)
+    loadingPromises[fileKey] = fetch(`audio/solfege/${fileKey}.mp3`)
       .then(res => res.ok ? res.arrayBuffer() : null)
       .then(ab => ab ? ctx.decodeAudioData(ab) : null)
       .then(buf => {
-        if (buf) bufferCache[songId] = buf;
+        if (buf) bufferCache[fileKey] = buf;
         return buf;
       })
       .catch(() => null);
-    return loadingPromises[songId];
+    return loadingPromises[fileKey];
   }
 
-  function preloadCoreCorpus() {
-    ['007_umi_matsubara', '049_kono_michi', '105_santa_lucia'].forEach(loadSongBuffer);
+  function pickClosestSprite(sprites, targetMidi) {
+    let best = sprites[0];
+    let bestDist = Math.abs(targetMidi - best.midi);
+    for (let i = 1; i < sprites.length; i++) {
+      const d = Math.abs(targetMidi - sprites[i].midi);
+      if (d < bestDist) {
+        best = sprites[i];
+        bestDist = d;
+      }
+    }
+    return best;
   }
 
-  function playCorpusClip(ctx, buf, clip, freq, durSec, gainVal) {
-    const targetMidi = 69 + 12 * Math.log2(freq / 440);
+  function playSpriteClip(ctx, buf, clip, targetMidi, durSec, gainVal) {
     const rate = Math.pow(2, (targetMidi - clip.midi) / 12);
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.playbackRate.setValueAtTime(rate, ctx.currentTime);
 
-    const maxPlay = Math.min(durSec || 0.7, clip.dur / rate);
+    const maxPlay = Math.min(durSec || 0.85, (clip.dur - 0.02) / rate);
     const now = ctx.currentTime;
     const g = ctx.createGain();
-    const peak = Math.min(0.95, (gainVal || 0.24) * 3.0);
-    const fadeOut = Math.min(0.08, maxPlay * 0.25);
+    const peak = Math.min(0.96, (gainVal || 0.28) * 3.2);
+    const fadeOut = Math.min(0.075, maxPlay * 0.22);
 
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(peak, now + 0.015);
-    g.gain.setValueAtTime(peak, Math.max(now + 0.02, now + maxPlay - fadeOut));
+    g.gain.linearRampToValueAtTime(peak, now + 0.004);
+    g.gain.setValueAtTime(peak, Math.max(now + 0.01, now + maxPlay - fadeOut));
     g.gain.exponentialRampToValueAtTime(0.0001, now + maxPlay);
 
     src.connect(g);
@@ -79,7 +64,7 @@
     src.stop(now + maxPlay + 0.02);
   }
 
-  // --- Formant Fallback (when offline/file:// or unclipped syllable) ---
+  // --- Formant Fallback (when offline/file:// or still loading) ---
   const VOWEL_FORMANTS = {
     a: [{ f: 780, q: 7, g: 1.0 }, { f: 1280, q: 9, g: 0.65 }, { f: 2650, q: 11, g: 0.25 }],
     e: [{ f: 500, q: 7, g: 0.95 }, { f: 1900, q: 9, g: 0.7 }, { f: 2550, q: 11, g: 0.28 }],
@@ -145,27 +130,36 @@
   }
 
   window.OtotokiSolfegeSynth = {
-    preload: preloadCoreCorpus,
+    preload: function () {
+      loadAudioBuffer(SPRITE_ID);
+    },
     playVoice: function (freq, durSec, solfText, gainVal) {
       const ctx = getCtx();
       if (!ctx) return;
       const key = (solfText || 'do').split('/')[0].toLowerCase().trim();
-      const clip = CORPUS_CLIPS[key];
-      if (clip) {
-        const cached = bufferCache[clip.song];
+      const targetMidi = 69 + 12 * Math.log2(freq / 440);
+      const spriteMap = window.YOKO_SYLLABLE_SPRITES;
+
+      if (spriteMap && spriteMap[key]) {
+        const cached = bufferCache[SPRITE_ID];
         if (cached) {
-          playCorpusClip(ctx, cached, clip, freq, durSec, gainVal);
+          const clip = pickClosestSprite(spriteMap[key], targetMidi);
+          playSpriteClip(ctx, cached, clip, targetMidi, durSec, gainVal);
           return;
         }
-        // Trigger background load for subsequent notes; use fallback for immediate note
-        loadSongBuffer(clip.song);
+        // Load sprite for immediate next playback
+        loadAudioBuffer(SPRITE_ID).then(buf => {
+          if (buf && !bufferCache._firstPlayed) {
+            bufferCache._firstPlayed = true;
+          }
+        });
       }
       playFormantFallback(ctx, freq, durSec, key, gainVal);
     },
     playSongExcerpt: function (songId, startSec, durSec) {
       const ctx = getCtx();
       if (!ctx) return Promise.resolve(false);
-      return loadSongBuffer(songId).then(buf => {
+      return loadAudioBuffer(songId).then(buf => {
         if (!buf) return false;
         const now = ctx.currentTime;
         const src = ctx.createBufferSource();
@@ -173,8 +167,8 @@
         const g = ctx.createGain();
         const d = Math.max(0.4, durSec || 2.0);
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.85, now + 0.02);
-        g.gain.setValueAtTime(0.85, Math.max(now + 0.03, now + d - 0.08));
+        g.gain.linearRampToValueAtTime(0.90, now + 0.015);
+        g.gain.setValueAtTime(0.90, Math.max(now + 0.03, now + d - 0.08));
         g.gain.exponentialRampToValueAtTime(0.0001, now + d);
         src.connect(g);
         g.connect(ctx.destination);
@@ -184,4 +178,12 @@
       });
     }
   };
+
+  function autoWarmup() {
+    window.removeEventListener('pointerdown', autoWarmup);
+    window.removeEventListener('keydown', autoWarmup);
+    loadAudioBuffer(SPRITE_ID);
+  }
+  window.addEventListener('pointerdown', autoWarmup, { passive: true });
+  window.addEventListener('keydown', autoWarmup, { passive: true });
 })();
