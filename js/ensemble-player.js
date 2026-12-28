@@ -134,7 +134,7 @@
       if (buffers) return buffers;
       document.getElementById('ep-status').textContent = '実音フルート音源を読み込み中...';
       buffers = await Promise.all(song.stems.map(async (st) => {
-        const res = await fetch(st.url + '?v=20261228d');
+        const res = await fetch(st.url + '?v=20261228e');
         const arr = await res.arrayBuffer();
         return await audioCtx.decodeAudioData(arr);
       }));
