@@ -3471,7 +3471,7 @@ window.OTOTOKI_LEADSHEETS = [
     "key": "F",
     "time": "2/4",
     "tempo": 116,
-    "measures": 26,
+    "measures": 32,
     "scale": "長音階",
     "chords": [
       "F",
@@ -3489,8 +3489,8 @@ window.OTOTOKI_LEADSHEETS = [
     ],
     "xml": "scores/leadsheets/109_jingle_bells.musicxml",
     "pdf": "scores/leadsheets/pdf/109_jingle_bells.pdf",
-    "origin": "1857年にアメリカのジェームズ・ピアポントが作詞・作曲した冬の定番曲です（Aメロ＋サビの完全構成）。",
-    "theory": "ヘ長調・2/4拍子・26小節（Aメロ＋サビ完全版）。Aメロからサビの同音連打へ、G7（V7/V）を経由して弾むように展開します。",
+    "origin": "1857年にアメリカのジェームズ・ピアポントが作詞・作曲した冬の定番曲です（Aメロ16小節＋サビ16小節の完全構成）。",
+    "theory": "ヘ長調・2/4拍子・32小節（Aメロ16小節＋サビ16小節）。Aメロからサビの同音連打へ、G7（V7/V）を経由して弾むように展開し、最後はC7→Fで鮮やかに終止します。",
     "solfege_xml": "scores/leadsheets_solfege/109_jingle_bells.musicxml",
     "solfege_pdf": "scores/leadsheets_solfege/pdf/109_jingle_bells.pdf",
     "vocal_audio": "audio/solfege/109_jingle_bells.mp3"
