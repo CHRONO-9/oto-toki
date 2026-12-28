@@ -16,6 +16,120 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=1">
   <style>
+    .ens-catalog[hidden],
+    .ens-index-wrap[hidden] {
+      display: none !important;
+    }
+    .ens-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ens-count {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .score-view-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 39, 68, 0.12);
+    }
+    .score-view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary, #4a5568);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .score-view-btn.active {
+      background: #fff;
+      color: var(--accent-primary, #2c5282);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .ens-index-wrap {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(25, 39, 68, 0.11);
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .ens-index-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(25, 39, 68, 0.08);
+      transition: background 0.12s ease;
+    }
+    .ens-index-row:last-child { border-bottom: none; }
+    .ens-index-row:hover { background: #f8fafc; }
+    .ens-index-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 240px;
+      flex: 1 1 340px;
+    }
+    .ens-index-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+      min-width: 34px;
+    }
+    .ens-index-link {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-primary, #2c5282);
+      text-decoration: none;
+    }
+    .ens-index-link:hover { text-decoration: underline; }
+    .ens-index-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .ens-index-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ens-index-play {
+      background: #0f766e;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .ens-index-pdf {
+      background: #1e3a5f;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
     .ens-catalog {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -109,7 +223,15 @@
   </section>
 
   <main class="container" style="max-width: 1040px; margin: 0 auto; padding: 0 16px;">
-    <div class="ens-catalog" id="ens-catalog"></div>
+    <div class="ens-toolbar">
+      <div class="ens-count" id="ens-count"></div>
+      <div class="score-view-toggle" role="group" aria-label="表示切り替え">
+        <button type="button" class="score-view-btn" id="view-btn-cards" onclick="setEnsView('cards', this)">カード表示</button>
+        <button type="button" class="score-view-btn active" id="view-btn-index" onclick="setEnsView('index', this)">📋 インデックス一覧</button>
+      </div>
+    </div>
+    <div class="ens-index-wrap" id="ens-index"></div>
+    <div class="ens-catalog" id="ens-catalog" hidden></div>
   </main>
 
   <footer class="site-footer" style="text-align:center; padding: 32px 16px 96px; color: var(--ink-secondary); font-size: 0.84rem;">
@@ -150,11 +272,32 @@
     </div>
   </div>
 
-  <script src="js/ensembles-data.js?v=20261228m"></script>
+  <script src="js/ensembles-data.js?v=20261228p"></script>
   <script src="js/piano-dock.js?v=20261221h"></script>
   <script>
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    document.getElementById('ens-catalog').innerHTML = (window.OTOTOKI_ENSEMBLES || []).map(item => `
+    const items = window.OTOTOKI_ENSEMBLES || [];
+    document.getElementById('ens-count').textContent = `全 ${items.length} 曲収録（フルート四重奏）`;
+
+    document.getElementById('ens-index').innerHTML = items.map(item => `
+      <div class="ens-index-row">
+        <div class="ens-index-main">
+          <span class="ens-index-num">#${String(item.number).padStart(2, '0')}</span>
+          <a class="ens-index-link" href="${esc(item.pageUrl)}">${esc(item.title)}</a>
+          <div class="ens-index-meta">
+            <span class="ens-badge">${esc(item.keys)}</span>
+            <span class="ens-badge">${esc(item.time)} / ♪=${item.tempo}</span>
+            <span class="ens-badge">${item.measures}小節（${esc(item.durationLabel)}）</span>
+          </div>
+        </div>
+        <div class="ens-index-actions">
+          <a class="ens-index-play" href="${esc(item.pageUrl)}">演奏を聴く</a>
+          <a class="ens-index-pdf" href="${esc(item.pdf)}" target="_blank" rel="noopener">PDF</a>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('ens-catalog').innerHTML = items.map(item => `
       <article class="ens-card">
         <div>
           <span class="ens-num">QUARTET ${String(item.number).padStart(2, '0')}</span>
@@ -173,6 +316,20 @@
         </div>
       </article>
     `).join('');
+
+    function setEnsView(mode, btn) {
+      document.querySelectorAll('.score-view-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const idxEl = document.getElementById('ens-index');
+      const catEl = document.getElementById('ens-catalog');
+      if (mode === 'cards') {
+        idxEl.hidden = true;
+        catEl.hidden = false;
+      } else {
+        idxEl.hidden = false;
+        catEl.hidden = true;
+      }
+    }
   </script>
 </body>
 </html>
