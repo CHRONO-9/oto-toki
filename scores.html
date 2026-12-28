@@ -555,7 +555,7 @@
         <button type="button" class="sp-btn" id="sp-speed-125" onclick="setPlayerSpeed(1.25)">1.25x</button>
         <button type="button" class="sp-btn active" id="sp-voice-toggle" onclick="togglePlayerVoice()">🎤 歌声 ON</button>
         <button type="button" class="sp-btn active" id="sp-chord-toggle" onclick="togglePlayerChords()">伴奏 ON</button>
-        <button type="button" class="sp-btn sp-btn-stop" onclick="stopSolfegePlayback()">■ 停止</button>
+        <button type="button" class="sp-btn sp-btn-stop" onclick="stopSolfegePlayback(true)">■ 停止</button>
       </div>
     </div>
     <div class="sp-stage">
@@ -1008,8 +1008,7 @@
         spRafId = requestAnimationFrame(syncLoop);
         sinsyAudio.addEventListener('ended', () => {
           if (spPlayingId === songId) {
-            stopSolfegePlayback(false);
-            document.getElementById('sp-now-solf').textContent = '✓';
+            stopSolfegePlayback(true);
           }
         });
         return;
@@ -1074,8 +1073,7 @@
       // End timer
       const endMs = Math.max(0, (baseTime + pb.len * secPerBeat - ctx.currentTime) * 1000 + 250);
       spTimers.push(setTimeout(() => {
-        stopSolfegePlayback(false);
-        document.getElementById('sp-now-solf').textContent = '✓';
+        stopSolfegePlayback(true);
       }, endMs));
     }
 
