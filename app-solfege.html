@@ -590,8 +590,9 @@
         window.playCustomTone(midiToFreq(midi), dur);
       }
     }
-    function singSyl(midi, dur, syl, gain = 0.24) {
+    function singSyl(midi, dur, syl, gain = 0.28) {
       if (window.OtotokiSolfegeSynth) {
+        window.OtotokiSolfegeSynth.preload();
         window.OtotokiSolfegeSynth.playVoice(midiToFreq(midi), dur, syl, gain);
       }
     }
@@ -602,8 +603,14 @@
       if (btn) btn.classList.add('active');
     };
     function playLabNote(midi, dur, syl) {
-      if (labVoiceMode === 'both' || labVoiceMode === 'piano') playMidi(midi, dur);
-      if (labVoiceMode === 'both' || labVoiceMode === 'voice') singSyl(midi, dur, syl, labVoiceMode === 'voice' ? 0.28 : 0.22);
+      if (labVoiceMode === 'piano') {
+        playMidi(midi, dur);
+      } else if (labVoiceMode === 'voice') {
+        singSyl(midi, dur, syl, 0.30);
+      } else {
+        playMidi(midi, Math.min(0.28, dur * 0.45));
+        singSyl(midi, dur, syl, 0.28);
+      }
     }
 
     // --- Tab switching ---
@@ -951,14 +958,29 @@
         return;
       }
       if (earCurrent.phrase) {
+        if (earSingPrompt && earCurrent.songMeta && window.OtotokiSolfegeSynth) {
+          const pb = window.OTOTOKI_PLAYBACK[earCurrent.songMeta.id];
+          const secPerB = 60 / (pb.t || 100);
+          const startS = earCurrent.phrase[0][0] * secPerB;
+          const last = earCurrent.phrase[earCurrent.phrase.length - 1];
+          const endS = (last[0] + last[1]) * secPerB;
+          window.OtotokiSolfegeSynth.playSongExcerpt(earCurrent.songMeta.id, startS, endS - startS).then(ok => {
+            if (!ok) {
+              earCurrent.phrase.forEach((n, idx) => {
+                setTimeout(() => singSyl(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42)), n[3], 0.28), idx * 380);
+              });
+            }
+          });
+          return;
+        }
         earCurrent.phrase.forEach((n, idx) => {
           setTimeout(() => {
-            if (earSingPrompt) singSyl(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42)), n[3], 0.24);
+            if (earSingPrompt) singSyl(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42)), n[3], 0.28);
             else playMidi(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42)));
           }, idx * 380);
         });
       } else {
-        if (earSingPrompt) singSyl(earCurrent.targetMidi, 0.9, earCurrent.targetSyl, 0.26);
+        if (earSingPrompt) singSyl(earCurrent.targetMidi, 0.9, earCurrent.targetSyl, 0.28);
         else playMidi(earCurrent.targetMidi, 0.9);
       }
     };
@@ -1164,12 +1186,10 @@
       if (!flashCurrent) return;
       const doMidi = 60 + flashCurrent.keyObj.doPc;
       const targetMidi = doMidi + SYL_INFO[flashCurrent.targetSyl].semi;
-      playMidi(doMidi, 0.52);
-      singSyl(doMidi, 0.52, 'do', 0.22);
+      singSyl(doMidi, 0.55, 'do', 0.28);
       setTimeout(() => {
-        playMidi(targetMidi, 0.85);
-        singSyl(targetMidi, 0.85, flashCurrent.targetSyl, 0.24);
-      }, 540);
+        singSyl(targetMidi, 0.85, flashCurrent.targetSyl, 0.28);
+      }, 560);
     };
 
     window.nextFlashQuestion = function () {

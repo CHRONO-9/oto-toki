@@ -1,34 +1,26 @@
 /**
- * オトトキ — Web Audio Formant Solfege Singing Synthesizer
+ * オトトキ — Solfege Singing Synthesizer (Yoko DiffSinger Corpus Sampler + Formant Fallback)
  */
 (function () {
   let noiseBuf = null;
+  const bufferCache = {};
+  const loadingPromises = {};
 
-  const VOWEL_FORMANTS = {
-    a: [{ f: 780, q: 7, g: 1.0 }, { f: 1280, q: 9, g: 0.65 }, { f: 2650, q: 11, g: 0.25 }],
-    e: [{ f: 500, q: 7, g: 0.95 }, { f: 1900, q: 9, g: 0.7 }, { f: 2550, q: 11, g: 0.28 }],
-    i: [{ f: 310, q: 7, g: 0.95 }, { f: 2350, q: 10, g: 0.65 }, { f: 3050, q: 11, g: 0.25 }],
-    o: [{ f: 470, q: 7, g: 1.05 }, { f: 880, q: 9, g: 0.65 }, { f: 2500, q: 11, g: 0.22 }]
-  };
-
-  const SYL_PHONEMES = {
-    do:  { c: 'd', v: 'o' },
-    di:  { c: 'd', v: 'i' },
-    re:  { c: 'r', v: 'e' },
-    ri:  { c: 'r', v: 'i' },
-    ra:  { c: 'r', v: 'a' },
-    mi:  { c: 'm', v: 'i' },
-    me:  { c: 'm', v: 'e' },
-    fa:  { c: 'f', v: 'a' },
-    fi:  { c: 'f', v: 'i' },
-    sol: { c: 's', v: 'o' },
-    si:  { c: 's', v: 'i' },
-    se:  { c: 's', v: 'e' },
-    la:  { c: 'l', v: 'a' },
-    li:  { c: 'l', v: 'i' },
-    le:  { c: 'l', v: 'e' },
-    ti:  { c: 't', v: 'i' },
-    te:  { c: 't', v: 'e' }
+  // Curated long, clean syllable clips from existing Yoko DiffSinger MP3 tracks
+  const CORPUS_CLIPS = {
+    do:  { song: '007_umi_matsubara', start: 13.125, dur: 1.15, midi: 65 },
+    re:  { song: '007_umi_matsubara', start: 2.500,  dur: 0.58, midi: 67 },
+    mi:  { song: '007_umi_matsubara', start: 33.750, dur: 1.15, midi: 69 },
+    fa:  { song: '007_umi_matsubara', start: 5.000,  dur: 0.58, midi: 70 },
+    sol: { song: '007_umi_matsubara', start: 20.625, dur: 1.15, midi: 72 },
+    la:  { song: '007_umi_matsubara', start: 35.625, dur: 1.15, midi: 74 },
+    ti:  { song: '007_umi_matsubara', start: 10.000, dur: 0.58, midi: 64 },
+    me:  { song: '049_kono_michi',    start: 8.684,  dur: 1.10, midi: 71 },
+    le:  { song: '049_kono_michi',    start: 7.105,  dur: 0.72, midi: 64 },
+    te:  { song: '049_kono_michi',    start: 6.316,  dur: 0.72, midi: 66 },
+    ra:  { song: '049_kono_michi',    start: 11.053, dur: 0.72, midi: 69 },
+    fi:  { song: '105_santa_lucia',   start: 20.625, dur: 0.30, midi: 66 },
+    se:  { song: '105_santa_lucia',   start: 9.688,  dur: 0.30, midi: 66 }
   };
 
   function getCtx() {
@@ -43,116 +35,153 @@
     return ctx;
   }
 
-  function playConsonant(ctx, cons, startAt, durSec, gainScale) {
-    if (!noiseBuf || !cons) return;
-    const specs = {
-      s: { f: 5600, q: 2.2, d: 0.065, g: 0.14, type: 'bandpass' },
-      f: { f: 2600, q: 1.5, d: 0.052, g: 0.12, type: 'bandpass' },
-      t: { f: 3800, q: 1.2, d: 0.032, g: 0.18, type: 'highpass' },
-      d: { f: 1800, q: 2.0, d: 0.026, g: 0.14, type: 'bandpass' },
-      r: { f: 1000, q: 2.5, d: 0.024, g: 0.10, type: 'bandpass' }
-    };
-    const sp = specs[cons];
-    if (!sp) return;
-    const d = Math.min(sp.d, durSec * 0.35);
+  function loadSongBuffer(songId) {
+    if (bufferCache[songId]) return Promise.resolve(bufferCache[songId]);
+    if (loadingPromises[songId]) return loadingPromises[songId];
+    const ctx = getCtx();
+    if (!ctx) return Promise.resolve(null);
+    loadingPromises[songId] = fetch(`audio/solfege/${songId}.mp3`)
+      .then(res => res.ok ? res.arrayBuffer() : null)
+      .then(ab => ab ? ctx.decodeAudioData(ab) : null)
+      .then(buf => {
+        if (buf) bufferCache[songId] = buf;
+        return buf;
+      })
+      .catch(() => null);
+    return loadingPromises[songId];
+  }
+
+  function preloadCoreCorpus() {
+    ['007_umi_matsubara', '049_kono_michi', '105_santa_lucia'].forEach(loadSongBuffer);
+  }
+
+  function playCorpusClip(ctx, buf, clip, freq, durSec, gainVal) {
+    const targetMidi = 69 + 12 * Math.log2(freq / 440);
+    const rate = Math.pow(2, (targetMidi - clip.midi) / 12);
     const src = ctx.createBufferSource();
-    src.buffer = noiseBuf;
-    const flt = ctx.createBiquadFilter();
-    flt.type = sp.type;
-    flt.frequency.setValueAtTime(sp.f, startAt);
-    flt.Q.setValueAtTime(sp.q, startAt);
+    src.buffer = buf;
+    src.playbackRate.setValueAtTime(rate, ctx.currentTime);
+
+    const maxPlay = Math.min(durSec || 0.7, clip.dur / rate);
+    const now = ctx.currentTime;
     const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, startAt);
-    g.gain.linearRampToValueAtTime(sp.g * gainScale, startAt + Math.min(0.008, d * 0.3));
-    g.gain.exponentialRampToValueAtTime(0.0001, startAt + d);
-    src.connect(flt);
-    flt.connect(g);
+    const peak = Math.min(0.95, (gainVal || 0.24) * 3.0);
+    const fadeOut = Math.min(0.08, maxPlay * 0.25);
+
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(peak, now + 0.015);
+    g.gain.setValueAtTime(peak, Math.max(now + 0.02, now + maxPlay - fadeOut));
+    g.gain.exponentialRampToValueAtTime(0.0001, now + maxPlay);
+
+    src.connect(g);
     g.connect(ctx.destination);
-    src.start(startAt);
-    src.stop(startAt + d + 0.01);
+    src.start(now, clip.start, clip.dur);
+    src.stop(now + maxPlay + 0.02);
+  }
+
+  // --- Formant Fallback (when offline/file:// or unclipped syllable) ---
+  const VOWEL_FORMANTS = {
+    a: [{ f: 780, q: 7, g: 1.0 }, { f: 1280, q: 9, g: 0.65 }, { f: 2650, q: 11, g: 0.25 }],
+    e: [{ f: 500, q: 7, g: 0.95 }, { f: 1900, q: 9, g: 0.7 }, { f: 2550, q: 11, g: 0.28 }],
+    i: [{ f: 310, q: 7, g: 0.95 }, { f: 2350, q: 10, g: 0.65 }, { f: 3050, q: 11, g: 0.25 }],
+    o: [{ f: 470, q: 7, g: 1.05 }, { f: 880, q: 9, g: 0.65 }, { f: 2500, q: 11, g: 0.22 }]
+  };
+  const SYL_PHONEMES = {
+    do: { c: 'd', v: 'o' }, di: { c: 'd', v: 'i' }, re: { c: 'r', v: 'e' }, ri: { c: 'r', v: 'i' },
+    ra: { c: 'r', v: 'a' }, mi: { c: 'm', v: 'i' }, me: { c: 'm', v: 'e' }, fa: { c: 'f', v: 'a' },
+    fi: { c: 'f', v: 'i' }, sol: { c: 's', v: 'o' }, si: { c: 's', v: 'i' }, se: { c: 's', v: 'e' },
+    la: { c: 'l', v: 'a' }, li: { c: 'l', v: 'i' }, le: { c: 'l', v: 'e' }, ti: { c: 't', v: 'i' }, te: { c: 't', v: 'e' }
+  };
+
+  function playFormantFallback(ctx, freq, durSec, key, gainVal) {
+    const ph = SYL_PHONEMES[key] || { c: '', v: 'o' };
+    const formants = VOWEL_FORMANTS[ph.v] || VOWEL_FORMANTS.o;
+    const startAt = ctx.currentTime;
+    const d = durSec || 0.65;
+    const gv = gainVal || 0.22;
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, startAt);
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, startAt);
+    env.gain.linearRampToValueAtTime(gv, startAt + 0.03);
+    env.gain.setValueAtTime(gv * 0.85, Math.max(startAt + 0.03, startAt + d - 0.08));
+    env.gain.exponentialRampToValueAtTime(0.0001, startAt + d);
+
+    const mix = ctx.createGain();
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(3600, startAt);
+
+    formants.forEach(fm => {
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(fm.f, startAt);
+      bp.Q.setValueAtTime(fm.q, startAt);
+      const fg = ctx.createGain();
+      fg.gain.setValueAtTime(fm.g * 2.2, startAt);
+      osc.connect(bp);
+      bp.connect(fg);
+      fg.connect(mix);
+    });
+
+    const sub = ctx.createOscillator();
+    const subG = ctx.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(freq, startAt);
+    subG.gain.setValueAtTime(0.32, startAt);
+    sub.connect(subG);
+    subG.connect(mix);
+
+    mix.connect(lp);
+    lp.connect(env);
+    env.connect(ctx.destination);
+    osc.start(startAt);
+    sub.start(startAt);
+    osc.stop(startAt + d + 0.03);
+    sub.stop(startAt + d + 0.03);
   }
 
   window.OtotokiSolfegeSynth = {
+    preload: preloadCoreCorpus,
     playVoice: function (freq, durSec, solfText, gainVal) {
       const ctx = getCtx();
       if (!ctx) return;
-      const startAt = ctx.currentTime;
-      const d = durSec || 0.65;
-      const gv = gainVal || 0.24;
       const key = (solfText || 'do').split('/')[0].toLowerCase().trim();
-      const ph = SYL_PHONEMES[key] || { c: '', v: 'o' };
-      const formants = VOWEL_FORMANTS[ph.v] || VOWEL_FORMANTS.o;
-
-      playConsonant(ctx, ph.c, startAt, d, 1.0);
-      const vowelStart = startAt + (ph.c === 's' || ph.c === 'f' ? Math.min(0.045, d * 0.2) : 0.0);
-
-      const osc = ctx.createOscillator();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, startAt);
-
-      if (ph.c === 'r' || ph.c === 'l' || ph.c === 'd') {
-        osc.frequency.setValueAtTime(freq * 0.975, startAt);
-        osc.frequency.exponentialRampToValueAtTime(freq, startAt + Math.min(0.04, d * 0.25));
-      }
-
-      if (d > 0.28) {
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        lfo.frequency.setValueAtTime(5.2, startAt);
-        lfoGain.gain.setValueAtTime(0.0001, startAt);
-        lfoGain.gain.linearRampToValueAtTime(freq * 0.0085, startAt + Math.min(0.22, d * 0.55));
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-        lfo.start(startAt);
-        lfo.stop(startAt + d + 0.03);
-      }
-
-      const env = ctx.createGain();
-      const atk = (ph.c === 'm' || ph.c === 'l') ? Math.min(0.055, d * 0.25) : Math.min(0.025, d * 0.15);
-      const rel = Math.min(0.085, d * 0.28);
-      env.gain.setValueAtTime(0.0001, vowelStart);
-      env.gain.linearRampToValueAtTime(gv, vowelStart + atk);
-      env.gain.setValueAtTime(gv * 0.88, Math.max(vowelStart + atk, startAt + d - rel));
-      env.gain.exponentialRampToValueAtTime(0.0001, startAt + d);
-
-      const mix = ctx.createGain();
-      mix.gain.setValueAtTime(1.0, startAt);
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(3600, startAt);
-
-      formants.forEach(fm => {
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(fm.f, vowelStart);
-        bp.Q.setValueAtTime(fm.q, vowelStart);
-        const fg = ctx.createGain();
-        fg.gain.setValueAtTime(fm.g * 2.2, vowelStart);
-        if (ph.c === 'm' || ph.c === 'l') {
-          bp.frequency.setValueAtTime(Math.max(250, fm.f * 0.65), startAt);
-          bp.frequency.linearRampToValueAtTime(fm.f, startAt + Math.min(0.05, d * 0.25));
+      const clip = CORPUS_CLIPS[key];
+      if (clip) {
+        const cached = bufferCache[clip.song];
+        if (cached) {
+          playCorpusClip(ctx, cached, clip, freq, durSec, gainVal);
+          return;
         }
-        osc.connect(bp);
-        bp.connect(fg);
-        fg.connect(mix);
+        // Trigger background load for subsequent notes; use fallback for immediate note
+        loadSongBuffer(clip.song);
+      }
+      playFormantFallback(ctx, freq, durSec, key, gainVal);
+    },
+    playSongExcerpt: function (songId, startSec, durSec) {
+      const ctx = getCtx();
+      if (!ctx) return Promise.resolve(false);
+      return loadSongBuffer(songId).then(buf => {
+        if (!buf) return false;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const g = ctx.createGain();
+        const d = Math.max(0.4, durSec || 2.0);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.85, now + 0.02);
+        g.gain.setValueAtTime(0.85, Math.max(now + 0.03, now + d - 0.08));
+        g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        src.connect(g);
+        g.connect(ctx.destination);
+        src.start(now, Math.max(0, startSec || 0), d + 0.05);
+        src.stop(now + d + 0.06);
+        return true;
       });
-
-      const sub = ctx.createOscillator();
-      const subG = ctx.createGain();
-      sub.type = 'sine';
-      sub.frequency.setValueAtTime(freq, startAt);
-      subG.gain.setValueAtTime(0.32, startAt);
-      sub.connect(subG);
-      subG.connect(mix);
-
-      mix.connect(lp);
-      lp.connect(env);
-      env.connect(ctx.destination);
-
-      osc.start(startAt);
-      sub.start(startAt);
-      osc.stop(startAt + d + 0.03);
-      sub.stop(startAt + d + 0.03);
     }
   };
 })();
