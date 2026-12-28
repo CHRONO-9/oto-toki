@@ -1,4 +1,4 @@
-// Shared Flute Quartet Practice Player + Flowing 1-System / Page SVG Score Viewer
+// Shared Flute Quartet Practice Studio (Exact Piecewise Bar Playhead + Click-to-Seek)
 (function () {
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -25,40 +25,24 @@
     let durationSec = Math.round((song.measures * song.beats * 60) / song.tempo);
     let rafId = null;
 
-    // viewMode: 'system' (1段ずつ流れる表示), 'page' (1ページずつ), 'all' (全ページ)
     let viewMode = 'system';
     let curSys = 1;
     let curPage = 1;
     let autoTurn = true;
     const svgCache = {};
 
+    const shortNames = ['Fl.1', 'Fl.2', 'Alto', 'Bass'];
     const root = document.getElementById('ensemble-app');
     root.innerHTML = `
-      <section class="ep-card" aria-label="練習プレイヤー">
-        <div class="ep-header">
-          <div>
-            <div class="ep-badges">
-              <span class="ep-badge">${esc(song.instrumentation)}</span>
-              <span class="ep-badge">調性: ${esc(song.keys)}</span>
-              <span class="ep-badge">${esc(song.time)}拍子 / ♪=${song.tempo}</span>
-              <span class="ep-badge">${song.measures}小節（${esc(song.durationLabel)}）</span>
-            </div>
-            <div class="ep-live" id="ep-status">待機中 — 1/${song.measures}小節目 ｜ ${esc(song.sections[0].label)} ｜ ${esc(song.sections[0].key)} ｜ ♪=${song.tempo}</div>
-          </div>
-          <div class="ep-downloads">
-            <a class="ep-dl ep-dl-pdf" href="${esc(song.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
-            <a class="ep-dl ep-dl-xml" href="${esc(song.xml)}" download>MusicXML</a>
-            <a class="ep-dl ep-dl-mp3" href="${esc(song.mixAudio)}" download>完成音源 MP3</a>
-          </div>
-        </div>
-
-        <div class="ep-transport-row">
-          <div class="ep-main-btns">
+      <section class="ep-deck" aria-label="練習プレイヤー">
+        <div class="ep-row-top">
+          <div class="ep-transport">
             <button type="button" class="ep-play-btn" id="ep-play-btn">▶ 再生</button>
             <button type="button" class="ep-stop-btn" id="ep-stop-btn">■ 停止</button>
+            <span class="ep-live" id="ep-status">1/${song.measures}小節 ｜ ${esc(song.sections[0].label)} ｜ ${esc(song.sections[0].key)} ｜ ♪=${song.tempo}</span>
           </div>
           <div class="ep-speed-group" role="group" aria-label="テンポ調整">
-            <span class="ep-label">テンポ:</span>
+            <span class="ep-label">テンポ</span>
             ${[0.6, 0.75, 0.9, 1.0, 1.15].map((spd) => `
               <button type="button" class="ep-spd-btn ${spd === 1.0 ? 'active' : ''}" data-spd="${spd}">${spd}x</button>
             `).join('')}
@@ -70,25 +54,26 @@
           <span class="ep-time" id="ep-time">0:00 / ${fmtTime(durationSec)}</span>
         </div>
 
-        <div class="ep-parts-grid">
-          ${song.stems.map((st, idx) => `
-            <div class="ep-part" id="ep-part-${idx}">
-              <div class="ep-part-name">${esc(st.label)}</div>
-              <div class="ep-part-actions">
-                <button type="button" class="ep-part-btn is-on" id="ep-mute-${idx}">鳴らす (ON)</button>
-                <button type="button" class="ep-solo-btn" data-idx="${idx}">Solo</button>
+        <div class="ep-row-mixer">
+          <div class="ep-parts-strip">
+            ${song.stems.map((st, idx) => `
+              <div class="ep-chip" id="ep-part-${idx}">
+                <button type="button" class="ep-chip-toggle" id="ep-mute-${idx}">
+                  <span>${shortNames[idx]}</span>
+                  <span class="ep-chip-state" id="ep-state-${idx}">ON</span>
+                </button>
+                <button type="button" class="ep-solo-btn" data-idx="${idx}" title="このパートのみ聴く">Solo</button>
               </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="ep-presets">
-          <span class="ep-label">一人練習プリセット:</span>
-          <button type="button" class="ep-pre-btn" data-pre="all">全パート ON</button>
-          <button type="button" class="ep-pre-btn" data-pre="0">Fl.1 を吹く</button>
-          <button type="button" class="ep-pre-btn" data-pre="1">Fl.2 を吹く</button>
-          <button type="button" class="ep-pre-btn" data-pre="2">Alto を吹く</button>
-          <button type="button" class="ep-pre-btn" data-pre="3">Bass を吹く</button>
+            `).join('')}
+          </div>
+          <div class="ep-presets">
+            <span class="ep-label">練習:</span>
+            <button type="button" class="ep-pre-btn" data-pre="all">全ON</button>
+            <button type="button" class="ep-pre-btn" data-pre="0">Fl.1抜</button>
+            <button type="button" class="ep-pre-btn" data-pre="1">Fl.2抜</button>
+            <button type="button" class="ep-pre-btn" data-pre="2">Alto抜</button>
+            <button type="button" class="ep-pre-btn" data-pre="3">Bass抜</button>
+          </div>
         </div>
       </section>
 
@@ -105,13 +90,18 @@
             <button type="button" class="ep-opt-btn" data-mode="all">全ページ</button>
             <button type="button" class="ep-opt-btn active" id="ep-autoturn-btn">自動追従 ON</button>
           </div>
+          <div class="ep-downloads">
+            <a class="ep-dl ep-dl-pdf" href="${esc(song.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
+            <a class="ep-dl ep-dl-xml" href="${esc(song.xml)}" download>MusicXML</a>
+            <a class="ep-dl ep-dl-mp3" href="${esc(song.mixAudio)}" download>MP3</a>
+          </div>
         </div>
         <div class="ep-score-stage" id="ep-score-stage"></div>
       </section>
 
       <section class="ep-notes-grid" aria-label="アレンジ解説と練習ヒント">
         <div class="ep-note-box">
-          <h3>アレンジの構成・聴きどころ</h3>
+          <h3>アレンジの構成・聴きどころ（${esc(song.keys)}）</h3>
           <p>${esc(song.arrangementNote)}</p>
         </div>
         <div class="ep-note-box">
@@ -132,9 +122,9 @@
     async function loadStems() {
       ensureCtx();
       if (buffers) return buffers;
-      document.getElementById('ep-status').textContent = '実音フルート音源を読み込み中...';
+      document.getElementById('ep-status').textContent = '音源を読み込み中...';
       buffers = await Promise.all(song.stems.map(async (st) => {
-        const res = await fetch(st.url + '?v=20261228e');
+        const res = await fetch(st.url + '?v=20261228f');
         const arr = await res.arrayBuffer();
         return await audioCtx.decodeAudioData(arr);
       }));
@@ -144,11 +134,20 @@
 
     async function fetchSvgDoc(url) {
       if (svgCache[url]) return svgCache[url];
-      const txt = await (await fetch(url + '?v=20261228d')).text();
+      const txt = await (await fetch(url + '?v=20261228f')).text();
       const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
       const svgEl = doc.documentElement;
       svgCache[url] = svgEl;
       return svgEl;
+    }
+
+    function calcPlayheadX(sys, barFloat) {
+      const xs = sys.barXs;
+      const nBars = xs.length - 1;
+      const localFloat = Math.max(0, Math.min(nBars, barFloat - (sys.startBar - 1)));
+      const bIdx = Math.min(nBars - 1, Math.floor(localFloat));
+      const frac = localFloat - bIdx;
+      return xs[bIdx] + frac * (xs[bIdx + 1] - xs[bIdx]);
     }
 
     function buildCroppedSvg(baseSvg, sys, withPlayhead) {
@@ -161,15 +160,36 @@
         const ns = 'http://www.w3.org/2000/svg';
         const line = document.createElementNS(ns, 'line');
         line.setAttribute('id', 'ep-playhead');
-        line.setAttribute('x1', String(sys.xStart));
-        line.setAttribute('x2', String(sys.xStart));
-        line.setAttribute('y1', String(sys.vb[1] + 20));
-        line.setAttribute('y2', String(sys.vb[1] + sys.vb[3] - 20));
+        const initX = sys.barXs[0];
+        line.setAttribute('x1', String(initX));
+        line.setAttribute('x2', String(initX));
+        line.setAttribute('y1', String(sys.vb[1] + 24));
+        line.setAttribute('y2', String(sys.vb[1] + sys.vb[3] - 24));
         line.setAttribute('stroke', '#0f766e');
-        line.setAttribute('stroke-width', '8');
+        line.setAttribute('stroke-width', '7');
         line.setAttribute('stroke-opacity', '0.55');
         line.setAttribute('stroke-linecap', 'round');
         clone.appendChild(line);
+
+        // Click anywhere on current system to jump playback to that exact measure/beat!
+        clone.addEventListener('click', async (ev) => {
+          const rect = clone.getBoundingClientRect();
+          const clickSvgX = ((ev.clientX - rect.left) / rect.width) * sys.vb[2];
+          const xs = sys.barXs;
+          let targetBarFloat = sys.startBar - 1;
+          for (let i = 0; i < xs.length - 1; i++) {
+            if (clickSvgX <= xs[i + 1] || i === xs.length - 2) {
+              const f = Math.max(0, Math.min(1, (clickSvgX - xs[i]) / Math.max(1, xs[i + 1] - xs[i])));
+              targetBarFloat = (sys.startBar - 1) + i + f;
+              break;
+            }
+          }
+          const secPerBar = (song.beats * 60) / song.tempo;
+          const targetSec = targetBarFloat * secPerBar;
+          await loadStems();
+          if (isPlaying) startFromOffset(targetSec);
+          else { startOffset = targetSec; tickUI(); }
+        });
       }
       return clone;
     }
@@ -190,17 +210,20 @@
         const baseSvg = await fetchSvgDoc(sys.img);
         const curWrap = document.createElement('div');
         curWrap.className = 'ep-sys-wrap is-current';
-        curWrap.innerHTML = `<div class="ep-sys-label">▶ 演奏中の段：${sys.startBar}〜${sys.endBar}小節</div>`;
+        curWrap.innerHTML = `<div class="ep-sys-label"><span>▶ 演奏中の段：${sys.startBar}〜${sys.endBar}小節</span><span>楽譜クリックで任意の位置から再生</span></div>`;
         curWrap.appendChild(buildCroppedSvg(baseSvg, sys, true));
 
         stage.innerHTML = '';
         stage.appendChild(curWrap);
 
+        const secPerBar = (song.beats * 60) / song.tempo;
+        updatePlayhead(currentPosition() / secPerBar);
+
         if (nextSys) {
           const nextBase = await fetchSvgDoc(nextSys.img);
           const nextWrap = document.createElement('div');
           nextWrap.className = 'ep-sys-wrap is-next';
-          nextWrap.innerHTML = `<div class="ep-sys-label">次の段（先読み）：${nextSys.startBar}〜${nextSys.endBar}小節</div>`;
+          nextWrap.innerHTML = `<div class="ep-sys-label"><span>次の段（先読み）：${nextSys.startBar}〜${nextSys.endBar}小節</span></div>`;
           nextWrap.appendChild(buildCroppedSvg(nextBase, nextSys, false));
           stage.appendChild(nextWrap);
         }
@@ -244,9 +267,7 @@
       const sys = song.systems[curSys - 1];
       const ph = document.getElementById('ep-playhead');
       if (!sys || !ph) return;
-      const span = sys.endBar - sys.startBar + 1;
-      const frac = Math.max(0, Math.min(1, (barFloat - (sys.startBar - 1)) / span));
-      const x = sys.xStart + frac * (sys.xEnd - sys.xStart);
+      const x = calcPlayheadX(sys, barFloat);
       ph.setAttribute('x1', x.toFixed(1));
       ph.setAttribute('x2', x.toFixed(1));
     }
@@ -266,7 +287,7 @@
       }
       const bpm = Math.round(song.tempo * speed);
       document.getElementById('ep-status').textContent =
-        `${isPlaying ? '再生中' : '一時停止'} — ${bar}/${song.measures}小節目 ｜ ${secInfo.label} ｜ ${secInfo.key} ｜ ♪=${bpm}`;
+        `${bar}/${song.measures}小節 ｜ ${secInfo.label} ｜ ${secInfo.key} ｜ ♪=${bpm}`;
 
       if (autoTurn && isPlaying) {
         if (viewMode === 'system') {
@@ -336,11 +357,9 @@
     function syncMuteUI() {
       muted.forEach((m, idx) => {
         const box = document.getElementById(`ep-part-${idx}`);
-        const btn = document.getElementById(`ep-mute-${idx}`);
+        const st = document.getElementById(`ep-state-${idx}`);
         box.classList.toggle('is-muted', m);
-        btn.classList.toggle('is-on', !m);
-        btn.classList.toggle('is-muted', m);
-        btn.textContent = m ? 'ミュート中' : '鳴らす (ON)';
+        st.textContent = m ? 'MUTE' : 'ON';
         if (gains[idx] && audioCtx) {
           gains[idx].gain.setValueAtTime(m ? 0 : 1, audioCtx.currentTime);
         }
