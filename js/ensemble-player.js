@@ -1,4 +1,4 @@
-// Shared Flute Quartet Practice Player + SVG Score Viewer (with auto page-turn)
+// Shared Flute Quartet Practice Player + Flowing 1-System / Page SVG Score Viewer
 (function () {
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -25,9 +25,12 @@
     let durationSec = Math.round((song.measures * song.beats * 60) / song.tempo);
     let rafId = null;
 
+    // viewMode: 'system' (1段ずつ流れる表示), 'page' (1ページずつ), 'all' (全ページ)
+    let viewMode = 'system';
+    let curSys = 1;
     let curPage = 1;
-    let showAllPages = false;
     let autoTurn = true;
+    const svgCache = {};
 
     const root = document.getElementById('ensemble-app');
     root.innerHTML = `
@@ -82,23 +85,25 @@
         <div class="ep-presets">
           <span class="ep-label">一人練習プリセット:</span>
           <button type="button" class="ep-pre-btn" data-pre="all">全パート ON</button>
-          <button type="button" class="ep-pre-btn" data-pre="0">Fl.1 を吹く（Fl.1 ミュート）</button>
-          <button type="button" class="ep-pre-btn" data-pre="1">Fl.2 を吹く（Fl.2 ミュート）</button>
-          <button type="button" class="ep-pre-btn" data-pre="2">Alto を吹く（Alto ミュート）</button>
-          <button type="button" class="ep-pre-btn" data-pre="3">Bass を吹く（Bass ミュート）</button>
+          <button type="button" class="ep-pre-btn" data-pre="0">Fl.1 を吹く</button>
+          <button type="button" class="ep-pre-btn" data-pre="1">Fl.2 を吹く</button>
+          <button type="button" class="ep-pre-btn" data-pre="2">Alto を吹く</button>
+          <button type="button" class="ep-pre-btn" data-pre="3">Bass を吹く</button>
         </div>
       </section>
 
       <section class="ep-score-card" aria-label="楽譜ビューアー">
         <div class="ep-score-bar">
           <div class="ep-score-nav">
-            <button type="button" class="ep-pg-btn" id="ep-prev-pg">◀ 前のページ</button>
-            <span class="ep-pg-info" id="ep-pg-info">1 / ${song.pages.length} ページ</span>
-            <button type="button" class="ep-pg-btn" id="ep-next-pg">次のページ ▶</button>
+            <button type="button" class="ep-pg-btn" id="ep-prev-pg">◀ 前</button>
+            <span class="ep-pg-info" id="ep-pg-info">1 / ${song.systems.length} 段</span>
+            <button type="button" class="ep-pg-btn" id="ep-next-pg">次 ▶</button>
           </div>
           <div class="ep-score-opts">
-            <button type="button" class="ep-opt-btn active" id="ep-autoturn-btn">自動譜めくり ON</button>
-            <button type="button" class="ep-opt-btn" id="ep-allpages-btn">全ページ一覧</button>
+            <button type="button" class="ep-opt-btn active" data-mode="system">1段ずつ流す</button>
+            <button type="button" class="ep-opt-btn" data-mode="page">1ページずつ</button>
+            <button type="button" class="ep-opt-btn" data-mode="all">全ページ</button>
+            <button type="button" class="ep-opt-btn active" id="ep-autoturn-btn">自動追従 ON</button>
           </div>
         </div>
         <div class="ep-score-stage" id="ep-score-stage"></div>
@@ -129,12 +134,97 @@
       if (buffers) return buffers;
       document.getElementById('ep-status').textContent = '実音フルート音源を読み込み中...';
       buffers = await Promise.all(song.stems.map(async (st) => {
-        const res = await fetch(st.url + '?v=20261228c');
+        const res = await fetch(st.url + '?v=20261228d');
         const arr = await res.arrayBuffer();
         return await audioCtx.decodeAudioData(arr);
       }));
       durationSec = buffers[0].duration;
       return buffers;
+    }
+
+    async function fetchSvgDoc(url) {
+      if (svgCache[url]) return svgCache[url];
+      const txt = await (await fetch(url + '?v=20261228d')).text();
+      const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+      const svgEl = doc.documentElement;
+      svgCache[url] = svgEl;
+      return svgEl;
+    }
+
+    function buildCroppedSvg(baseSvg, sys, withPlayhead) {
+      const clone = baseSvg.cloneNode(true);
+      clone.setAttribute('viewBox', sys.vb.join(' '));
+      clone.removeAttribute('width');
+      clone.removeAttribute('height');
+      clone.setAttribute('class', 'ep-sys-svg');
+      if (withPlayhead) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('id', 'ep-playhead');
+        line.setAttribute('x1', String(sys.xStart));
+        line.setAttribute('x2', String(sys.xStart));
+        line.setAttribute('y1', String(sys.vb[1] + 20));
+        line.setAttribute('y2', String(sys.vb[1] + sys.vb[3] - 20));
+        line.setAttribute('stroke', '#0f766e');
+        line.setAttribute('stroke-width', '8');
+        line.setAttribute('stroke-opacity', '0.55');
+        line.setAttribute('stroke-linecap', 'round');
+        clone.appendChild(line);
+      }
+      return clone;
+    }
+
+    async function renderScoreView() {
+      const stage = document.getElementById('ep-score-stage');
+      const info = document.getElementById('ep-pg-info');
+      const prevBtn = document.getElementById('ep-prev-pg');
+      const nextBtn = document.getElementById('ep-next-pg');
+
+      if (viewMode === 'system') {
+        const sys = song.systems[curSys - 1];
+        const nextSys = song.systems[curSys] || null;
+        info.textContent = `${curSys} / ${song.systems.length} 段（${sys.startBar}〜${sys.endBar}小節）`;
+        prevBtn.disabled = curSys <= 1;
+        nextBtn.disabled = curSys >= song.systems.length;
+
+        const baseSvg = await fetchSvgDoc(sys.img);
+        const curWrap = document.createElement('div');
+        curWrap.className = 'ep-sys-wrap is-current';
+        curWrap.innerHTML = `<div class="ep-sys-label">▶ 演奏中の段：${sys.startBar}〜${sys.endBar}小節</div>`;
+        curWrap.appendChild(buildCroppedSvg(baseSvg, sys, true));
+
+        stage.innerHTML = '';
+        stage.appendChild(curWrap);
+
+        if (nextSys) {
+          const nextBase = await fetchSvgDoc(nextSys.img);
+          const nextWrap = document.createElement('div');
+          nextWrap.className = 'ep-sys-wrap is-next';
+          nextWrap.innerHTML = `<div class="ep-sys-label">次の段（先読み）：${nextSys.startBar}〜${nextSys.endBar}小節</div>`;
+          nextWrap.appendChild(buildCroppedSvg(nextBase, nextSys, false));
+          stage.appendChild(nextWrap);
+        }
+      } else if (viewMode === 'page') {
+        const p = song.pages[curPage - 1];
+        info.textContent = `${curPage} / ${song.pages.length} ページ`;
+        prevBtn.disabled = curPage <= 1;
+        nextBtn.disabled = curPage >= song.pages.length;
+        stage.innerHTML = `
+          <div class="ep-page-wrap">
+            <img src="${esc(p.img)}" alt="${esc(song.title)} ${curPage}ページ" class="ep-page-img">
+          </div>
+        `;
+      } else {
+        info.textContent = `全 ${song.pages.length} ページ`;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        stage.innerHTML = song.pages.map((p, i) => `
+          <div class="ep-page-wrap">
+            <div class="ep-page-caption">Page ${i + 1} / ${song.pages.length}（${p.startBar}〜${p.endBar}小節）</div>
+            <img src="${esc(p.img)}" alt="${esc(song.title)} ${i + 1}ページ" class="ep-page-img">
+          </div>
+        `).join('');
+      }
     }
 
     function stopSourcesOnly() {
@@ -149,26 +239,16 @@
       return Math.min(durationSec, startOffset + (audioCtx.currentTime - startCtxTime) * speed);
     }
 
-    function renderScorePages() {
-      const stage = document.getElementById('ep-score-stage');
-      if (showAllPages) {
-        stage.innerHTML = song.pages.map((p, i) => `
-          <div class="ep-page-wrap">
-            <div class="ep-page-caption">Page ${i + 1} / ${song.pages.length}（${p.startBar}〜${p.endBar}小節）</div>
-            <img src="${esc(p.img)}" alt="${esc(song.title)} ${i + 1}ページ" class="ep-page-img">
-          </div>
-        `).join('');
-      } else {
-        const p = song.pages[curPage - 1];
-        stage.innerHTML = `
-          <div class="ep-page-wrap">
-            <img src="${esc(p.img)}" alt="${esc(song.title)} ${curPage}ページ" class="ep-page-img">
-          </div>
-        `;
-      }
-      document.getElementById('ep-pg-info').textContent = `${curPage} / ${song.pages.length} ページ`;
-      document.getElementById('ep-prev-pg').disabled = showAllPages || curPage <= 1;
-      document.getElementById('ep-next-pg').disabled = showAllPages || curPage >= song.pages.length;
+    function updatePlayhead(barFloat) {
+      if (viewMode !== 'system') return;
+      const sys = song.systems[curSys - 1];
+      const ph = document.getElementById('ep-playhead');
+      if (!sys || !ph) return;
+      const span = sys.endBar - sys.startBar + 1;
+      const frac = Math.max(0, Math.min(1, (barFloat - (sys.startBar - 1)) / span));
+      const x = sys.xStart + frac * (sys.xEnd - sys.xStart);
+      ph.setAttribute('x1', x.toFixed(1));
+      ph.setAttribute('x2', x.toFixed(1));
     }
 
     function tickUI() {
@@ -178,7 +258,8 @@
       document.getElementById('ep-time').textContent = `${fmtTime(pos / speed)} / ${fmtTime(durationSec / speed)}`;
 
       const secPerBar = (song.beats * 60) / song.tempo;
-      const bar = Math.min(song.measures, Math.max(1, Math.floor(pos / secPerBar) + 1));
+      const barFloat = pos / secPerBar;
+      const bar = Math.min(song.measures, Math.max(1, Math.floor(barFloat) + 1));
       let secInfo = song.sections[0];
       for (const s of song.sections) {
         if (bar >= s.start) secInfo = s;
@@ -187,13 +268,22 @@
       document.getElementById('ep-status').textContent =
         `${isPlaying ? '再生中' : '一時停止'} — ${bar}/${song.measures}小節目 ｜ ${secInfo.label} ｜ ${secInfo.key} ｜ ♪=${bpm}`;
 
-      if (autoTurn && !showAllPages && isPlaying) {
-        const pageIdx = song.pages.findIndex((p) => bar >= p.startBar && bar <= p.endBar);
-        if (pageIdx >= 0 && pageIdx + 1 !== curPage) {
-          curPage = pageIdx + 1;
-          renderScorePages();
+      if (autoTurn && isPlaying) {
+        if (viewMode === 'system') {
+          const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
+          if (sIdx >= 0 && sIdx + 1 !== curSys) {
+            curSys = sIdx + 1;
+            renderScoreView();
+          }
+        } else if (viewMode === 'page') {
+          const pIdx = song.pages.findIndex((p) => bar >= p.startBar && bar <= p.endBar);
+          if (pIdx >= 0 && pIdx + 1 !== curPage) {
+            curPage = pIdx + 1;
+            renderScoreView();
+          }
         }
       }
+      updatePlayhead(barFloat);
 
       if (isPlaying) rafId = requestAnimationFrame(tickUI);
     }
@@ -321,23 +411,28 @@
     });
 
     document.getElementById('ep-prev-pg').addEventListener('click', () => {
-      if (curPage > 1) { curPage--; renderScorePages(); }
+      if (viewMode === 'system' && curSys > 1) { curSys--; renderScoreView(); }
+      else if (viewMode === 'page' && curPage > 1) { curPage--; renderScoreView(); }
     });
     document.getElementById('ep-next-pg').addEventListener('click', () => {
-      if (curPage < song.pages.length) { curPage++; renderScorePages(); }
+      if (viewMode === 'system' && curSys < song.systems.length) { curSys++; renderScoreView(); }
+      else if (viewMode === 'page' && curPage < song.pages.length) { curPage++; renderScoreView(); }
     });
+
+    document.querySelectorAll('.ep-opt-btn[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.mode;
+        document.querySelectorAll('.ep-opt-btn[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === viewMode));
+        renderScoreView();
+      });
+    });
+
     document.getElementById('ep-autoturn-btn').addEventListener('click', (e) => {
       autoTurn = !autoTurn;
       e.target.classList.toggle('active', autoTurn);
-      e.target.textContent = autoTurn ? '自動譜めくり ON' : '自動譜めくり OFF';
-    });
-    document.getElementById('ep-allpages-btn').addEventListener('click', (e) => {
-      showAllPages = !showAllPages;
-      e.target.classList.toggle('active', showAllPages);
-      e.target.textContent = showAllPages ? '1ページずつ表示' : '全ページ一覧';
-      renderScorePages();
+      e.target.textContent = autoTurn ? '自動追従 ON' : '自動追従 OFF';
     });
 
-    renderScorePages();
+    renderScoreView();
   };
 })();
