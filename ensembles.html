@@ -26,7 +26,61 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
+    }
+    .ens-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .ens-filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(25, 39, 68, 0.10);
+    }
+    .ens-filter-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ens-filter-btn.active {
+      background: #0f766e;
+      color: #fff;
+    }
+    .ens-filter-btn[data-diff].active {
+      background: #1e3a5f;
+      color: #fff;
+    }
+    .diff-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .diff-初級 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .diff-中級 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .diff-上級 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .form-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
     .ens-count {
       font-size: 0.88rem;
@@ -230,6 +284,20 @@
         <button type="button" class="score-view-btn active" id="view-btn-index" onclick="setEnsView('index', this)">📋 インデックス一覧</button>
       </div>
     </div>
+    <div class="ens-filters">
+      <div class="ens-filter-group" role="group" aria-label="編成で絞り込み">
+        <button type="button" class="ens-filter-btn active" data-form="all" onclick="setFormFilter('all', this)">編成: すべて</button>
+        <button type="button" class="ens-filter-btn" data-form="Cフルート4本" onclick="setFormFilter('Cフルート4本', this)">Cフルート4本（基本）</button>
+        <button type="button" class="ens-filter-btn" data-form="Fl.2本＋ピアノ" onclick="setFormFilter('Fl.2本＋ピアノ', this)">Fl.2本＋ピアノ</button>
+        <button type="button" class="ens-filter-btn" data-form="特殊管4重奏" onclick="setFormFilter('特殊管4重奏', this)">特殊管4重奏（看板）</button>
+      </div>
+      <div class="ens-filter-group" role="group" aria-label="難易度で絞り込み">
+        <button type="button" class="ens-filter-btn active" data-diff="all" onclick="setDiffFilter('all', this)">難易度: すべて</button>
+        <button type="button" class="ens-filter-btn" data-diff="初級" onclick="setDiffFilter('初級', this)">初級</button>
+        <button type="button" class="ens-filter-btn" data-diff="中級" onclick="setDiffFilter('中級', this)">中級</button>
+        <button type="button" class="ens-filter-btn" data-diff="上級" onclick="setDiffFilter('上級', this)">上級</button>
+      </div>
+    </div>
     <div class="ens-index-wrap" id="ens-index"></div>
     <div class="ens-catalog" id="ens-catalog" hidden></div>
   </main>
@@ -272,50 +340,86 @@
     </div>
   </div>
 
-  <script src="js/ensembles-data.js?v=20261228q"></script>
+  <script src="js/ensembles-data.js?v=20261229a"></script>
   <script src="js/piano-dock.js?v=20261221h"></script>
   <script>
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const items = window.OTOTOKI_ENSEMBLES || [];
-    document.getElementById('ens-count').textContent = `全 ${items.length} 曲収録（フルート四重奏）`;
+    const allItems = window.OTOTOKI_ENSEMBLES || [];
+    let curForm = 'all';
+    let curDiff = 'all';
 
-    document.getElementById('ens-index').innerHTML = items.map(item => `
-      <div class="ens-index-row">
-        <div class="ens-index-main">
-          <span class="ens-index-num">#${String(item.number).padStart(2, '0')}</span>
-          <a class="ens-index-link" href="${esc(item.pageUrl)}">${esc(item.title)}</a>
-          <div class="ens-index-meta">
-            <span class="ens-badge">${esc(item.keys)}</span>
-            <span class="ens-badge">${esc(item.time)} / ♪=${item.tempo}</span>
-            <span class="ens-badge">${item.measures}小節（${esc(item.durationLabel)}）</span>
+    function renderEnsembles() {
+      const items = allItems.filter(it =>
+        (curForm === 'all' || (it.formation || '特殊管4重奏') === curForm) &&
+        (curDiff === 'all' || (it.difficulty || '') === curDiff)
+      );
+      document.getElementById('ens-count').textContent = `表示中: ${items.length} / 全 ${allItems.length} 曲`;
+
+      if (!items.length) {
+        const emptyHtml = '<p style="padding:24px; text-align:center; color:#64748b; margin:0;">この編成・難易度の楽曲は順次追加予定です。</p>';
+        document.getElementById('ens-index').innerHTML = emptyHtml;
+        document.getElementById('ens-catalog').innerHTML = emptyHtml;
+        return;
+      }
+
+      document.getElementById('ens-index').innerHTML = items.map(item => `
+        <div class="ens-index-row">
+          <div class="ens-index-main">
+            <span class="ens-index-num">#${String(item.number).padStart(2, '0')}</span>
+            <a class="ens-index-link" href="${esc(item.pageUrl)}">${esc(item.title)}</a>
+            <div class="ens-index-meta">
+              ${item.difficulty ? `<span class="diff-badge diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>` : ''}
+              ${item.formation ? `<span class="form-badge">${esc(item.formation)}</span>` : ''}
+              <span class="ens-badge">${esc(item.keys)}</span>
+              <span class="ens-badge">${esc(item.time)} / ♪=${item.tempo}</span>
+              <span class="ens-badge">${item.measures}小節</span>
+            </div>
+          </div>
+          <div class="ens-index-actions">
+            <a class="ens-index-play" href="${esc(item.pageUrl)}">演奏を聴く</a>
+            <a class="ens-index-pdf" href="${esc(item.pdf)}" target="_blank" rel="noopener">PDF</a>
           </div>
         </div>
-        <div class="ens-index-actions">
-          <a class="ens-index-play" href="${esc(item.pageUrl)}">演奏を聴く</a>
-          <a class="ens-index-pdf" href="${esc(item.pdf)}" target="_blank" rel="noopener">PDF</a>
-        </div>
-      </div>
-    `).join('');
+      `).join('');
 
-    document.getElementById('ens-catalog').innerHTML = items.map(item => `
-      <article class="ens-card">
-        <div>
-          <span class="ens-num">QUARTET ${String(item.number).padStart(2, '0')}</span>
-          <h2 class="ens-title">${esc(item.title)}</h2>
-          <p class="ens-sub">作曲：${esc(item.composer)}</p>
-          <div class="ens-badges">
-            <span class="ens-badge">調性: ${esc(item.keys)}</span>
-            <span class="ens-badge">${esc(item.time)} / ♪=${item.tempo}</span>
-            <span class="ens-badge">${item.measures}小節（${esc(item.durationLabel)}）</span>
+      document.getElementById('ens-catalog').innerHTML = items.map(item => `
+        <article class="ens-card">
+          <div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <span class="ens-num" style="margin-bottom:0;">QUARTET ${String(item.number).padStart(2, '0')}</span>
+              ${item.difficulty ? `<span class="diff-badge diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>` : ''}
+              ${item.formation ? `<span class="form-badge">${esc(item.formation)}</span>` : ''}
+            </div>
+            <h2 class="ens-title">${esc(item.title)}</h2>
+            <p class="ens-sub">作曲：${esc(item.composer)}</p>
+            <div class="ens-badges">
+              <span class="ens-badge">調性: ${esc(item.keys)}</span>
+              <span class="ens-badge">${esc(item.time)} / ♪=${item.tempo}</span>
+              <span class="ens-badge">${item.measures}小節（${esc(item.durationLabel)}）</span>
+            </div>
+            <p class="ens-desc">${esc(item.arrangementNote)}</p>
           </div>
-          <p class="ens-desc">${esc(item.arrangementNote)}</p>
-        </div>
-        <div class="ens-actions">
-          <a class="ens-open-btn" href="${esc(item.pageUrl)}">演奏を聴く</a>
-          <a class="ens-pdf-btn" href="${esc(item.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
-        </div>
-      </article>
-    `).join('');
+          <div class="ens-actions">
+            <a class="ens-open-btn" href="${esc(item.pageUrl)}">演奏を聴く</a>
+            <a class="ens-pdf-btn" href="${esc(item.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setFormFilter(f, btn) {
+      curForm = f;
+      document.querySelectorAll('[data-form]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderEnsembles();
+    }
+
+    function setDiffFilter(d, btn) {
+      curDiff = d;
+      document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderEnsembles();
+    }
 
     function setEnsView(mode, btn) {
       document.querySelectorAll('.score-view-btn').forEach(b => b.classList.remove('active'));
@@ -330,6 +434,8 @@
         catEl.hidden = true;
       }
     }
+
+    renderEnsembles();
   </script>
 </body>
 </html>

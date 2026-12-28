@@ -191,9 +191,12 @@ def write_quartet(
                     f'</direction-type></direction>\n'
                 )
             wbar = transpose_bar(raw_bar, tx_semis, cur_flat) if tx_semis else raw_bar
+            use_fl = True if (slug == "068_hamabe_no_uta_flute_quartet" and pid == "P3" and 22 <= mnum <= 40) else cur_flat
+            if tx_semis:
+                wbar = transpose_bar(raw_bar, tx_semis, use_fl)
             dyn_m = dyns.get(mnum)
             for ei, (p, d) in enumerate(wbar):
-                out.append(emit_event(n2m(p) if p != "R" else -1, d, cur_flat, dyn=dyn_m if ei == 0 else None))
+                out.append(emit_event(n2m(p) if p != "R" else -1, d, use_fl, dyn=dyn_m if ei == 0 else None))
             if mnum == n_bars:
                 out.append('      <barline location="right"><bar-style>light-heavy</bar-style></barline>\n')
             out.append("    </measure>\n")
@@ -340,7 +343,7 @@ def build_hamabe():
         concert_keys={1: 2, 25: -1, 41: 2},
         rehearsals={1: "Intro", 5: "A", 21: "B", 25: "C", 41: "D"},
         dynamics={1: "p", 5: "mp", 13: "mf", 21: "mp", 25: "mf", 33: "f", 41: "p", 44: "pp"},
-        use_flat_by_key={2: False, -1: True},
+        use_flat_by_key={2: False, -1: True, 0: True},
     )
 
 

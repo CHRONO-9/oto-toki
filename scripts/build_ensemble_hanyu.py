@@ -362,6 +362,16 @@ def build_score_data():
     alto_Db = [transpose_bar(x, -4) for x in alto_F]
     bass_Db = [transpose_bar(x, -4) for x in bass_F]
 
+    # Ensure Alto Flute written pitch never drops below C4 (concert G3 = MIDI 55)
+    for bi, bar in enumerate(alto_Db):
+        fixed = []
+        for p, d in bar:
+            if p != "R" and n2m(p) < 55:
+                st, al, oc = m2xml(n2m(p) + 12, use_flat=True)
+                p = f"{st}{'b' if al == -1 else '#' if al == 1 else ''}{oc}"
+            fixed.append((p, d))
+        alto_Db[bi] = fixed
+
     for i in range(24):
         if i < 8:
             # m.33-40: Fl.2 sings melody! Fl.1 floats delicate upper harmony (+12 above harm_Db)
@@ -415,6 +425,12 @@ def build_score_data():
         check_bar(fl2[idx], f"fl2 m.{idx + 1}")
         check_bar(alto[idx], f"alto m.{idx + 1}")
         check_bar(bass[idx], f"bass m.{idx + 1}")
+        for p, _ in alto[idx]:
+            if p != "R":
+                assert n2m(p) + 5 >= 60, f"Alto written < C4 at m.{idx+1}: {p}"
+        for p, _ in bass[idx]:
+            if p != "R":
+                assert n2m(p) + 12 >= 60, f"Bass written < C4 at m.{idx+1}: {p}"
 
     return fl1, fl2, alto, bass
 
