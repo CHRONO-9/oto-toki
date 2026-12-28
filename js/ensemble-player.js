@@ -208,15 +208,6 @@
 
         const secPerBar = (song.beats * 60) / song.tempo;
         updatePlayhead(currentPosition() / secPerBar);
-
-        if (nextSys) {
-          const nextBase = await fetchSvgDoc(nextSys.img);
-          const nextWrap = document.createElement('div');
-          nextWrap.className = 'ep-sys-wrap is-next';
-          nextWrap.innerHTML = `<div class="ep-sys-label"><span>次の段（先読み）：${nextSys.startBar}〜${nextSys.endBar}小節</span></div>`;
-          nextWrap.appendChild(buildCroppedSvg(nextBase, nextSys, false));
-          stage.appendChild(nextWrap);
-        }
       } else if (viewMode === 'page') {
         const p = song.pages[curPage - 1];
         info.textContent = `${curPage} / ${song.pages.length} ページ`;
