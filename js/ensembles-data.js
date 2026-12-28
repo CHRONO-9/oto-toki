@@ -174,5 +174,52 @@ window.OTOTOKI_ENSEMBLES = [
     arrangementTheoryHtml: "<p><strong>1. 原曲二部合唱の継承と「隅田川の水面」を描くアルペジオ（[A] ト長調）:</strong> 同じく瀧廉太郎の「花」は元々二部合唱曲であり、Flute 1 と Flute 2 が <strong>3度・6度の平行進行と掛け合い</strong> をそのまま受け継いでいます。一方、Alto Flute（in G）には終始流れるような <strong>8分音符の分散和音（アルペジオ）</strong> を割り当て、隅田川の水面のきらめきとオールを漕ぐリズム感を表現しました。Bass Flute は I（G）– IV（C）– V7（D7）の明確な和声進行で曲全体の推進力を支えます。</p><p><strong>2. 下属調（IV）への転調による開放感の演出（[B]→[C] ト長調→ハ長調）:</strong> ブリッジ [B] で <strong>Dm7 → G7（ハ長調の II–V7）</strong> を置くことで、ト長調から <strong>完全4度上の下属調・ハ長調（C major）</strong> へ転調します。下属調への転調は、属調への転調（緊張・前進）とは対照的に「視界が一気に開けるような開放感と明るさ」をもたらします。[C] では Flute 1 が G5〜G6 の華やかな高音域で主旋律を奏で、春の陽光が水面に反射する情景を描き出します。</p><p><strong>3. D7 による原調回帰と全パートの祝祭的フィナーレ（[D] ハ長調→ト長調）:</strong> [C] の後半から D7（V7）を導いて再びト長調へ戻り、[D] では全4パートが躍動的なシンコペーションと厚い和音で合流し、生命力あふれる春の終止を飾ります。</p>",
     arrangementNote: "Fl.1 と Fl.2 が優雅な二重唱を奏で、アルトフルートが川面のうねりのような8分音符、バスフルートが確かな和声の土台を支える四重奏版です。後半 [C] でハ長調へ4度上転調して輝きを増し、[D] でト長調に戻ります。",
     practiceTip: "アルトフルートの8分音符が重くならないよう、息のスピードを一定に保ちながら Fl.1・Fl.2 の付点リズムと噛み合わせるのがポイントです。"
+  },
+  {
+    id: "016_fuyugeshiki_flute_quartet",
+    pageUrl: "ensemble-016-fuyugeshiki.html",
+    number: 5,
+    title: "冬景色（フルート四重奏）",
+    subtitle: "文部省唱歌 / カノン導入＆Alto独奏・ホ長調転調付きコンサート編曲",
+    composer: "文部省唱歌",
+    lyricist: "文部省唱歌",
+    instrumentation: "Flute 1 / Flute 2 / Alto Flute (in G) / Bass Flute",
+    keys: "G → E → G",
+    time: "3/4",
+    beats: 3,
+    tempo: 76,
+    measures: 72,
+    durationLabel: "約2分50秒",
+    pdf: "scores/ensembles/pdf/016_fuyugeshiki_flute_quartet.pdf",
+    xml: "scores/ensembles/016_fuyugeshiki_flute_quartet.musicxml",
+    mixAudio: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/mix.mp3",
+    stems: [
+      { key: "fl1",  label: "Flute 1（1番主旋律・3番高音カノン）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/fl1.mp3" },
+      { key: "fl2",  label: "Flute 2（コラール内声・模倣対旋律）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/fl2.mp3" },
+      { key: "alto", label: "Alto Flute（in G・2番ソロ主旋律）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/alto.mp3" },
+      { key: "bass", label: "Bass Flute（ペダル低音・8vb）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/bass.mp3" }
+    ],
+    pages: [
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-1.svg", "startBar": 1, "endBar": 8},
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-2.svg", "startBar": 9, "endBar": 20},
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-3.svg", "startBar": 21, "endBar": 32},
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-4.svg", "startBar": 33, "endBar": 44},
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-5.svg", "startBar": 45, "endBar": 56},
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-6.svg", "startBar": 57, "endBar": 68},
+      {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-7.svg", "startBar": 69, "endBar": 72}
+    ],
+    systems: [{"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-1.svg", "vb": [0, 596.4, 2109.8, 1050.3], "startBar": 1, "endBar": 4, "barXs": [527.3, 979.5, 1318.6, 1720.3, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-1.svg", "vb": [0, 1809.0, 2109.8, 1050.3], "startBar": 5, "endBar": 8, "barXs": [346.3, 798.9, 1170.9, 1612.2, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-2.svg", "vb": [0, 188.4, 2109.8, 977.7], "startBar": 9, "endBar": 12, "barXs": [346.3, 771.1, 1187.2, 1635.4, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-2.svg", "vb": [0, 1162.0, 2109.8, 850.6], "startBar": 13, "endBar": 16, "barXs": [346.3, 774.0, 1181.8, 1633.0, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-2.svg", "vb": [0, 2008.7, 2109.8, 850.6], "startBar": 17, "endBar": 20, "barXs": [346.3, 702.5, 1196.4, 1639.4, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-3.svg", "vb": [0, 113.0, 2109.8, 844.7], "startBar": 21, "endBar": 24, "barXs": [346.3, 774.0, 1181.8, 1633.0, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-3.svg", "vb": [0, 948.8, 2109.8, 978.0], "startBar": 25, "endBar": 28, "barXs": [346.3, 730.2, 1113.9, 1497.6, 1881.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-3.svg", "vb": [0, 1917.9, 2109.8, 941.4], "startBar": 29, "endBar": 32, "barXs": [346.3, 845.9, 1275.9, 1706.0, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-4.svg", "vb": [0, 113.0, 2109.8, 894.0], "startBar": 33, "endBar": 36, "barXs": [346.3, 845.9, 1275.9, 1706.0, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-4.svg", "vb": [0, 1039.2, 2109.8, 894.0], "startBar": 37, "endBar": 40, "barXs": [346.3, 845.9, 1275.9, 1706.0, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-4.svg", "vb": [0, 1965.3, 2109.8, 894.0], "startBar": 41, "endBar": 44, "barXs": [346.3, 845.9, 1275.9, 1706.0, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-5.svg", "vb": [0, 195.0, 2109.8, 949.2], "startBar": 45, "endBar": 48, "barXs": [346.3, 785.1, 1162.1, 1539.1, 1916.1]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-5.svg", "vb": [0, 1109.9, 2109.8, 969.3], "startBar": 49, "endBar": 52, "barXs": [346.3, 741.6, 1156.5, 1600.3, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-5.svg", "vb": [0, 2044.9, 2109.8, 814.4], "startBar": 53, "endBar": 56, "barXs": [346.3, 744.2, 1150.8, 1597.6, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-6.svg", "vb": [0, 135.7, 2109.8, 874.7], "startBar": 57, "endBar": 60, "barXs": [346.3, 730.5, 1180.6, 1611.3, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-6.svg", "vb": [0, 1026.5, 2109.8, 874.7], "startBar": 61, "endBar": 64, "barXs": [346.3, 759.0, 1181.4, 1645.5, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-6.svg", "vb": [0, 1917.3, 2109.8, 942.0], "startBar": 65, "endBar": 68, "barXs": [346.3, 785.6, 1224.7, 1652.6, 1984.2]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-7.svg", "vb": [0, 170.7, 2109.8, 1081.4], "startBar": 69, "endBar": 72, "barXs": [346.3, 869.6, 1300.4, 1634.2, 1967.9]}],
+    sections: [
+      { start: 1, label: "Intro", key: "ト長調 (G)" },
+      { start: 9, label: "[A] 1番（コラール）", key: "ト長調 (G)" },
+      { start: 25, label: "[B] 転調ブリッジ", key: "G → E" },
+      { start: 29, label: "[C] 2番（Altoソロ）", key: "ホ長調 (E)" },
+      { start: 45, label: "[D] 復帰ブリッジ", key: "E → G" },
+      { start: 49, label: "[E] 3番（対位法）", key: "ト長調 (G)" },
+      { start: 65, label: "[F] Coda", key: "ト長調 (G)" }
+    ],
+    arrangementTheoryHtml: "<p><strong>1. ポリフォニック・カノン導入と低音ペダル上のコラール（Intro〜[A] ト長調）:</strong> 既存の4曲とは異なり、Intro（1〜8小節）では Bass → Alto → Fl.2 → Fl.1 が2小節ずつ順次参入する<strong>ポリフォニック・カノン</strong>で冬の朝の霧を描きます。1番 [A] では Bass が主音 G3 の<strong>ペダルポイント（保続低音）</strong>を保つ上で、上3声が透明なコラール和声を奏で、原曲の <code>G → E7 → Am7 → D7</code> という洗練された循環進行を浮かび上がらせます。</p><p><strong>2. 平行短調経由・ホ長調（♯4つ）への転調と Alto Flute ソロ（[B]→[C] ト長調→ホ長調）:</strong> 2番 [C] では、ト長調から平行短調（Em）とその属七（B7）を経由し、<strong>長6度上／短3度下のホ長調（E major：♯4つ）</strong>へ転調します。ここでは主旋律を <strong>Alto Flute（in G）のソロ</strong> に託し、上の Fl.1・Fl.2 が水面のきらめきを模した8分音符のオスティナートで包み込みます。</p><p><strong>3. 減七ピボット回帰・対位法的クライマックス・プラガル終止（[D]→[E]→[F]）:</strong> [D] で <code>D♯dim7 → Am7 → D7</code> の共通音連結によりト長調へ回帰したあと、3番 [E] では Fl.1（1オクターブ上）と Fl.2 の<strong>模倣対位法</strong>、Bass の歩くような躍動ラインでクライマックスを築き、[F] で同主短調借用の <strong><code>Cm6 → G(add9)</code>（プラガル終止）</strong> で静かに余韻を残します。</p>",
+    arrangementNote: "冬の朝霧・小春凪・夕暮れの移ろいを描く72小節（約2分50秒）のコンサート用四重奏です。Bassからの順次参入カノン、ペダル低音上のコラール、ホ長調（♯4つ）への転調とAlto Fluteのソロ主旋律、3番の模倣対位法、プラガル終止のCodaまで既存4曲と重複しない多彩な手法を盛り込みました。",
+    practiceTip: "2番 [C]（29〜44小節）は Alto Flute が主役です。Fl.1 の8分音符オスティナートは p で軽く粒を揃え、Alto の温かい中音域の歌を引き立てましょう。"
   }
 ];
