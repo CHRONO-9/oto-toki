@@ -32,13 +32,11 @@
     <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="20" font-weight="bold">グリーンスリーヴス（Greensleeves）</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1565" justify="center" valign="top" font-size="11">世界の民謡</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">世界の民謡</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1510" justify="right" valign="top" font-size="10">作曲: イングランド伝承曲</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1510" justify="left" valign="top" font-size="10">作詞: イングランド伝承曲</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: イングランド伝承曲
+作曲: イングランド伝承曲</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">Alas, my love, you do me wrong,
@@ -78,7 +76,7 @@ Greensleeves was my delight.</credit-words>
           </metronome>
         </direction-type>
       </direction>
-      <sound tempo="108"/>
+      <sound tempo="108" />
       <harmony print-frame="no">
         <root>
           <root-step>G</root-step>
@@ -119,7 +117,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -169,7 +167,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -219,7 +217,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -313,7 +311,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -363,7 +361,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -397,7 +395,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -429,7 +427,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
         <accidental>sharp</accidental>
       </note>
       <note>
@@ -465,7 +463,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
       <harmony print-frame="no">
         <root>
@@ -480,7 +478,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
     </measure>
     <measure number="10">
@@ -498,7 +496,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -556,7 +554,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -606,7 +604,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -659,7 +657,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
     </measure>
     <measure number="14">
@@ -677,7 +675,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -735,7 +733,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -792,7 +790,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
         <accidental>sharp</accidental>
       </note>
       <note>
@@ -828,7 +826,7 @@ Greensleeves was my delight.</credit-words>
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>

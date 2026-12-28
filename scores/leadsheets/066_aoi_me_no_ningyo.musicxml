@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">青い眼の人形</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">青い眼の人形</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">大正・昭和初期童謡</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">大正・昭和初期童謡</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 本居長世 (1885-1945)</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 野口雨情 (1882-1945)</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 野口雨情 (1882-1945)
+作曲: 本居長世 (1885-1945)</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="320" justify="left" valign="top" font-size="8.5">青い眼をした お人形は
@@ -79,7 +77,7 @@
             <per-minute>96</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="96"/>
+        <sound tempo="96" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -94,7 +92,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -224,7 +222,7 @@
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>
@@ -328,7 +326,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -375,7 +373,7 @@
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>E</root-step>
@@ -474,7 +472,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -642,7 +640,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -654,7 +652,7 @@
       </note>
     </measure>
     <measure number="9">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>E</root-step>
@@ -777,7 +775,7 @@
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>
@@ -906,7 +904,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -918,7 +916,7 @@
       </note>
     </measure>
     <measure number="13">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>E</root-step>
@@ -1047,7 +1045,7 @@
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>
@@ -1066,7 +1064,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -1196,13 +1194,13 @@
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>
     </measure>
     <measure number="17">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>A</root-step>
@@ -1301,7 +1299,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -1440,7 +1438,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>

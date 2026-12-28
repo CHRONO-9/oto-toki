@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">四季の雨</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">四季の雨</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">文部省唱歌</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 文部省唱歌</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 文部省唱歌
+作曲: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">降るとも見えじ春の雨
@@ -89,7 +87,7 @@
             <per-minute>88</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="88"/>
+        <sound tempo="88" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -98,10 +96,10 @@
         <kind text="">major</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -204,7 +202,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -239,10 +237,10 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -256,7 +254,7 @@
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>D</root-step>
@@ -341,7 +339,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -382,10 +380,10 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <type>quarter</type>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
         </notations>
       </note>
       <harmony print-frame="no">
@@ -400,14 +398,14 @@
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <type>eighth</type>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
         </notations>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -483,7 +481,7 @@
       </note>
     </measure>
     <measure number="9">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -513,7 +511,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -554,10 +552,10 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -662,7 +660,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -674,7 +672,7 @@
       </note>
     </measure>
     <measure number="13">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>G</root-step>
@@ -704,13 +702,13 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>

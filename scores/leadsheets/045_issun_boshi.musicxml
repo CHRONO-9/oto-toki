@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">一寸法師</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">一寸法師</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">明治童謡・唱歌</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">明治童謡・唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 田村虎蔵 (1873-1943)</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 巌谷小波 (1870-1933)</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 巌谷小波 (1870-1933)
+作曲: 田村虎蔵 (1873-1943)</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">指に足りない一寸法師
@@ -97,7 +95,7 @@
             <per-minute>112</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="112"/>
+        <sound tempo="112" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -112,7 +110,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -143,7 +141,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -160,7 +158,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -185,7 +183,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -202,7 +200,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -219,7 +217,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -238,7 +236,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -257,7 +255,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -274,7 +272,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -297,7 +295,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -314,7 +312,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -339,7 +337,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -356,7 +354,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -379,7 +377,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -398,13 +396,13 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>B</root-step>
@@ -419,7 +417,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -436,7 +434,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -453,7 +451,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -470,7 +468,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -495,7 +493,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -518,7 +516,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -537,7 +535,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -557,7 +555,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -574,7 +572,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -597,7 +595,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -614,7 +612,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -633,7 +631,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -650,7 +648,7 @@
         </pitch>
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -669,7 +667,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>

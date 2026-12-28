@@ -32,13 +32,11 @@
     <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="20" font-weight="bold">ロンドンデリーの歌（ダニー・ボーイ）</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1565" justify="center" valign="top" font-size="11">世界の民謡</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">世界の民謡</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1510" justify="right" valign="top" font-size="10">作曲: アイルランド民謡</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1510" justify="left" valign="top" font-size="10">作詞: フレデリック・ウェザリー (1848-1929)</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: フレデリック・ウェザリー (1848-1929)
+作曲: アイルランド民謡</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">Oh, Danny boy, the pipes, the pipes are calling
@@ -76,7 +74,7 @@ It's you, it's you must go and I must bide.</credit-words>
           </metronome>
         </direction-type>
       </direction>
-      <sound tempo="68"/>
+      <sound tempo="68" />
       <note>
         <pitch>
           <step>F</step>
@@ -117,7 +115,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -198,7 +196,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <kind text="7">dominant</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -241,7 +239,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -300,7 +298,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <type>half</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -344,7 +342,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -480,7 +478,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -545,7 +543,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <type>half</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -595,7 +593,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -684,7 +682,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -728,7 +726,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -801,7 +799,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <type>half</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -844,7 +842,7 @@ It's you, it's you must go and I must bide.</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -931,7 +929,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <kind text="7">dominant</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -1062,7 +1060,7 @@ It's you, it's you must go and I must bide.</credit-words>
         <type>half</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>

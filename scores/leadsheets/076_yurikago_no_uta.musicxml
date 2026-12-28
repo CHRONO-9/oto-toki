@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">ゆりかごのうた</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">ゆりかごのうた</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">大正・昭和初期童謡</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">大正・昭和初期童謡</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 草川信 (1893-1948)</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 北原白秋 (1885-1942)</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 北原白秋 (1885-1942)
+作曲: 草川信 (1893-1948)</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">揺籃のうたを カナリヤが歌うよ
@@ -79,7 +77,7 @@
             <per-minute>76</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="76"/>
+        <sound tempo="76" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -142,7 +140,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -161,7 +159,7 @@
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>
@@ -254,13 +252,13 @@
         <type>quarter</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>F</root-step>
@@ -274,7 +272,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -317,7 +315,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -365,7 +363,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -412,10 +410,10 @@
         </pitch>
         <duration>72</duration>
         <type>half</type>
-        <dot/>
+        <dot />
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>

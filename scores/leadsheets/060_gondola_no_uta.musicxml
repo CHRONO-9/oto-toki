@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">ゴンドラの唄</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">ゴンドラの唄</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">大正抒情歌</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">大正抒情歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 中山晋平 (1887-1952)</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 吉井勇 (1886-1960)</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 吉井勇 (1886-1960)
+作曲: 中山晋平 (1887-1952)</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">いのち短し 恋せよ乙女
@@ -89,7 +87,7 @@
             <per-minute>82</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="82"/>
+        <sound tempo="82" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -182,7 +180,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -248,10 +246,10 @@
           <octave>4</octave>
         </pitch>
         <duration>48</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <type>half</type>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
         </notations>
       </note>
       <note>
@@ -260,14 +258,14 @@
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <type>eighth</type>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
         </notations>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -337,7 +335,7 @@
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -359,7 +357,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -425,10 +423,10 @@
           <octave>4</octave>
         </pitch>
         <duration>48</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <type>half</type>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
         </notations>
       </note>
       <note>
@@ -437,14 +435,14 @@
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <type>eighth</type>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
         </notations>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -535,7 +533,7 @@
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <harmony print-frame="no">
         <root>
@@ -577,7 +575,7 @@
       </note>
     </measure>
     <measure number="9">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -606,10 +604,10 @@
           <octave>4</octave>
         </pitch>
         <duration>48</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <type>half</type>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
         </notations>
       </note>
       <note>
@@ -618,14 +616,14 @@
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <type>eighth</type>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
         </notations>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>

@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">村の鍛冶屋</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">村の鍛冶屋</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">文部省唱歌</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 文部省唱歌</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 文部省唱歌
+作曲: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">しばしも休まず つち打つひびき
@@ -79,7 +77,7 @@
             <per-minute>112</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="112"/>
+        <sound tempo="112" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -230,7 +228,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -371,13 +369,13 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -551,7 +549,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -698,7 +696,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>

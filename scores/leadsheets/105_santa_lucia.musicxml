@@ -32,13 +32,11 @@
     <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="20" font-weight="bold">サンタ・ルチア（Santa Lucia）</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1565" justify="center" valign="top" font-size="11">世界の愛唱歌</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">世界の愛唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1510" justify="right" valign="top" font-size="10">作曲: テオドロ・コットラウ (1827-1879)</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1510" justify="left" valign="top" font-size="10">作詞: テオドロ・コットラウ（原詞・メロディ）</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: テオドロ・コットラウ（原詞・メロディ）
+作曲: テオドロ・コットラウ (1827-1879)</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">Sul mare luccica l'astro d'argento,
@@ -76,7 +74,7 @@ Santa Lucia! Santa Lucia!</credit-words>
           </metronome>
         </direction-type>
       </direction>
-      <sound tempo="96"/>
+      <sound tempo="96" />
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -98,7 +96,7 @@ Santa Lucia! Santa Lucia!</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -163,7 +161,7 @@ Santa Lucia! Santa Lucia!</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -568,7 +566,7 @@ Santa Lucia! Santa Lucia!</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -689,7 +687,7 @@ Santa Lucia! Santa Lucia!</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -730,7 +728,7 @@ Santa Lucia! Santa Lucia!</credit-words>
         </pitch>
         <duration>36</duration>
         <type>quarter</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -757,7 +755,7 @@ Santa Lucia! Santa Lucia!</credit-words>
         <type>half</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>24</duration>
         <type>quarter</type>
       </note>

@@ -32,13 +32,11 @@
     <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="20" font-weight="bold">ロンドンデリーの歌（ダニー・ボーイ）</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1565" justify="center" valign="top" font-size="11">世界の民謡 / 移動ド付き</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">世界の民謡 / 移動ド付き</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1510" justify="right" valign="top" font-size="10">作曲: アイルランド民謡</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1510" justify="left" valign="top" font-size="10">作詞: フレデリック・ウェザリー (1848-1929)</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: フレデリック・ウェザリー (1848-1929)
+作曲: アイルランド民謡</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">Oh, Danny boy, the pipes, the pipes are calling

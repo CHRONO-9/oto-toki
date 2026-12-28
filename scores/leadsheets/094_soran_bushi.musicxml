@@ -29,16 +29,14 @@
     </page-layout>
   </defaults>
   <credit page="1">
-    <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">ソーラン節</credit-words>
+    <credit-words default-x="595" default-y="1625" justify="center" valign="top" font-size="22" font-weight="bold">ソーラン節</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">日本伝統民謡</credit-words>
+    <credit-words default-x="595" default-y="1578" justify="center" valign="top" font-size="11">日本伝統民謡</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 北海道民謡</credit-words>
-  </credit>
-  <credit page="1">
-    <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 北海道民謡</credit-words>
+    <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作詞: 北海道民謡
+作曲: 北海道民謡</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">ヤーレン ソーラン
@@ -97,7 +95,7 @@
             <per-minute>104</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="104"/>
+        <sound tempo="104" />
       </direction>
       <harmony print-frame="no">
         <root>
@@ -120,10 +118,10 @@
         <kind text="">major</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -244,7 +242,7 @@
         <kind text="m">minor</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -343,7 +341,7 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
@@ -356,13 +354,13 @@
         <type>eighth</type>
       </note>
       <note>
-        <rest/>
+        <rest />
         <duration>12</duration>
         <type>eighth</type>
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>A</root-step>
@@ -370,10 +368,10 @@
         <kind text="m">minor</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -528,10 +526,10 @@
         <kind text="">major</kind>
       </harmony>
       <note>
-        <rest/>
+        <rest />
         <duration>18</duration>
         <type>eighth</type>
-        <dot/>
+        <dot />
       </note>
       <note>
         <pitch>
@@ -661,7 +659,7 @@
       </note>
     </measure>
     <measure number="9">
-      <print new-system="yes"/>
+      <print new-system="yes" />
       <harmony print-frame="no">
         <root>
           <root-step>A</root-step>
