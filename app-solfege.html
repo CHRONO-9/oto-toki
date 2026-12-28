@@ -388,9 +388,18 @@
             <span class="sf-label">実験ツール</span>
             <div class="sf-pill-group">
               <button class="sf-pill" id="drone-btn" onclick="toggleDrone()">▶ 基準音ドローン(do+sol) OFF</button>
-              <button class="sf-pill" onclick="playLabScale()">▶ スケール試聴</button>
+              <button class="sf-pill" onclick="playLabScale()">▶ スケール歌唱</button>
               <button class="sf-pill" onclick="playLabPhrase('guide')">▶ 磁石の解決 (fa→mi / ti→do)</button>
               <button class="sf-pill" onclick="playLabPhrase('yona')">▶ 唱歌モチーフ (sol-mi-re-do)</button>
+            </div>
+          </div>
+
+          <div class="sf-row">
+            <span class="sf-label">音色</span>
+            <div class="sf-pill-group" id="lab-voice-btns">
+              <button class="sf-pill active" data-vmode="both" onclick="setLabVoiceMode('both', this)">鍵盤＋ソルフェージュ歌唱</button>
+              <button class="sf-pill" data-vmode="voice" onclick="setLabVoiceMode('voice', this)">ソルフェージュ歌唱のみ</button>
+              <button class="sf-pill" data-vmode="piano" onclick="setLabVoiceMode('piano', this)">鍵盤のみ</button>
             </div>
           </div>
         </div>
@@ -420,6 +429,7 @@
               <button class="sf-pill" data-lv="4" onclick="setEarLevel(4, this)">Lv4: 短調do基準 (me/le/te)</button>
               <button class="sf-pill" data-lv="5" onclick="setEarLevel(5, this)">Lv5: 変化音 (fi/te/ra等)</button>
               <button class="sf-pill" data-lv="6" onclick="setEarLevel(6, this)">Lv6: 113曲リアル名曲の1音目</button>
+              <button class="sf-pill" data-lv="7" onclick="setEarLevel(7, this)">Lv7: 2音度数クイズ（ドーファ等）</button>
             </div>
           </div>
           <div class="sf-row">
@@ -428,6 +438,7 @@
               <button class="minimal-btn accent" onclick="nextEarQuestion()">▶ 新しい問題を出題</button>
               <button class="minimal-btn" onclick="replayEarCadence()">基準コード(I-V-I)＋問題音を聴く</button>
               <button class="minimal-btn" onclick="replayEarTarget()">問題音だけもう一度</button>
+              <button class="sf-pill" id="ear-sing-btn" onclick="toggleEarSing()">出題音色: 鍵盤（回答後に歌唱）</button>
               <button class="sf-pill active" id="ear-keyhide-btn" onclick="toggleEarKeyShow()">キー名表示: ON</button>
             </div>
           </div>
@@ -457,7 +468,7 @@
             <span class="sf-label">ヒント・音</span>
             <div class="sf-pill-group">
               <button class="sf-pill active" id="flash-hint-btn" onclick="toggleFlashHint()">主音 do の位置を光らせる: ON</button>
-              <button class="minimal-btn" onclick="playFlashReference()">▶ 基準 do と問題音を聴く</button>
+              <button class="minimal-btn" onclick="playFlashReference()">▶ 基準 do と問題音を歌う</button>
               <button class="minimal-btn accent" onclick="nextFlashQuestion()">次の問題 →</button>
             </div>
           </div>
@@ -519,6 +530,7 @@
   </div>
 
   <script src="js/piano-dock.js?v=20261221h"></script>
+  <script src="js/solfege-synth.js"></script>
   <script src="js/leadsheets-data.js"></script>
   <script src="js/leadsheets-playback.js"></script>
   <script>
@@ -577,6 +589,21 @@
       if (typeof window.playCustomTone === 'function') {
         window.playCustomTone(midiToFreq(midi), dur);
       }
+    }
+    function singSyl(midi, dur, syl, gain = 0.24) {
+      if (window.OtotokiSolfegeSynth) {
+        window.OtotokiSolfegeSynth.playVoice(midiToFreq(midi), dur, syl, gain);
+      }
+    }
+    let labVoiceMode = 'both';
+    window.setLabVoiceMode = function (mode, btn) {
+      labVoiceMode = mode;
+      document.querySelectorAll('#lab-voice-btns .sf-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    };
+    function playLabNote(midi, dur, syl) {
+      if (labVoiceMode === 'both' || labVoiceMode === 'piano') playMidi(midi, dur);
+      if (labVoiceMode === 'both' || labVoiceMode === 'voice') singSyl(midi, dur, syl, labVoiceMode === 'voice' ? 0.28 : 0.22);
     }
 
     // --- Tab switching ---
@@ -721,7 +748,7 @@
         el.onclick = () => {
           el.classList.add('is-lit');
           setTimeout(() => el.classList.remove('is-lit'), 320);
-          playMidi(midi, 0.85);
+          playLabNote(midi, 0.78, syl);
           showLabInfo(semi, syl, midi);
         };
         return el;
@@ -746,7 +773,7 @@
         btn.className = 'sf-syl-btn' + (syl === 'do' ? ' is-do' : '') + (isChrom ? ' is-chrom' : '');
         btn.innerHTML = `<span class="sf-syl-main">${syl}</span><span class="sf-syl-sub">${noteName((labKey + info.semi + labTrans) % 12, (labKey + labTrans) % 12, syl, sc.minorBias)}</span>`;
         btn.onclick = () => {
-          playMidi(midi, 0.85);
+          playLabNote(midi, 0.78, syl);
           lightLabKeyByMidi(midi);
           showLabInfo(info.semi, syl, midi);
         };
@@ -760,10 +787,11 @@
       seq.forEach((semi, idx) => {
         setTimeout(() => {
           const m = 60 + labKey + semi;
-          playMidi(m, 0.48);
           const syl = semi === 12 ? 'do' : sc.syls[idx];
+          playLabNote(m, 0.46, syl);
+          lightLabKeyByMidi(m);
           showLabInfo(semi % 12, syl, m);
-        }, idx * 340);
+        }, idx * 380);
       });
     };
 
@@ -788,17 +816,19 @@
       items.forEach((it, idx) => {
         setTimeout(() => {
           const m = base + it.semi;
-          playMidi(m, it.dur);
+          playLabNote(m, it.dur, it.syl);
+          lightLabKeyByMidi(m);
           showLabInfo(it.semi % 12, it.syl, m);
-        }, idx * 430);
+        }, idx * 450);
       });
     };
 
     // --- MODE 2: EAR TRAINING ---
     let earLv = 1;
     let earKeyShow = true;
+    let earSingPrompt = false;
     let earScore = 0, earTotal = 0, earStreak = 0;
-    let earCurrent = null; // { keyPc, targetMidi, targetSyl, isMinor, songMeta }
+    let earCurrent = null; // { keyPc, targetMidi, targetSyl, isMinor, songMeta, intervalObj }
     let earAnswered = false;
 
     const EAR_POOLS = {
@@ -808,6 +838,28 @@
       4: ['do', 're', 'me', 'fa', 'sol', 'le', 'te'],
       5: ['do', 'ra', 're', 'me', 'mi', 'fa', 'fi', 'sol', 'le', 'la', 'te', 'ti'],
       6: ['do', 'ra', 're', 'me', 'mi', 'fa', 'fi', 'sol', 'le', 'la', 'te', 'ti']
+    };
+
+    const INTERVAL_DEFS = [
+      { id: 'm2',  semi: 1,  label: '短2度',       syl: 'ra',  ex: 'ド〜ラ(♭2)' },
+      { id: 'M2',  semi: 2,  label: '長2度',       syl: 're',  ex: 'ド〜レ' },
+      { id: 'm3',  semi: 3,  label: '短3度',       syl: 'me',  ex: 'ド〜メ' },
+      { id: 'M3',  semi: 4,  label: '長3度',       syl: 'mi',  ex: 'ド〜ミ' },
+      { id: 'P4',  semi: 5,  label: '完全4度',     syl: 'fa',  ex: 'ド〜ファ' },
+      { id: 'TT',  semi: 6,  label: '増4/減5度',   syl: 'fi',  ex: 'ド〜フィ' },
+      { id: 'P5',  semi: 7,  label: '完全5度',     syl: 'sol', ex: 'ド〜ソ' },
+      { id: 'm6',  semi: 8,  label: '短6度',       syl: 'le',  ex: 'ド〜レ(♭6)' },
+      { id: 'M6',  semi: 9,  label: '長6度',       syl: 'la',  ex: 'ド〜ラ' },
+      { id: 'm7',  semi: 10, label: '短7度',       syl: 'te',  ex: 'ド〜テ' },
+      { id: 'M7',  semi: 11, label: '長7度',       syl: 'ti',  ex: 'ド〜ティ' },
+      { id: 'P8',  semi: 12, label: 'オクターブ',  syl: 'do',  ex: 'ド〜高いド' }
+    ];
+
+    window.toggleEarSing = function () {
+      earSingPrompt = !earSingPrompt;
+      const btn = document.getElementById('ear-sing-btn');
+      btn.classList.toggle('active', earSingPrompt);
+      btn.textContent = earSingPrompt ? '出題音色: ソルフェージュ歌唱' : '出題音色: 鍵盤（回答後に歌唱）';
     };
 
     window.toggleEarKeyShow = function () {
@@ -820,7 +872,10 @@
 
     function updateEarPrompt() {
       if (!earCurrent) return;
-      if (earCurrent.songMeta) {
+      if (earLv === 7 && earCurrent.intervalObj) {
+        const kLabel = earKeyShow ? `（基準 do: ${NOTE_NAMES_FLAT[earCurrent.keyPc]}）` : '（キー非表示）';
+        document.getElementById('ear-prompt').textContent = `2音度数クイズ${kLabel}— 「do → ？音」の度数（距離）は何度？`;
+      } else if (earCurrent.songMeta) {
         const kLabel = earKeyShow ? `（キー: ${earCurrent.songMeta.key}）` : '（キー非表示）';
         document.getElementById('ear-prompt').textContent = `名曲フレーズ出題${kLabel}— フレーズの「最初の1音」は移動ドで何？`;
       } else {
@@ -838,9 +893,20 @@
     };
 
     function renderEarChoices() {
-      const pool = EAR_POOLS[earLv] || EAR_POOLS[3];
       const box = document.getElementById('ear-choices');
       box.innerHTML = '';
+      if (earLv === 7) {
+        INTERVAL_DEFS.forEach(iv => {
+          const b = document.createElement('button');
+          b.className = 'sf-syl-btn' + (['m2','m3','TT','m6','m7'].includes(iv.id) ? ' is-chrom' : '');
+          b.dataset.syl = iv.id;
+          b.innerHTML = `<span class="sf-syl-main">${iv.label}</span><span class="sf-syl-sub">${iv.ex}</span>`;
+          b.onclick = () => checkEarAnswer(iv.id, b);
+          box.appendChild(b);
+        });
+        return;
+      }
+      const pool = EAR_POOLS[earLv] || EAR_POOLS[3];
       pool.forEach(syl => {
         const info = SYL_INFO[syl];
         const b = document.createElement('button');
@@ -854,6 +920,10 @@
 
     function playCadenceAndTarget() {
       if (!earCurrent) return;
+      if (earLv === 7) {
+        replayEarTarget();
+        return;
+      }
       const root = 48 + earCurrent.keyPc;
       const isMinor = earLv === 4 || (earLv === 6 && earCurrent.isMinor);
       const third = isMinor ? 3 : 4;
@@ -868,18 +938,45 @@
     window.replayEarCadence = playCadenceAndTarget;
     window.replayEarTarget = function () {
       if (!earCurrent) return;
+      if (earLv === 7 && earCurrent.intervalObj) {
+        const m1 = 60 + earCurrent.keyPc;
+        const m2 = m1 + earCurrent.intervalObj.semi;
+        if (earSingPrompt) {
+          singSyl(m1, 0.55, 'do', 0.25);
+          setTimeout(() => singSyl(m2, 0.85, earCurrent.intervalObj.syl, 0.25), 560);
+        } else {
+          playMidi(m1, 0.55);
+          setTimeout(() => playMidi(m2, 0.85), 560);
+        }
+        return;
+      }
       if (earCurrent.phrase) {
         earCurrent.phrase.forEach((n, idx) => {
-          setTimeout(() => playMidi(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42))), idx * 380);
+          setTimeout(() => {
+            if (earSingPrompt) singSyl(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42)), n[3], 0.24);
+            else playMidi(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42)));
+          }, idx * 380);
         });
       } else {
-        playMidi(earCurrent.targetMidi, 0.9);
+        if (earSingPrompt) singSyl(earCurrent.targetMidi, 0.9, earCurrent.targetSyl, 0.26);
+        else playMidi(earCurrent.targetMidi, 0.9);
       }
     };
 
     window.nextEarQuestion = function () {
       earAnswered = false;
       document.querySelectorAll('#ear-choices .sf-syl-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (earLv === 7) {
+        const keyPc = Math.floor(Math.random() * 12);
+        const iv = INTERVAL_DEFS[Math.floor(Math.random() * INTERVAL_DEFS.length)];
+        earCurrent = { keyPc, targetMidi: 60 + keyPc + iv.semi, targetSyl: iv.id, intervalObj: iv };
+        updateEarPrompt();
+        document.getElementById('ear-feedback').className = 'sf-feedback';
+        document.getElementById('ear-feedback').textContent = '1音目（do）に続いて2音目が鳴ります。2音の度数（例：ドーファ＝完全4度）を答えてください。';
+        replayEarTarget();
+        return;
+      }
 
       if (earLv === 6 && window.OTOTOKI_LEADSHEETS && window.OTOTOKI_PLAYBACK) {
         const songs = window.OTOTOKI_LEADSHEETS.filter(s => {
@@ -928,6 +1025,23 @@
         const rightBtn = document.querySelector(`#ear-choices [data-syl="${earCurrent.targetSyl}"]`);
         if (rightBtn) rightBtn.classList.add('correct');
       }
+
+      if (earLv === 7 && earCurrent.intervalObj) {
+        const iv = earCurrent.intervalObj;
+        const m1 = 60 + earCurrent.keyPc;
+        const m2 = m1 + iv.semi;
+        singSyl(m1, 0.5, 'do', 0.25);
+        setTimeout(() => singSyl(m2, 0.8, iv.syl, 0.25), 520);
+        const fb = document.getElementById('ear-feedback');
+        fb.className = 'sf-feedback ' + (ok ? 'ok' : 'ng');
+        fb.innerHTML = (ok ? '⭕ 正解！' : `❌ 不正解（正解は <strong>${iv.label}</strong>）`) +
+          ` — 移動ドで歌うと <strong>「do → ${iv.syl}」</strong>（${iv.ex}）です。`;
+        return;
+      }
+
+      // Sing answer confirmation
+      singSyl(earCurrent.targetMidi, 0.75, earCurrent.targetSyl, 0.25);
+
       const info = SYL_INFO[earCurrent.targetSyl] || { deg: '', role: '' };
       const fb = document.getElementById('ear-feedback');
       fb.className = 'sf-feedback ' + (ok ? 'ok' : 'ng');
@@ -1050,8 +1164,12 @@
       if (!flashCurrent) return;
       const doMidi = 60 + flashCurrent.keyObj.doPc;
       const targetMidi = doMidi + SYL_INFO[flashCurrent.targetSyl].semi;
-      playMidi(doMidi, 0.55);
-      setTimeout(() => playMidi(targetMidi, 0.85), 520);
+      playMidi(doMidi, 0.52);
+      singSyl(doMidi, 0.52, 'do', 0.22);
+      setTimeout(() => {
+        playMidi(targetMidi, 0.85);
+        singSyl(targetMidi, 0.85, flashCurrent.targetSyl, 0.24);
+      }, 540);
     };
 
     window.nextFlashQuestion = function () {
@@ -1119,7 +1237,7 @@
     const m = params.get('mode');
     const lv = parseInt(params.get('lv') || '', 10);
     if (m === 'ear' || m === 'flash' || m === 'lab') switchMode(m);
-    if (m === 'ear' && lv >= 1 && lv <= 6) {
+    if (m === 'ear' && lv >= 1 && lv <= 7) {
       const btn = document.querySelector(`#ear-lv-btns [data-lv="${lv}"]`);
       if (btn) setEarLevel(lv, btn);
     }
