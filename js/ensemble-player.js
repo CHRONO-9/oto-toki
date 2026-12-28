@@ -80,15 +80,9 @@
       <section class="ep-score-card" aria-label="楽譜ビューアー">
         <div class="ep-score-bar">
           <div class="ep-score-nav">
-            <button type="button" class="ep-pg-btn" id="ep-prev-pg">◀ 前</button>
+            <button type="button" class="ep-pg-btn" id="ep-prev-pg">◀ 前の段</button>
             <span class="ep-pg-info" id="ep-pg-info">1 / ${song.systems.length} 段</span>
-            <button type="button" class="ep-pg-btn" id="ep-next-pg">次 ▶</button>
-          </div>
-          <div class="ep-score-opts">
-            <button type="button" class="ep-opt-btn active" data-mode="system">1段ずつ流す</button>
-            <button type="button" class="ep-opt-btn" data-mode="page">1ページずつ</button>
-            <button type="button" class="ep-opt-btn" data-mode="all">全ページ</button>
-            <button type="button" class="ep-opt-btn active" id="ep-autoturn-btn">自動追従 ON</button>
+            <button type="button" class="ep-pg-btn" id="ep-next-pg">次の段 ▶</button>
           </div>
           <div class="ep-downloads">
             <a class="ep-dl ep-dl-pdf" href="${esc(song.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
@@ -99,10 +93,10 @@
         <div class="ep-score-stage" id="ep-score-stage"></div>
       </section>
 
-      <section class="ep-notes-grid" aria-label="アレンジ解説と練習ヒント">
+      <section class="ep-notes-grid" aria-label="アレンジの音楽理論的根拠と練習ヒント">
         <div class="ep-note-box">
-          <h3>アレンジの構成・聴きどころ（${esc(song.keys)}）</h3>
-          <p>${esc(song.arrangementNote)}</p>
+          <h3>アレンジの音楽理論的根拠（${esc(song.keys)}）</h3>
+          <div class="ep-note-text">${song.arrangementTheoryHtml || `<p>${esc(song.arrangementNote)}</p>`}</div>
         </div>
         <div class="ep-note-box">
           <h3>パート練習のヒント</h3>
@@ -124,7 +118,7 @@
       if (buffers) return buffers;
       document.getElementById('ep-status').textContent = '音源を読み込み中...';
       buffers = await Promise.all(song.stems.map(async (st) => {
-        const res = await fetch(st.url + '?v=20261228f');
+        const res = await fetch(st.url + '?v=20261228g');
         const arr = await res.arrayBuffer();
         return await audioCtx.decodeAudioData(arr);
       }));
@@ -134,7 +128,7 @@
 
     async function fetchSvgDoc(url) {
       if (svgCache[url]) return svgCache[url];
-      const txt = await (await fetch(url + '?v=20261228f')).text();
+      const txt = await (await fetch(url + '?v=20261228g')).text();
       const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
       const svgEl = doc.documentElement;
       svgCache[url] = svgEl;
@@ -430,26 +424,10 @@
     });
 
     document.getElementById('ep-prev-pg').addEventListener('click', () => {
-      if (viewMode === 'system' && curSys > 1) { curSys--; renderScoreView(); }
-      else if (viewMode === 'page' && curPage > 1) { curPage--; renderScoreView(); }
+      if (curSys > 1) { curSys--; renderScoreView(); }
     });
     document.getElementById('ep-next-pg').addEventListener('click', () => {
-      if (viewMode === 'system' && curSys < song.systems.length) { curSys++; renderScoreView(); }
-      else if (viewMode === 'page' && curPage < song.pages.length) { curPage++; renderScoreView(); }
-    });
-
-    document.querySelectorAll('.ep-opt-btn[data-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        viewMode = btn.dataset.mode;
-        document.querySelectorAll('.ep-opt-btn[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === viewMode));
-        renderScoreView();
-      });
-    });
-
-    document.getElementById('ep-autoturn-btn').addEventListener('click', (e) => {
-      autoTurn = !autoTurn;
-      e.target.classList.toggle('active', autoTurn);
-      e.target.textContent = autoTurn ? '自動追従 ON' : '自動追従 OFF';
+      if (curSys < song.systems.length) { curSys++; renderScoreView(); }
     });
 
     renderScoreView();
