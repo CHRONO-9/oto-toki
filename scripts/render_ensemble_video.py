@@ -487,7 +487,7 @@ def main() -> None:
         # Static Footer frame + brand
         md.rectangle([0, H - FOOTER_H, W, H], fill=CARD_BG)
         md.line([0, H - FOOTER_H, W, H - FOOTER_H], fill=LINE_COLOR, width=2)
-        bar_x0, bar_x1 = 48, W - 260
+        bar_x0, bar_x1 = 48, W - 290
         bar_y = H - FOOTER_H // 2
         md.rounded_rectangle([bar_x0, bar_y - 4, bar_x1, bar_y + 4], radius=4, fill=LINE_COLOR)
         brand = "オトトキ"
@@ -496,7 +496,7 @@ def main() -> None:
 
         frame_cache_by_measure[mb.measure_num] = (m_img, sx0, sx1, sy0, sy1)
 
-    bar_x0, bar_x1 = 48, W - 260
+    bar_x0, bar_x1 = 48, W - 290
     bar_y = H - FOOTER_H // 2
     total_time_str = fmt_time(total_audio_sec)
 
