@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>フルート三重奏 実践アンサンブル譜（音源・パート別ミュート練習プレイヤー付き） | オトトキ</title>
-  <meta name="description" content="パブリックドメインの日本唱歌・明治唱歌を転調付きコンサート用フルート三重奏に編曲。総譜PDF・MusicXML、実音スタジオ音源、パート別ミュート＆テンポ調整付き練習プレイヤーを無料で公開。">
+  <title>フルート四重奏 実践アンサンブル譜（音源・パート別ミュート練習プレイヤー付き） | オトトキ</title>
+  <meta name="description" content="パブリックドメインの日本唱歌・明治唱歌を Flute 1 / Flute 2 / Alto Flute (in G) / Bass Flute の転調付きコンサート用フルート四重奏に編曲。総譜PDF・MusicXML、実音スタジオ音源、パート別ミュート＆テンポ調整付き練習プレイヤーを無料で公開。">
   <link rel="canonical" href="https://oto-toki.com/ensembles.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="フルート三重奏 実践アンサンブル譜 | オトトキ">
-  <meta property="og:description" content="春が来た・故郷・荒城の月・花のフルート三重奏スコア（PDF/MusicXML）とパート別ミュート練習プレイヤー。">
+  <meta property="og:title" content="フルート四重奏 実践アンサンブル譜 | オトトキ">
+  <meta property="og:description" content="春が来た・故郷・荒城の月・花のフルート四重奏スコア（PDF/MusicXML）とパート別ミュート練習プレイヤー。">
   <meta property="og:url" content="https://oto-toki.com/ensembles.html">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -243,13 +243,13 @@
       <span>›</span>
       <a href="scores.html">スコア集</a>
       <span>›</span>
-      <span>フルート三重奏 実践アンサンブル</span>
+      <span>フルート四重奏 実践アンサンブル</span>
     </nav>
-    <span class="hero-kicker">FLUTE TRIO ENSEMBLE LAB</span>
-    <h1>フルート三重奏 実践アンサンブル譜</h1>
+    <span class="hero-kicker">FLUTE QUARTET ENSEMBLE LAB</span>
+    <h1>フルート四重奏 実践アンサンブル譜</h1>
     <p class="hero-lead">
-      パブリックドメインの名曲を、転調や対旋律を取り入れた約2分間のコンサート用三重奏に編曲しました。<br>
-      MuseScore 4 清書 PDF・MusicXML に加え、<strong>パート別ミュート＆テンポ調整付きプレイヤー</strong>で一人でもアンサンブル練習ができます。
+      パブリックドメインの名曲を、<strong>Flute 1・Flute 2・Alto Flute (in G)・Bass Flute</strong> の転調付きコンサート用四重奏に編曲しました。<br>
+      MuseScore 4 清書 PDF・MusicXML に加え、<strong>4パート別ミュート＆テンポ調整付きプレイヤー</strong>で一人でもアンサンブル練習ができます。
     </p>
   </section>
 
@@ -293,10 +293,17 @@
           </div>
         </div>
         <div class="ep-stem" id="ep-stem-2">
-          <span class="ep-stem-name">Flute 3（低音・伴奏）</span>
+          <span class="ep-stem-name">Alto Flute（in G）</span>
           <div class="ep-stem-btns">
             <button type="button" class="ep-mute-btn is-on" id="ep-mute-2" onclick="toggleMute(2)">ON</button>
             <button type="button" class="ep-mute-btn" onclick="soloPart(2)">Solo</button>
+          </div>
+        </div>
+        <div class="ep-stem" id="ep-stem-3">
+          <span class="ep-stem-name">Bass Flute（8vb）</span>
+          <div class="ep-stem-btns">
+            <button type="button" class="ep-mute-btn is-on" id="ep-mute-3" onclick="toggleMute(3)">ON</button>
+            <button type="button" class="ep-mute-btn" onclick="soloPart(3)">Solo</button>
           </div>
         </div>
       </div>
@@ -304,9 +311,10 @@
       <div class="ep-presets">
         <span>一人練習プリセット：</span>
         <button type="button" class="ep-btn" onclick="applyPreset('all')">全パート ON</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('fl1')">Fl.1 を吹く（Fl.1 ミュート）</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('fl2')">Fl.2 を吹く（Fl.2 ミュート）</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('fl3')">Fl.3 を吹く（Fl.3 ミュート）</button>
+        <button type="button" class="ep-btn" onclick="applyPreset('fl1')">Fl.1 を吹く</button>
+        <button type="button" class="ep-btn" onclick="applyPreset('fl2')">Fl.2 を吹く</button>
+        <button type="button" class="ep-btn" onclick="applyPreset('alto')">Alto を吹く</button>
+        <button type="button" class="ep-btn" onclick="applyPreset('bass')">Bass を吹く</button>
       </div>
     </section>
 
@@ -351,16 +359,16 @@
     </div>
   </div>
 
-  <script src="js/ensembles-data.js?v=20261228a"></script>
+  <script src="js/ensembles-data.js?v=20261228b"></script>
   <script src="js/piano-dock.js?v=20261221h"></script>
   <script>
     const list = window.OTOTOKI_ENSEMBLES || [];
     let currentSong = list[0];
     let audioCtx = null;
-    let buffers = null; // [buf0, buf1, buf2]
+    let buffers = null;
     let sources = [];
     let gains = [];
-    let muted = [false, false, false];
+    let muted = [false, false, false, false];
     let speed = 1.0;
     let isPlaying = false;
     let startCtxTime = 0;
@@ -391,7 +399,7 @@
       if (bufferCache[song.id]) return bufferCache[song.id];
       document.getElementById('ep-status').textContent = `${song.title} の実音フルート音源を読み込み中...`;
       const decoded = await Promise.all(song.stems.map(async st => {
-        const res = await fetch(st.url + '?v=20261228a');
+        const res = await fetch(st.url + '?v=20261228b');
         const arr = await res.arrayBuffer();
         return await audioCtx.decodeAudioData(arr);
       }));
@@ -551,20 +559,21 @@
     }
 
     function soloPart(idx) {
-      const alreadySolo = !muted[idx] && muted.filter((m, i) => i !== idx && m).length === 2;
+      const alreadySolo = !muted[idx] && muted.filter((m, i) => i !== idx && m).length === 3;
       if (alreadySolo) {
-        muted = [false, false, false];
+        muted = [false, false, false, false];
       } else {
-        muted = [0, 1, 2].map(i => i !== idx);
+        muted = [0, 1, 2, 3].map(i => i !== idx);
       }
       syncMuteUI();
     }
 
     function applyPreset(mode) {
-      if (mode === 'all') muted = [false, false, false];
-      else if (mode === 'fl1') muted = [true, false, false];
-      else if (mode === 'fl2') muted = [false, true, false];
-      else if (mode === 'fl3') muted = [false, false, true];
+      if (mode === 'all') muted = [false, false, false, false];
+      else if (mode === 'fl1') muted = [true, false, false, false];
+      else if (mode === 'fl2') muted = [false, true, false, false];
+      else if (mode === 'alto') muted = [false, false, true, false];
+      else if (mode === 'bass') muted = [false, false, false, true];
       syncMuteUI();
     }
 
