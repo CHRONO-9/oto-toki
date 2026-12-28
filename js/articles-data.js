@@ -1023,6 +1023,114 @@ window.SOUNDHACK_ARTICLES = [
     title: "弾き語り・伴奏アレンジの実践 — 歌を引き立てるコードとリズムの引き算",
     practice: "練習：歌が動くときは白玉で支え、歌が休む隙間にだけ伴奏を動かす実験を聴き比べる",
     related: ["article-28", "article-62", "article-72"]
+  },
+  {
+    id: "article-74",
+    url: "article-74.html",
+    date: "2026-11-28",
+    level: "lv3",
+    difficulty: 3,
+    category: "lv3-chord",
+    levelLabel: "コード・スケール / コードと機能和声の仕組み",
+    title: "転調の仕組み入門 — 属調（+5度）の推進力と下属調（+4度）の開放感",
+    practice: "練習：実験鍵盤でCメジャースケールを弾いたあと「ファ」だけを「ファ♯（鍵盤T）」に変えてGメジャーへ切り替わる瞬間を聴き、次に『春が来た』[A]→[C] と『花』[A]→[C] を聴き比べる",
+    related: ["article-23", "article-25", "article-43", "article-75"]
+  },
+  {
+    id: "article-75",
+    url: "article-75.html",
+    date: "2026-11-30",
+    level: "lv3",
+    difficulty: 4,
+    category: "lv3-chord",
+    levelLabel: "コード・スケール / コードと機能和声の仕組み",
+    title: "セカンダリードミナント（V7/V）の仕組み — 隣の調へ自然に乗り換える橋渡し",
+    practice: "練習：実験①（橋渡しなし）と②（Am7→D7→G）を聴き比べ、D7が鳴った瞬間に「次のGへ着地したくなる引力」を体感する",
+    related: ["article-41", "article-43", "article-74", "article-77"]
+  },
+  {
+    id: "article-76",
+    url: "article-76.html",
+    date: "2026-12-03",
+    level: "lv5",
+    difficulty: 4,
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "同主短調借用と三度関係の転調 — 遠隔調（♭III・♭VI・短3度上）で温かい陰影を生む",
+    practice: "練習：『故郷』型の G→Gm→F7→B♭ を再生し、明るい G が一瞬 Gm に陰ったあとに光が差し込むような転調のコントラストを聴き取る",
+    related: ["article-25", "article-74", "article-75", "article-77"]
+  },
+  {
+    id: "article-77",
+    url: "article-77.html",
+    date: "2026-12-06",
+    level: "lv5",
+    difficulty: 5,
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "半音階的声部連結（ボイスリーディング）— 滑らかに原調へ回帰するクライマックス設計",
+    practice: "練習：跳躍ばかりのNG例と半音下降のOK例（A♭→G7→C）を聴き比べ、一番低いBassラインが「ラ♭→ソ→ド」と滑らかに着地する心地よさを聴き取る",
+    related: ["article-28", "article-69", "article-75", "article-76"]
+  },
+  {
+    id: "article-78",
+    url: "article-78.html",
+    date: "2026-12-09",
+    level: "lv4",
+    difficulty: 4,
+    category: "lv4-rhythm-ensemble",
+    levelLabel: "アンサンブル / セクション・合奏実践",
+    title: "四声体アレンジの役割分担 — 主旋律・3度/6度ハモリ・フィルイン・主従交替・空虚五度",
+    practice: "練習：実験③の「空虚五度」と通常の短三和音を聴き比べたあと、四重奏ページのパート別ミュート機能で各パートの役割を単体で確認する",
+    related: ["article-44", "article-52", "article-73", "article-79"]
+  },
+  {
+    id: "article-79",
+    url: "article-79.html",
+    date: "2026-12-12",
+    level: "lv4",
+    difficulty: 4,
+    category: "lv4-tuning",
+    levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
+    title: "日本の陰旋法×西洋機能和声 ＆ 移調楽器（アルトフルート in G / バス 8vb）の響き",
+    practice: "練習：実験②の陰旋法と①の西洋ハーモニックマイナーを聴き比べたあと、C管／アルト／バスの実音の違いを確かめる",
+    related: ["article-24", "article-26", "article-38", "article-78"]
+  },
+  {
+    id: "article-80",
+    url: "article-80.html",
+    date: "2026-12-15",
+    level: "lv5",
+    difficulty: 3,
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "【アレンジ実践①】単旋律に「3度・6度ハモリ」と「休符の合いの手」を付ける2声アレンジ",
+    practice: "練習：実験鍵盤で「ミ・ファ・ソ」と3度下の「ド・レ・ミ」をPCキーボードで同時に押し（A+D / S+F / D+G）、2声ハモりの響きを手で掴む",
+    related: ["article-45", "article-52", "article-78", "article-81"]
+  },
+  {
+    id: "article-81",
+    url: "article-81.html",
+    date: "2026-12-18",
+    level: "lv5",
+    difficulty: 4,
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "【アレンジ実践②】低音（ルート・5度）と内声（アルペジオ）を足して3〜4声に広げる手順",
+    practice: "練習：2声→3声→4声（アルペジオ型）を順に聴き比べ、低音でルートを広く空けて中音域でコードを埋める感覚を確かめる",
+    related: ["article-28", "article-61", "article-62", "article-80", "article-82"]
+  },
+  {
+    id: "article-82",
+    url: "article-82.html",
+    date: "2026-12-21",
+    level: "goal",
+    difficulty: 4,
+    category: "goal-song-finish",
+    levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
+    title: "【アレンジ実践③】イントロ・転調ブリッジ・コーダで1曲を仕上げる設計図",
+    practice: "練習：好きな短い曲を1つ選び、「Intro 4小節 → 1番 → 転調ブリッジ → 2番 → Coda 4小節」の設計メモを書き出し、オトトキの四重奏4曲を通しで聴く",
+    related: ["article-63", "article-64", "article-74", "article-77", "article-81"]
   }
 ];
 
@@ -1528,6 +1636,48 @@ window.SOUNDHACK_COURSES = [
           "article-69",
           "article-70",
           "article-6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ensemble-arrange",
+    "badge": "COURSE 09",
+    "difficulty": 3,
+    "title": "アンサンブル理論解読＆初歩アレンジ実践コース",
+    "url": "course-arrange.html",
+    "startUrl": "article-74.html",
+    "startLabel": "第1回（転調の仕組み入門）から始める",
+    "description": "オトトキのフルート四重奏アレンジで使われている転調・借用和音・声部連結・四声体配置の根拠を解き明かし、最後は自分で初歩的な2〜4声アレンジを組み立てられるようになるコースです。",
+    "phases": [
+      {
+        "id": "arrange-phase-1",
+        "title": "Phase 1：転調と和声拡張の根拠を解読する",
+        "description": "属調・下属調の転調効果、セカンダリードミナント（V7/V）、同主短調借用、半音階的声部連結のメカニズムを学びます。",
+        "articleIds": [
+          "article-74",
+          "article-75",
+          "article-76",
+          "article-77"
+        ]
+      },
+      {
+        "id": "arrange-phase-2",
+        "title": "Phase 2：四声体の役割と旋法・移調楽器の響き",
+        "description": "主旋律・3度/6度ハモリ・フィルイン・主従交替・空虚五度の役割分担と、日本の陰旋法や低音フルートの移調特性を理解します。",
+        "articleIds": [
+          "article-78",
+          "article-79"
+        ]
+      },
+      {
+        "id": "arrange-phase-3",
+        "title": "Phase 3：自分で初歩的なアレンジを組み立てる",
+        "description": "単旋律への2声ハモリ付けから、ベース・内声の4声配置、イントロ・転調ブリッジ・コーダまでの1曲設計を実践します。",
+        "articleIds": [
+          "article-80",
+          "article-81",
+          "article-82"
         ]
       }
     ]

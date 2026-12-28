@@ -97,6 +97,7 @@
         <div class="ep-note-box">
           <h3>アレンジの音楽理論的根拠（${esc(song.keys)}）</h3>
           <div class="ep-note-text">${song.arrangementTheoryHtml || `<p>${esc(song.arrangementNote)}</p>`}</div>
+          <p style="margin-top:12px;"><a href="course-arrange.html" style="color:#0f766e;font-weight:700;text-decoration:none;">▶ このアレンジの音楽理論を基礎から学び、自分で編曲できるようになるロードマップ（全9回） →</a></p>
         </div>
       </section>
     `;
