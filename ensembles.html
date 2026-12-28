@@ -124,18 +124,15 @@
     .ens-btn-xml { background: #eef2f6; color: #1e293b; border-color: #cbd5e1; }
     .ens-btn-mp3 { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
 
-    /* Practice Player Bar */
+    /* Practice Player Bar (normal flow, never obscures content on scroll) */
     .ens-player {
-      position: sticky;
-      top: 12px;
-      z-index: 40;
+      position: relative;
       background: rgba(15, 23, 42, 0.96);
       color: #f8fafc;
       border-radius: 16px;
       padding: 18px 20px;
-      margin-bottom: 28px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
-      backdrop-filter: blur(10px);
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
     }
     .ep-top {
       display: flex;
@@ -321,33 +318,27 @@
     <p style="margin:0;"><a href="index.html">トップへ戻る</a> ｜ <a href="scores.html">リードシート集（100曲）</a> ｜ <a href="about.html">About</a> ｜ <a href="privacy.html">プライバシーポリシー</a></p>
   </footer>
 
-  <!-- 常設ピアノドック -->
-  <div class="piano-dock" id="piano-dock">
-    <div class="dock-header">
-      <div class="dock-title-group">
-        <span class="dock-title">🎹 音の確認用キーボード</span>
-        <span class="dock-note-display" id="dock-note-display">音名: -</span>
-      </div>
-      <div class="dock-controls">
-        <button class="dock-btn" onclick="dockOctaveShift(-1)">オクターブ -</button>
-        <button class="dock-btn" onclick="dockOctaveShift(1)">オクターブ +</button>
-        <button class="dock-btn" onclick="togglePianoDock()" id="dock-toggle-btn">最小化</button>
-      </div>
+  <!-- Persistent Experiment Keyboard Dock -->
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard（実験用鍵盤）</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
     </div>
-    <div class="dock-keyboard-wrap">
-      <div class="dock-keyboard" id="dock-keyboard">
-        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">C<span>A</span></div>
-        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">D<span>S</span></div>
-        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">E<span>D</span></div>
-        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F<span>F</span></div>
-        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G<span>G</span></div>
-        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">A<span>H</span></div>
-        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">B<span>J</span></div>
-        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">C5<span>K</span></div>
-        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">D5<span>L</span></div>
-        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">E5<span>;</span></div>
-        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)">F5<span>'</span></div>
-        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)">G5</div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
         <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
         <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
         <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
