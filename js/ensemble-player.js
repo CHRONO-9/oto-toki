@@ -93,14 +93,10 @@
         <div class="ep-score-stage" id="ep-score-stage"></div>
       </section>
 
-      <section class="ep-notes-grid" aria-label="アレンジの音楽理論的根拠と練習ヒント">
+      <section class="ep-notes-grid" aria-label="アレンジの音楽理論的根拠">
         <div class="ep-note-box">
           <h3>アレンジの音楽理論的根拠（${esc(song.keys)}）</h3>
           <div class="ep-note-text">${song.arrangementTheoryHtml || `<p>${esc(song.arrangementNote)}</p>`}</div>
-        </div>
-        <div class="ep-note-box">
-          <h3>パート練習のヒント</h3>
-          <p>${esc(song.practiceTip)}</p>
         </div>
       </section>
     `;
