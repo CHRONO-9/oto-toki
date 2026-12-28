@@ -1131,6 +1131,78 @@ window.SOUNDHACK_ARTICLES = [
     title: "【アレンジ実践③】イントロ・転調ブリッジ・コーダで1曲を仕上げる設計図",
     practice: "練習：好きな短い曲を1つ選び、「Intro 4小節 → 1番 → 転調ブリッジ → 2番 → Coda 4小節」の設計メモを書き出し、オトトキの四重奏4曲を通しで聴く",
     related: ["article-63", "article-64", "article-74", "article-77", "article-81"]
+  },
+  {
+    id: "article-83",
+    url: "article-83.html",
+    date: "2026-12-28",
+    level: "lv2",
+    difficulty: 2,
+    category: "lv2-interval",
+    levelLabel: "音の仕組み / 度数と響きの関係",
+    title: "なぜ「移動ド」が音楽の共通言語なのか — 絶対音感がいらない耳の作り方",
+    practice: "練習：移動ド鍵盤ラボでキーをC・F・B♭に切り替え、主音が変わっても階名の並びが同じことを聴き比べる",
+    related: ["article-4", "article-7", "article-84"]
+  },
+  {
+    id: "article-84",
+    url: "article-84.html",
+    date: "2026-12-28",
+    level: "lv2",
+    difficulty: 2,
+    category: "lv2-interval",
+    levelLabel: "音の仕組み / 度数と響きの関係",
+    title: "7つの重力と役割 — 「do・re・mi…」が持つ安定と緊張の地図",
+    practice: "練習：耳トレアプリ（Lv1・Lv3）で安定の3音（do/mi/sol）と傾向音（ti/fa）の引力を聴き分ける",
+    related: ["article-83", "article-85", "article-27"]
+  },
+  {
+    id: "article-85",
+    url: "article-85.html",
+    date: "2026-12-28",
+    level: "lv2",
+    difficulty: 2,
+    category: "lv2-scale",
+    levelLabel: "音の仕組み / スケール・調・五度圏",
+    title: "オトトキ式「do基準」のルールと発音 — 長調・短調・変化音（di/me/te…）を整理する",
+    practice: "練習：移動ド鍵盤ラボで長調と短調（do基準）を切り替え、mi と me の響きの違いを声に出して歌い比べる",
+    related: ["article-84", "article-86", "article-24"]
+  },
+  {
+    id: "article-86",
+    url: "article-86.html",
+    date: "2026-12-28",
+    level: "lv2",
+    difficulty: 3,
+    category: "lv2-scale",
+    levelLabel: "音の仕組み / スケール・調・五度圏",
+    title: "113曲のスコア集を使った移動ドトレーニング — 調号から「do」を見つける手順",
+    practice: "練習：視唱フラッシュ（Mode 3）を10問解き、113曲スコア集から選んだ1曲を「移動ド歌唱」と一緒に歌う",
+    related: ["article-85", "article-87", "article-22"]
+  },
+  {
+    id: "article-87",
+    url: "article-87.html",
+    date: "2026-12-28",
+    level: "lv3",
+    difficulty: 3,
+    category: "lv3-melody",
+    levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
+    title: "移動ドで「耳コピ・初見・移調・吹奏楽」が一気に楽になる理由",
+    practice: "練習：移動ド鍵盤ラボで移調楽器ビュー（B♭管・E♭管）を切り替え、実音と記譜音が変わっても移動ドが同じことを確認する",
+    related: ["article-86", "article-88", "article-38", "article-71"]
+  },
+  {
+    id: "article-88",
+    url: "article-88.html",
+    date: "2026-12-28",
+    level: "lv3",
+    difficulty: 4,
+    category: "lv3-melody",
+    levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
+    title: "転調・借用和音・アドリブへの架け橋 — 「do」が引っ越す瞬間を味わう",
+    practice: "練習：耳トレアプリ（Lv5：変化音含む）で fi・le・te の響きを聴き分け、II-V-I のガイドトーン解決を鍵盤で弾く",
+    related: ["article-87", "article-74", "article-75", "article-68"]
   }
 ];
 
@@ -1678,6 +1750,46 @@ window.SOUNDHACK_COURSES = [
           "article-80",
           "article-81",
           "article-82"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "movable-do-solfege",
+    "badge": "COURSE 10",
+    "difficulty": 2,
+    "title": "移動ド・ソルフェージュ実践コース（耳コピ・移調・視唱の土台）",
+    "url": "course-solfege.html",
+    "startUrl": "article-83.html",
+    "startLabel": "第1回（なぜ移動ドが共通言語なのか）から始める",
+    "description": "絶対音感に頼らず音の役割と重力で音楽を聴き取る「do基準・移動ド」の体系ロードマップ。113曲スコア集と専用アプリを連動させ、耳コピ・初見・吹奏楽・アドリブまでを一気通貫で身につけます。",
+    "phases": [
+      {
+        "id": "solfege-phase-1",
+        "title": "Phase 1：なぜ「移動ド」を学ぶのか？（意味と音の重力）",
+        "description": "固定ドとの違いと相対音感の仕組み、7つの階名が持つ安定と緊張のキャラクターを掴みます。",
+        "articleIds": [
+          "article-4",
+          "article-83",
+          "article-84"
+        ]
+      },
+      {
+        "id": "solfege-phase-2",
+        "title": "Phase 2：オトトキ式「do基準」の読み方とスコア集トレーニング",
+        "description": "短調も含めたdo基準のルール・半音階シラブルを整理し、調号から主音を見抜いて113曲のスコア集で実践します。",
+        "articleIds": [
+          "article-85",
+          "article-86"
+        ]
+      },
+      {
+        "id": "solfege-phase-3",
+        "title": "Phase 3：耳コピ・移調楽器・アドリブへの実践応用",
+        "description": "吹奏楽（B♭/E♭/F管）や耳コピでの圧倒的な利点、転調・借用和音・II-V-Iへの架け橋を仕上げます。",
+        "articleIds": [
+          "article-87",
+          "article-88"
         ]
       }
     ]

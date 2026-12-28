@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EWB62JPZZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6EWB62JPZZ');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>移動ド・ソルフェージュ実践コース（耳コピ・移調・視唱の土台） | オトトキ</title>
+  <meta name="description" content="絶対音感がなくても曲の構造が耳で聴こえるようになる「do基準・移動ド」の専門ロードマップ。重要性と音の重力から、113曲スコア集・専用アプリを使った実践、耳コピ・吹奏楽・アドリブへの応用までを体系的に学びます。">
+  <link rel="canonical" href="https://oto-toki.com/course-solfege.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="移動ド・ソルフェージュ実践コース | オトトキ">
+  <meta property="og:description" content="「do基準・移動ド」の重要性・使い方・利点を6ステップ＋専用アプリ＋113曲スコア集で身につける実践コースです。">
+  <meta property="og:url" content="https://oto-toki.com/course-solfege.html">
+  <meta property="og:site_name" content="オトトキ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://oto-toki.com/images/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="移動ド・ソルフェージュ実践コース | オトトキ">
+  <meta name="twitter:description" content="「do基準・移動ド」の重要性・使い方・利点を6ステップ＋専用アプリ＋113曲スコア集で身につける実践コースです。">
+  <meta name="twitter:image" content="https://oto-toki.com/images/ogp.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261222m">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">オト<span>トキ</span></a>
+        <span class="brand-sub">音の仕組みを解き学ぶ、実践音楽理論ラボ</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html#courses" style="color:var(--ink-primary); font-weight:700;">学びのロードマップ</a>
+        <a href="index.html#finder">カテゴリ別ガイド</a>
+        <a href="index.html#columns">コラム</a>
+        <a href="index.html#apps">アプリ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="margin-bottom: 28px;">
+    <nav class="level-breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">トップ</a>
+      <span>›</span>
+      <span>学びのロードマップ</span>
+      <span>›</span>
+      <span>移動ド・ソルフェージュ実践コース</span>
+    </nav>
+    <span class="hero-kicker">MODEL COURSE 10 / MOVABLE-DO SOLFEGE</span>
+    <h1>移動ド・ソルフェージュ<br>実践ロードマップ。</h1>
+    <p class="hero-lead">
+      絶対音感に頼らず「音の役割と重力」で音楽を聴き取るための <strong>do基準・移動ド</strong> を基礎から体系化。専用アプリと113曲スコア集を連動させながら、耳コピ・初見・移調・吹奏楽・アドリブまでを一気通貫で繋げます。
+    </p>
+    <div class="course-hero-actions" id="course-hero-actions"></div>
+  </section>
+
+  <main class="container">
+    <div id="course-phases-root"></div>
+
+    <div class="step-nav" style="margin-top: 36px;">
+      <a href="scores.html">← 113曲スコア集へ</a>
+      <a href="app-solfege.html">移動ド実践アプリを開く →</a>
+    </div>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard（実験用鍵盤）</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221h"></script>
+  <script src="js/level-page.js?v=20261221h"></script>
+  <script src="js/piano-dock.js?v=20261221h"></script>
+  <script>
+    renderCoursePage('movable-do-solfege');
+  </script>
+</body>
+</html>

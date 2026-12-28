@@ -139,6 +139,7 @@
       sequenceTimers.push(tid);
     });
   };
+  window.dockPlaySequence = window.playScaleSequence;
 
   window.playChordSequence = function (seq, stepMs, noteDur) {
     window.stopAllAudio();

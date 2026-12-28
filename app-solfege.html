@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EWB62JPZZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6EWB62JPZZ');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>移動ド 耳トレ＆視唱トレーナー（do基準ソルフェージュ） | オトトキ</title>
+  <meta name="description" content="オトトキ式「do基準・移動ド」を耳と目と鍵盤で身につける実践アプリ。トニック・ドローン付きの相対音感耳トレ、113曲リアル名曲フレーズ出題、調号フラッシュ視唱、移調楽器ビュー（B♭/E♭/F管）を搭載。">
+  <link rel="canonical" href="https://oto-toki.com/app-solfege.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="移動ド 耳トレ＆視唱トレーナー（do基準ソルフェージュ） | オトトキ">
+  <meta property="og:description" content="オトトキ式「do基準・移動ド」を耳と目と鍵盤で身につける実践アプリ。相対音感耳トレ、113曲名曲出題、調号フラッシュ視唱、移調楽器ビューを搭載。">
+  <meta property="og:url" content="https://oto-toki.com/app-solfege.html">
+  <meta property="og:site_name" content="オトトキ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://oto-toki.com/images/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="移動ド 耳トレ＆視唱トレーナー（do基準ソルフェージュ） | オトトキ">
+  <meta name="twitter:description" content="オトトキ式「do基準・移動ド」を耳と目と鍵盤で身につける実践アプリ。相対音感耳トレ、113曲名曲出題、調号フラッシュ視唱を搭載。">
+  <meta name="twitter:image" content="https://oto-toki.com/images/ogp.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261222m">
+  <style>
+    .sf-article {
+      padding-top: 22px !important;
+      padding-bottom: 28px !important;
+    }
+    .sf-article h1 {
+      font-size: 1.5rem;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .sf-lead {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+    .sf-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .sf-tab-btn {
+      border: 1px solid #d4d4d8;
+      background: #fff;
+      color: var(--ink-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .sf-tab-btn:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+    .sf-tab-btn.active {
+      background: var(--ink-primary);
+      color: #fbbf24;
+      border-color: var(--ink-primary);
+    }
+    .sf-mode-panel[hidden] {
+      display: none !important;
+    }
+    .sf-box {
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .sf-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sf-row:last-child {
+      margin-bottom: 0;
+    }
+    .sf-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      min-width: 78px;
+    }
+    .sf-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sf-pill {
+      border: 1px solid #d4d4d8;
+      background: #fff;
+      color: var(--ink-primary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sf-pill:hover {
+      border-color: var(--accent);
+    }
+    .sf-pill.active {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+      font-weight: 700;
+    }
+    .sf-pill.drone-on {
+      background: #065f46;
+      border-color: #065f46;
+      color: #fff;
+    }
+    .sf-select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #d4d4d8;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    /* Lab Keyboard */
+    .sf-kbd-wrap {
+      overflow-x: auto;
+      padding: 6px 0 8px;
+    }
+    .sf-kbd {
+      position: relative;
+      height: 138px;
+      min-width: 560px;
+      user-select: none;
+      background: #e4e4e7;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      gap: 2px;
+    }
+    .sf-wkey {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #d4d4d8;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.1s;
+    }
+    .sf-wkey:hover { background: #fffbeb; }
+    .sf-wkey.is-do { background: #fef3c7; border-color: #d97706; }
+    .sf-wkey.is-lit { background: #fde68a !important; }
+    .sf-wkey.out-scale { opacity: 0.58; }
+    .sf-bkey {
+      position: absolute;
+      top: 6px;
+      width: 5.2%;
+      height: 82px;
+      background: #27272a;
+      color: #fafafa;
+      border-radius: 0 0 5px 5px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 5px;
+      cursor: pointer;
+      font-size: 0.65rem;
+      border: 1px solid #18181b;
+    }
+    .sf-bkey:hover { background: #3f3f46; }
+    .sf-bkey.is-do { background: #b45309; border-color: #f59e0b; }
+    .sf-bkey.is-lit { background: #d97706 !important; }
+    .sf-bkey.out-scale { opacity: 0.72; }
+    .sf-k-sol {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #18181b;
+      line-height: 1.1;
+    }
+    .sf-bkey .sf-k-sol { color: #fbbf24; font-size: 0.68rem; }
+    .sf-k-note {
+      font-size: 0.66rem;
+      color: #71717a;
+      margin-top: 2px;
+    }
+    .sf-bkey .sf-k-note { color: #d4d4d8; font-size: 0.58rem; }
+    .sf-info-card {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+    .sf-syl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sf-syl-btn {
+      border: 1px solid #d4d4d8;
+      background: #fff;
+      border-radius: 6px;
+      padding: 7px 4px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+    .sf-syl-btn:hover { border-color: #d97706; background: #fffbeb; }
+    .sf-syl-btn.is-chrom { background: #f4f4f5; }
+    .sf-syl-btn.is-do { border-color: #d97706; background: #fef3c7; }
+    .sf-syl-btn.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534; }
+    .sf-syl-btn.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b; }
+    .sf-syl-main { display: block; font-size: 0.9rem; font-weight: 800; }
+    .sf-syl-sub { display: block; font-size: 0.66rem; color: var(--ink-muted); }
+
+    /* Quiz / Flash */
+    .sf-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .sf-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      background: #fff;
+      border: 1px solid #e4e4e7;
+    }
+    .sf-feedback.ok { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .sf-feedback.ng { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .sf-staff-box {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .sf-course-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .sf-syl-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">オト<span>トキ</span></a>
+        <span class="brand-sub">音の仕組みを解き学ぶ、実践音楽理論ラボ</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html#courses">学びのロードマップ</a>
+        <a href="index.html#finder">カテゴリ別ガイド</a>
+        <a href="index.html#columns">コラム</a>
+        <a href="index.html#apps" style="color:var(--ink-primary); font-weight:700;">アプリ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body sf-article">
+      <span class="article-kicker">APP 08 / MOVABLE-DO SOLFEGE TRAINER</span>
+      <h1>移動ド 耳トレ＆視唱トレーナー（do基準）</h1>
+      <p class="sf-lead">
+        キーが変わっても主音を常に <strong>do</strong> として聴く「オトトキ式・do基準ソルフェージュ」の実践アプリです。鍵盤ラボ・相対音感耳トレ（113曲リアル名曲出題対応）・調号フラッシュ視唱の3モードを搭載しています。
+      </p>
+
+      <div class="sf-tabs" role="tablist">
+        <button class="sf-tab-btn active" data-tab="lab" onclick="switchMode('lab')">① 移動ド鍵盤＆移調ラボ</button>
+        <button class="sf-tab-btn" data-tab="ear" onclick="switchMode('ear')">② 耳で聴く「移動ド」クイズ</button>
+        <button class="sf-tab-btn" data-tab="flash" onclick="switchMode('flash')">③ 調号から読む視唱フラッシュ</button>
+      </div>
+
+      <!-- MODE 1: LAB -->
+      <section id="mode-lab" class="sf-mode-panel">
+        <div class="sf-box">
+          <div class="sf-row">
+            <span class="sf-label">実音キー</span>
+            <select id="lab-key" class="sf-select" onchange="renderLab()">
+              <option value="0">C（ハ長調 / ハ短調）</option>
+              <option value="1">D♭ / C♯</option>
+              <option value="2">D（ニ長調 / ニ短調）</option>
+              <option value="3">E♭（変ホ長調 / 変ホ短調）</option>
+              <option value="4">E（ホ長調 / ホ短調）</option>
+              <option value="5">F（ヘ長調 / ヘ短調）</option>
+              <option value="6">F♯ / G♭</option>
+              <option value="7">G（ト長調 / ト短調）</option>
+              <option value="8">A♭（変イ長調 / 変イ短調）</option>
+              <option value="9">A（イ長調 / イ短調）</option>
+              <option value="10">B♭（変ロ長調 / 変ロ短調）</option>
+              <option value="11">B（ロ長調 / ロ短調）</option>
+            </select>
+            <div class="sf-pill-group">
+              <button class="sf-pill" onclick="setLabKey(0)">C</button>
+              <button class="sf-pill" onclick="setLabKey(5)">F</button>
+              <button class="sf-pill" onclick="setLabKey(10)">B♭</button>
+              <button class="sf-pill" onclick="setLabKey(3)">E♭</button>
+              <button class="sf-pill" onclick="setLabKey(7)">G</button>
+            </div>
+          </div>
+
+          <div class="sf-row">
+            <span class="sf-label">スケール</span>
+            <div class="sf-pill-group" id="lab-scale-btns">
+              <button class="sf-pill active" data-scale="major" onclick="setLabScale('major', this)">長調 (do re mi...)</button>
+              <button class="sf-pill" data-scale="minor" onclick="setLabScale('minor', this)">自然短調 do基準 (me le te)</button>
+              <button class="sf-pill" data-scale="harmonic" onclick="setLabScale('harmonic', this)">和声短調 (me le ti)</button>
+              <button class="sf-pill" data-scale="dorian" onclick="setLabScale('dorian', this)">ドリアン (me la te)</button>
+              <button class="sf-pill" data-scale="mixo" onclick="setLabScale('mixo', this)">ミクソリディアン (mi la te)</button>
+              <button class="sf-pill" data-scale="lydian" onclick="setLabScale('lydian', this)">リディアン (fi)</button>
+              <button class="sf-pill" data-scale="yona" onclick="setLabScale('yona', this)">ヨナ抜き (do re mi sol la)</button>
+              <button class="sf-pill" data-scale="blues" onclick="setLabScale('blues', this)">マイナーブルース (se/fi)</button>
+              <button class="sf-pill" data-scale="chrom" onclick="setLabScale('chrom', this)">全12半音</button>
+            </div>
+          </div>
+
+          <div class="sf-row">
+            <span class="sf-label">移調楽器</span>
+            <div class="sf-pill-group" id="lab-trans-btns">
+              <button class="sf-pill active" data-trans="0" onclick="setLabTrans(0, this)">実音 (C管/ピアノ)</button>
+              <button class="sf-pill" data-trans="2" onclick="setLabTrans(2, this)">B♭管 (Cl/Tp/Tsax)</button>
+              <button class="sf-pill" data-trans="9" onclick="setLabTrans(9, this)">E♭管 (Asax)</button>
+              <button class="sf-pill" data-trans="7" onclick="setLabTrans(7, this)">F管 (Hr)</button>
+            </div>
+          </div>
+
+          <div class="sf-row">
+            <span class="sf-label">実験ツール</span>
+            <div class="sf-pill-group">
+              <button class="sf-pill" id="drone-btn" onclick="toggleDrone()">▶ 基準音ドローン(do+sol) OFF</button>
+              <button class="sf-pill" onclick="playLabScale()">▶ スケール試聴</button>
+              <button class="sf-pill" onclick="playLabPhrase('guide')">▶ 磁石の解決 (fa→mi / ti→do)</button>
+              <button class="sf-pill" onclick="playLabPhrase('yona')">▶ 唱歌モチーフ (sol-mi-re-do)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lab-trans-summary" style="font-size:0.8rem; color:var(--ink-secondary); margin:0 0 6px; font-weight:600;"></div>
+
+        <div class="sf-kbd-wrap">
+          <div class="sf-kbd" id="lab-kbd"></div>
+        </div>
+
+        <div class="sf-syl-grid" id="lab-syl-grid"></div>
+
+        <div class="sf-info-card" id="lab-info">
+          鍵盤または上のシラブルボタンをクリックすると、現在のキーにおける「実音名」「移調楽器の記譜音」「移動ドの役割」が表示されます。
+        </div>
+      </section>
+
+      <!-- MODE 2: EAR TRAINING -->
+      <section id="mode-ear" class="sf-mode-panel" hidden>
+        <div class="sf-box">
+          <div class="sf-row">
+            <span class="sf-label">出題レベル</span>
+            <div class="sf-pill-group" id="ear-lv-btns">
+              <button class="sf-pill active" data-lv="1" onclick="setEarLevel(1, this)">Lv1: 安定3音 (do/mi/sol)</button>
+              <button class="sf-pill" data-lv="2" onclick="setEarLevel(2, this)">Lv2: 5音 (ヨナ抜き)</button>
+              <button class="sf-pill" data-lv="3" onclick="setEarLevel(3, this)">Lv3: 長調7音 (ti/fa含む)</button>
+              <button class="sf-pill" data-lv="4" onclick="setEarLevel(4, this)">Lv4: 短調do基準 (me/le/te)</button>
+              <button class="sf-pill" data-lv="5" onclick="setEarLevel(5, this)">Lv5: 変化音 (fi/te/ra等)</button>
+              <button class="sf-pill" data-lv="6" onclick="setEarLevel(6, this)">Lv6: 113曲リアル名曲の1音目</button>
+            </div>
+          </div>
+          <div class="sf-row">
+            <span class="sf-label">操作</span>
+            <div class="sf-pill-group">
+              <button class="minimal-btn accent" onclick="nextEarQuestion()">▶ 新しい問題を出題</button>
+              <button class="minimal-btn" onclick="replayEarCadence()">基準コード(I-V-I)＋問題音を聴く</button>
+              <button class="minimal-btn" onclick="replayEarTarget()">問題音だけもう一度</button>
+              <button class="sf-pill active" id="ear-keyhide-btn" onclick="toggleEarKeyShow()">キー名表示: ON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-stats-bar">
+          <span id="ear-prompt">「新しい問題を出題」を押してください（毎回ランダムなキーに変わります）</span>
+          <span>正解: <strong id="ear-score">0</strong> / <span id="ear-total">0</span>（連続 <strong id="ear-streak">0</strong>）</span>
+        </div>
+
+        <div class="sf-syl-grid" id="ear-choices"></div>
+        <div class="sf-feedback" id="ear-feedback">キーが毎回変わるため、絶対音感ではなく「基準コードの中の主音 do からの距離」で聴き取る練習になります。</div>
+      </section>
+
+      <!-- MODE 3: SIGHT FLASH -->
+      <section id="mode-flash" class="sf-mode-panel" hidden>
+        <div class="sf-box">
+          <div class="sf-row">
+            <span class="sf-label">調号の範囲</span>
+            <div class="sf-pill-group" id="flash-lv-btns">
+              <button class="sf-pill active" data-flv="1" onclick="setFlashLevel(1, this)">基礎 (C / G / F 長調)</button>
+              <button class="sf-pill" data-flv="2" onclick="setFlashLevel(2, this)">中級 (♯♭2〜4個 長調 / A♭等)</button>
+              <button class="sf-pill" data-flv="3" onclick="setFlashLevel(3, this)">短調do基準 (Am / Em / Dm / Gm / Cm)</button>
+            </div>
+          </div>
+          <div class="sf-row">
+            <span class="sf-label">ヒント・音</span>
+            <div class="sf-pill-group">
+              <button class="sf-pill active" id="flash-hint-btn" onclick="toggleFlashHint()">主音 do の位置を光らせる: ON</button>
+              <button class="minimal-btn" onclick="playFlashReference()">▶ 基準 do と問題音を聴く</button>
+              <button class="minimal-btn accent" onclick="nextFlashQuestion()">次の問題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-stats-bar">
+          <span id="flash-key-label">調号と調性を見て、音符の「移動ド」を答えてください</span>
+          <span>正解: <strong id="flash-score">0</strong> / <span id="flash-total">0</span>（連続 <strong id="flash-streak">0</strong>）</span>
+        </div>
+
+        <div class="sf-staff-box">
+          <svg id="flash-svg" viewBox="0 0 420 150" width="100%" style="max-width:420px; display:block; margin:0 auto;"></svg>
+        </div>
+
+        <div class="sf-syl-grid" id="flash-choices"></div>
+        <div class="sf-feedback" id="flash-feedback">まずは調号と調性から主音（do）の線・間を見つけ、そこからの距離（1・3・5度など）で階名を特定しましょう。</div>
+      </section>
+
+      <div class="sf-course-banner">
+        <span><strong>体系的に学びたい方へ：</strong>移動ドの意味・使い方・利点を6ステップで学ぶロードマップを公開中。</span>
+        <div class="btn-row">
+          <a href="course-solfege.html" class="minimal-btn accent">移動ド実践コースを見る →</a>
+          <a href="scores.html" class="minimal-btn">113曲スコア集へ →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js?v=20261221h"></script>
+  <script src="js/leadsheets-data.js"></script>
+  <script src="js/leadsheets-playback.js"></script>
+  <script>
+  (function () {
+    const NOTE_NAMES_SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+    const NOTE_NAMES_FLAT  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+    const FLAT_KEYS = new Set([1, 3, 5, 8, 10]);
+
+    const SYL_INFO = {
+      'do':  { semi: 0,  deg: '1度 (主音)',     role: 'すべての重力の中心・家となる最も安定した音' },
+      'di':  { semi: 1,  deg: '♯1度',          role: 're へ上行する半音経過音（V/II の第3音など）' },
+      'ra':  { semi: 1,  deg: '♭2度',          role: 'do へ半音で落ちる強い緊張音（裏コード・ナポリ）' },
+      're':  { semi: 2,  deg: '長2度 (上主音)',  role: 'do と mi をつなぐ橋渡し。軽い浮遊感と推進力' },
+      'ri':  { semi: 3,  deg: '♯2度',          role: 'mi へ擦り上がる経過音・ブルーノート的装飾' },
+      'me':  { semi: 3,  deg: '短3度 (♭3)',    role: 'do基準短調の要！長調の mi を半音下げた切ない色彩' },
+      'mi':  { semi: 4,  deg: '長3度 (中音)',    role: '長調の明るさを決定づける柱（V7のfaから解決する先）' },
+      'fa':  { semi: 5,  deg: '完全4度 (下属音)',role: 'mi へ半音で落ちたがる音。IVコードやV7の7度' },
+      'fi':  { semi: 6,  deg: '♯4度 (増4度)',   role: 'sol へ強く向かう音。V7/V の3度やリディアンの洗練感' },
+      'se':  { semi: 6,  deg: '♭5度 (減5度)',   role: 'fa へ降りるブルーノート・半音経過音' },
+      'sol': { semi: 7,  deg: '完全5度 (属音)',  role: 'do を支える第2の柱。見晴らしが良く安定した響き' },
+      'si':  { semi: 8,  deg: '♯5度',          role: 'la へ上行するオーギュメント的推進音（V/VIm の3度）' },
+      'le':  { semi: 8,  deg: '短6度 (♭6)',    role: 'do基準短調の切なさ・サブドミナントマイナー（IVm）の核' },
+      'la':  { semi: 9,  deg: '長6度 (下中音)',  role: '温かく開放的な響き。平行短調の入口にもなる' },
+      'li':  { semi: 10, deg: '♯6度',          role: 'ti へ上行する経過音' },
+      'te':  { semi: 10, deg: '短7度 (♭7)',    role: 'do基準短調の7度／ブルースやI7（V7/IV）の色気' },
+      'ti':  { semi: 11, deg: '長7度 (導音)',    role: '半音上の do へ強烈に帰りたがる磁石の音' }
+    };
+
+    const SCALES = {
+      major:    { semis: [0, 2, 4, 5, 7, 9, 11], syls: ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'], minorBias: false },
+      minor:    { semis: [0, 2, 3, 5, 7, 8, 10], syls: ['do', 're', 'me', 'fa', 'sol', 'le', 'te'], minorBias: true },
+      harmonic: { semis: [0, 2, 3, 5, 7, 8, 11], syls: ['do', 're', 'me', 'fa', 'sol', 'le', 'ti'], minorBias: true },
+      dorian:   { semis: [0, 2, 3, 5, 7, 9, 10], syls: ['do', 're', 'me', 'fa', 'sol', 'la', 'te'], minorBias: true },
+      mixo:     { semis: [0, 2, 4, 5, 7, 9, 10], syls: ['do', 're', 'mi', 'fa', 'sol', 'la', 'te'], minorBias: true },
+      lydian:   { semis: [0, 2, 4, 6, 7, 9, 11], syls: ['do', 're', 'mi', 'fi', 'sol', 'la', 'ti'], minorBias: false },
+      yona:     { semis: [0, 2, 4, 7, 9],        syls: ['do', 're', 'mi', 'sol', 'la'],             minorBias: false },
+      blues:    { semis: [0, 3, 5, 6, 7, 10],    syls: ['do', 'me', 'fa', 'se', 'sol', 'te'],       minorBias: true },
+      chrom:    { semis: [0,1,2,3,4,5,6,7,8,9,10,11], syls: ['do','di/ra','re','ri/me','mi','fa','fi/se','sol','si/le','la','li/te','ti'], minorBias: false }
+    };
+
+    const FLAT_SYLS = new Set(['ra', 'me', 'se', 'le', 'te']);
+    const SHARP_SYLS = new Set(['di', 'ri', 'fi', 'si', 'li']);
+    const MINOR_FLAT_KEYS = new Set([0, 2, 3, 5, 7, 8, 10]);
+
+    function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function noteName(pc, keyPc, syl, isMinorContext) {
+      const idx = ((pc % 12) + 12) % 12;
+      if (keyPc === 6 && !isMinorContext && idx === 5) return 'E♯';
+      if (syl && FLAT_SYLS.has(syl)) return NOTE_NAMES_FLAT[idx];
+      if (syl && SHARP_SYLS.has(syl)) return NOTE_NAMES_SHARP[idx];
+      const useFlat = isMinorContext ? MINOR_FLAT_KEYS.has(keyPc) : FLAT_KEYS.has(keyPc);
+      return useFlat ? NOTE_NAMES_FLAT[idx] : NOTE_NAMES_SHARP[idx];
+    }
+
+    function playMidi(midi, dur = 0.75) {
+      if (typeof window.playCustomTone === 'function') {
+        window.playCustomTone(midiToFreq(midi), dur);
+      }
+    }
+
+    // --- Tab switching ---
+    window.switchMode = function (mode) {
+      document.querySelectorAll('.sf-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === mode));
+      document.querySelectorAll('.sf-mode-panel').forEach(p => { p.hidden = (p.id !== 'mode-' + mode); });
+      if (mode !== 'lab' && droneActive) toggleDrone();
+      if (mode === 'flash' && !flashCurrent) nextFlashQuestion();
+    };
+
+    // --- MODE 1: LAB ---
+    let labKey = 0;
+    let labScale = 'major';
+    let labTrans = 0;
+    let droneActive = false;
+    let droneNodes = [];
+
+    window.setLabKey = function (k) {
+      labKey = k;
+      document.getElementById('lab-key').value = String(k);
+      renderLab();
+      if (droneActive) restartDrone();
+    };
+    window.setLabScale = function (s, btn) {
+      labScale = s;
+      document.querySelectorAll('#lab-scale-btns .sf-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderLab();
+    };
+    window.setLabTrans = function (t, btn) {
+      labTrans = t;
+      document.querySelectorAll('#lab-trans-btns .sf-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderLab();
+    };
+
+    function stopDrone() {
+      droneNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+      droneNodes = [];
+    }
+    function startDrone() {
+      stopDrone();
+      const ctx = window.getSharedAudioCtx ? window.getSharedAudioCtx() : null;
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [48 + labKey, 55 + labKey].forEach((m, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(midiToFreq(m), now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.08 : 0.045, now + 0.25);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        droneNodes.push(osc);
+      });
+    }
+    function restartDrone() { if (droneActive) startDrone(); }
+
+    window.toggleDrone = function () {
+      droneActive = !droneActive;
+      const btn = document.getElementById('drone-btn');
+      if (droneActive) {
+        startDrone();
+        btn.classList.add('drone-on');
+        btn.textContent = '■ 基準音ドローン(do+sol) ON';
+      } else {
+        stopDrone();
+        btn.classList.remove('drone-on');
+        btn.textContent = '▶ 基準音ドローン(do+sol) OFF';
+      }
+    };
+    if (window.registerStopHook) window.registerStopHook(() => { if (droneActive) toggleDrone(); });
+
+    function getSylForSemi(semi) {
+      const sc = SCALES[labScale];
+      const idx = sc.semis.indexOf(semi);
+      if (idx >= 0) return sc.syls[idx];
+      return SCALES.chrom.syls[semi];
+    }
+
+    function showLabInfo(semi, syl, midi) {
+      const realPc = midi % 12;
+      const writtenPc = (realPc + labTrans) % 12;
+      const sc = SCALES[labScale];
+      const parts = syl.split('/');
+      const info = SYL_INFO[parts[0]] || { deg: '', role: '' };
+      const altText = parts[1] && SYL_INFO[parts[1]] ? ` ／ 同位置の別名 <strong>${parts[1]}</strong>（${SYL_INFO[parts[1]].deg}）：${SYL_INFO[parts[1]].role}` : '';
+      const transLabel = labTrans === 0 ? '' : ` ／ 移調楽器の記譜音: <strong>${noteName(writtenPc, (labKey + labTrans) % 12, parts[0], sc.minorBias)}</strong>`;
+      document.getElementById('lab-info').innerHTML =
+        `移動ド <strong>${syl}</strong>（${info.deg}） ／ 実音: <strong>${noteName(realPc, labKey, parts[0], sc.minorBias)}</strong>${transLabel}<br>` +
+        `<span style="color:var(--ink-secondary);">${info.role}${altText}</span>`;
+    }
+
+    function lightLabKeyByMidi(midi) {
+      const target = document.querySelector(`#lab-kbd [data-midi="${midi}"]`);
+      if (target) {
+        target.classList.add('is-lit');
+        setTimeout(() => target.classList.remove('is-lit'), 340);
+      }
+    }
+
+    window.renderLab = function () {
+      labKey = parseInt(document.getElementById('lab-key').value, 10) || 0;
+      if (droneActive) restartDrone();
+      const sc = SCALES[labScale];
+
+      // Transposition summary
+      const sumEl = document.getElementById('lab-trans-summary');
+      const realKeyName = noteName(labKey, labKey, 'do', sc.minorBias);
+      if (labTrans === 0) {
+        sumEl.textContent = `現在の設定：実音キー ${realKeyName}（C管・ピアノ／下段は実音名）`;
+      } else {
+        const instNames = { 2: 'B♭管 (Cl/Tp)', 9: 'E♭管 (A.Sax)', 7: 'F管 (Hr)' };
+        const wrKeyPc = (labKey + labTrans) % 12;
+        const wrKeyName = noteName(wrKeyPc, wrKeyPc, 'do', sc.minorBias);
+        sumEl.innerHTML = `実音キー <strong>${realKeyName}</strong> ＝ ${instNames[labTrans]} の記譜キー <strong>${wrKeyName}</strong>（下段の音名は記譜音／鳴る音は実音です）`;
+      }
+
+      // Render 17-key mini piano (C4 to E5 = MIDI 60..76)
+      const kbd = document.getElementById('lab-kbd');
+      kbd.innerHTML = '';
+      const whiteOffsets = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16];
+      const blackDefs = [
+        { semi: 1, left: 6.5 }, { semi: 3, left: 16.5 },
+        { semi: 6, left: 36.5 }, { semi: 8, left: 46.5 }, { semi: 10, left: 56.5 },
+        { semi: 13, left: 76.5 }, { semi: 15, left: 86.5 }
+      ];
+
+      function makeKey(midi, isBlack, leftPct) {
+        const semi = ((midi % 12) - labKey + 12) % 12;
+        const inScale = sc.semis.includes(semi);
+        const syl = getSylForSemi(semi);
+        const realPc = midi % 12;
+        const writtenPc = (realPc + labTrans) % 12;
+        const el = document.createElement('div');
+        el.dataset.midi = String(midi);
+        el.className = (isBlack ? 'sf-bkey' : 'sf-wkey') + (semi === 0 ? ' is-do' : '') + (inScale ? '' : ' out-scale');
+        if (isBlack) el.style.left = leftPct + '%';
+        el.innerHTML = `<span class="sf-k-sol">${syl}</span><span class="sf-k-note">${noteName(writtenPc, (labKey + labTrans) % 12, syl.split('/')[0], sc.minorBias)}</span>`;
+        el.onclick = () => {
+          el.classList.add('is-lit');
+          setTimeout(() => el.classList.remove('is-lit'), 320);
+          playMidi(midi, 0.85);
+          showLabInfo(semi, syl, midi);
+        };
+        return el;
+      }
+
+      whiteOffsets.forEach(o => kbd.appendChild(makeKey(60 + o, false)));
+      blackDefs.forEach(b => kbd.appendChild(makeKey(60 + b.semi, true, b.left)));
+
+      // Render syllable buttons for current scale
+      const grid = document.getElementById('lab-syl-grid');
+      grid.innerHTML = '';
+      const list = labScale === 'chrom'
+        ? ['do','di','ra','re','ri','me','mi','fa','fi','se','sol','si','le','la','li','te','ti']
+        : sc.syls;
+      list.forEach(syl => {
+        const info = SYL_INFO[syl];
+        if (!info) return;
+        let midi = 60 + labKey + info.semi;
+        if (midi > 76) midi -= 12;
+        const btn = document.createElement('button');
+        const isChrom = !['do','re','mi','fa','sol','la','ti'].includes(syl);
+        btn.className = 'sf-syl-btn' + (syl === 'do' ? ' is-do' : '') + (isChrom ? ' is-chrom' : '');
+        btn.innerHTML = `<span class="sf-syl-main">${syl}</span><span class="sf-syl-sub">${noteName((labKey + info.semi + labTrans) % 12, (labKey + labTrans) % 12, syl, sc.minorBias)}</span>`;
+        btn.onclick = () => {
+          playMidi(midi, 0.85);
+          lightLabKeyByMidi(midi);
+          showLabInfo(info.semi, syl, midi);
+        };
+        grid.appendChild(btn);
+      });
+    };
+
+    window.playLabScale = function () {
+      const sc = SCALES[labScale];
+      const seq = [...sc.semis, 12];
+      seq.forEach((semi, idx) => {
+        setTimeout(() => {
+          const m = 60 + labKey + semi;
+          playMidi(m, 0.48);
+          const syl = semi === 12 ? 'do' : sc.syls[idx];
+          showLabInfo(semi % 12, syl, m);
+        }, idx * 340);
+      });
+    };
+
+    window.playLabPhrase = function (type) {
+      const base = 60 + labKey;
+      const phrases = {
+        guide: [
+          { semi: 2, syl: 're', dur: 0.4 },
+          { semi: 5, syl: 'fa', dur: 0.5 },
+          { semi: 4, syl: 'mi', dur: 0.8 },
+          { semi: 11, syl: 'ti', dur: 0.45 },
+          { semi: 12, syl: 'do', dur: 0.9 }
+        ],
+        yona: [
+          { semi: 7, syl: 'sol', dur: 0.45 },
+          { semi: 4, syl: 'mi', dur: 0.45 },
+          { semi: 2, syl: 're', dur: 0.45 },
+          { semi: 0, syl: 'do', dur: 0.9 }
+        ]
+      };
+      const items = phrases[type] || phrases.yona;
+      items.forEach((it, idx) => {
+        setTimeout(() => {
+          const m = base + it.semi;
+          playMidi(m, it.dur);
+          showLabInfo(it.semi % 12, it.syl, m);
+        }, idx * 430);
+      });
+    };
+
+    // --- MODE 2: EAR TRAINING ---
+    let earLv = 1;
+    let earKeyShow = true;
+    let earScore = 0, earTotal = 0, earStreak = 0;
+    let earCurrent = null; // { keyPc, targetMidi, targetSyl, isMinor, songMeta }
+    let earAnswered = false;
+
+    const EAR_POOLS = {
+      1: ['do', 'mi', 'sol'],
+      2: ['do', 're', 'mi', 'sol', 'la'],
+      3: ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'],
+      4: ['do', 're', 'me', 'fa', 'sol', 'le', 'te'],
+      5: ['do', 'ra', 're', 'me', 'mi', 'fa', 'fi', 'sol', 'le', 'la', 'te', 'ti'],
+      6: ['do', 'ra', 're', 'me', 'mi', 'fa', 'fi', 'sol', 'le', 'la', 'te', 'ti']
+    };
+
+    window.toggleEarKeyShow = function () {
+      earKeyShow = !earKeyShow;
+      const btn = document.getElementById('ear-keyhide-btn');
+      btn.classList.toggle('active', earKeyShow);
+      btn.textContent = 'キー名表示: ' + (earKeyShow ? 'ON' : 'OFF');
+      if (earCurrent) updateEarPrompt();
+    };
+
+    function updateEarPrompt() {
+      if (!earCurrent) return;
+      if (earCurrent.songMeta) {
+        const kLabel = earKeyShow ? `（キー: ${earCurrent.songMeta.key}）` : '（キー非表示）';
+        document.getElementById('ear-prompt').textContent = `名曲フレーズ出題${kLabel}— フレーズの「最初の1音」は移動ドで何？`;
+      } else {
+        const kLabel = earKeyShow ? `（今回の基準キー: ${NOTE_NAMES_FLAT[earCurrent.keyPc]}）` : '（キー非表示・耳だけで判断）';
+        document.getElementById('ear-prompt').textContent = `出題中${kLabel}— 鳴った音は移動ドで何？`;
+      }
+    }
+
+    window.setEarLevel = function (lv, btn) {
+      earLv = lv;
+      document.querySelectorAll('#ear-lv-btns .sf-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderEarChoices();
+      nextEarQuestion();
+    };
+
+    function renderEarChoices() {
+      const pool = EAR_POOLS[earLv] || EAR_POOLS[3];
+      const box = document.getElementById('ear-choices');
+      box.innerHTML = '';
+      pool.forEach(syl => {
+        const info = SYL_INFO[syl];
+        const b = document.createElement('button');
+        b.className = 'sf-syl-btn' + (!['do','re','mi','fa','sol','la','ti'].includes(syl) ? ' is-chrom' : '');
+        b.dataset.syl = syl;
+        b.innerHTML = `<span class="sf-syl-main">${syl}</span><span class="sf-syl-sub">${info.deg.split(' ')[0]}</span>`;
+        b.onclick = () => checkEarAnswer(syl, b);
+        box.appendChild(b);
+      });
+    }
+
+    function playCadenceAndTarget() {
+      if (!earCurrent) return;
+      const root = 48 + earCurrent.keyPc;
+      const isMinor = earLv === 4 || (earLv === 6 && earCurrent.isMinor);
+      const third = isMinor ? 3 : 4;
+      const vThird = isMinor ? 10 : 11; // natural minor v or major V
+      // I -> V/v -> I cadence
+      [[0, third, 7], [7, vThird, 14], [0, third, 7]].forEach((ch, idx) => {
+        setTimeout(() => ch.forEach(s => playMidi(root + s, 0.42)), idx * 380);
+      });
+      setTimeout(() => replayEarTarget(), 1350);
+    }
+
+    window.replayEarCadence = playCadenceAndTarget;
+    window.replayEarTarget = function () {
+      if (!earCurrent) return;
+      if (earCurrent.phrase) {
+        earCurrent.phrase.forEach((n, idx) => {
+          setTimeout(() => playMidi(n[2], Math.min(0.65, Math.max(0.28, n[1] * 0.42))), idx * 380);
+        });
+      } else {
+        playMidi(earCurrent.targetMidi, 0.9);
+      }
+    };
+
+    window.nextEarQuestion = function () {
+      earAnswered = false;
+      document.querySelectorAll('#ear-choices .sf-syl-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (earLv === 6 && window.OTOTOKI_LEADSHEETS && window.OTOTOKI_PLAYBACK) {
+        const songs = window.OTOTOKI_LEADSHEETS.filter(s => {
+          const pb = window.OTOTOKI_PLAYBACK[s.id];
+          if (!pb || !pb.n || pb.n.length < 4) return false;
+          const syl = (pb.n[0][3] || '').toLowerCase();
+          return EAR_POOLS[6].includes(syl);
+        });
+        const pick = songs[Math.floor(Math.random() * songs.length)];
+        const pb = window.OTOTOKI_PLAYBACK[pick.id];
+        const phrase = pb.n.slice(0, 4);
+        const firstSyl = (phrase[0][3] || 'do').toLowerCase();
+        const keyMap = { 'C':0,'Db':1,'C#':1,'D':2,'Eb':3,'E':4,'F':5,'F#':6,'Gb':6,'G':7,'Ab':8,'G#':8,'A':9,'Bb':10,'B':11,'Ddor':2 };
+        const isMinor = /m|dor/i.test(pick.key || '');
+        const cleanKey = (pick.key || 'C').replace(/m|dor/gi, '');
+        const keyPc = keyMap[cleanKey] ?? keyMap[pick.key] ?? 0;
+        earCurrent = { keyPc, targetMidi: phrase[0][2], targetSyl: firstSyl, isMinor, phrase, songMeta: pick };
+        updateEarPrompt();
+        document.getElementById('ear-feedback').textContent = '基準コードのあとに実曲の冒頭4音が鳴ります。最初の1音の移動ドを答えてください。';
+        playCadenceAndTarget();
+        return;
+      }
+
+      const pool = EAR_POOLS[earLv] || EAR_POOLS[3];
+      const keyPc = Math.floor(Math.random() * 12);
+      const targetSyl = pool[Math.floor(Math.random() * pool.length)];
+      const semi = SYL_INFO[targetSyl].semi;
+      earCurrent = { keyPc, targetMidi: 60 + keyPc + semi, targetSyl, isMinor: earLv === 4, phrase: null, songMeta: null };
+      updateEarPrompt();
+      document.getElementById('ear-feedback').textContent = '基準コード（I-V-I）に続いて問題音が1つ鳴ります。';
+      playCadenceAndTarget();
+    };
+
+    function checkEarAnswer(syl, btn) {
+      if (!earCurrent || earAnswered) return;
+      earAnswered = true;
+      earTotal++;
+      const ok = (syl === earCurrent.targetSyl);
+      if (ok) { earScore++; earStreak++; } else { earStreak = 0; }
+      document.getElementById('ear-score').textContent = earScore;
+      document.getElementById('ear-total').textContent = earTotal;
+      document.getElementById('ear-streak').textContent = earStreak;
+
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) {
+        const rightBtn = document.querySelector(`#ear-choices [data-syl="${earCurrent.targetSyl}"]`);
+        if (rightBtn) rightBtn.classList.add('correct');
+      }
+      const info = SYL_INFO[earCurrent.targetSyl] || { deg: '', role: '' };
+      const fb = document.getElementById('ear-feedback');
+      fb.className = 'sf-feedback ' + (ok ? 'ok' : 'ng');
+      let extra = '';
+      if (earCurrent.songMeta) {
+        extra = `<br>出題曲：<strong>『${earCurrent.songMeta.title}』</strong>（Key: ${earCurrent.songMeta.key}） — <a href="scores.html#song-${earCurrent.songMeta.id}">スコア集でこの曲を見る →</a>`;
+      }
+      fb.innerHTML = (ok ? '⭕ 正解！' : `❌ 不正解（正解は <strong>${earCurrent.targetSyl}</strong>）`) +
+        ` — ${info.deg}：${info.role}${extra}`;
+    }
+
+    // --- MODE 3: SIGHT FLASH ---
+    let flashLv = 1;
+    let flashHint = true;
+    let flashScore = 0, flashTotal = 0, flashStreak = 0;
+    let flashCurrent = null;
+    let flashAnswered = false;
+
+    const FLASH_KEYS = {
+      1: [
+        { label: 'C メジャー (調号なし)', acc: 0, type: '', doStep: 0, isMinor: false, doPc: 0, reason: '調号がない長調なので C（ド）が do です。' },
+        { label: 'G メジャー (♯1つ)', acc: 1, type: 'sharp', doStep: 4, isMinor: false, doPc: 7, reason: '♯1つは F♯（ti）なので、半音上の G（ソ）が do です。' },
+        { label: 'F メジャー (♭1つ)', acc: 1, type: 'flat', doStep: 3, isMinor: false, doPc: 5, reason: '♭1つは B♭ なので、長調の do は F（ファ）になります。' }
+      ],
+      2: [
+        { label: 'D メジャー (♯2つ)', acc: 2, type: 'sharp', doStep: 1, isMinor: false, doPc: 2, reason: '右端の♯が C♯（ti）なので、半音上の D（レ）が do です。' },
+        { label: 'A メジャー (♯3つ)', acc: 3, type: 'sharp', doStep: 5, isMinor: false, doPc: 9, reason: '右端の♯が G♯（ti）なので、半音上の A（ラ）が do です。' },
+        { label: 'B♭ メジャー (♭2つ)', acc: 2, type: 'flat', doStep: 6, isMinor: false, doPc: 10, reason: '右から2番目の♭が B♭ なので、B♭ が do です。' },
+        { label: 'E♭ メジャー (♭3つ)', acc: 3, type: 'flat', doStep: 2, isMinor: false, doPc: 3, reason: '右から2番目の♭が E♭ なので、E♭ が do です。' },
+        { label: 'A♭ メジャー (♭4つ)', acc: 4, type: 'flat', doStep: 5, isMinor: false, doPc: 8, reason: '右から2番目の♭が A♭ なので、A♭ が do です。' }
+      ],
+      3: [
+        { label: 'A マイナー do基準 (調号なし)', acc: 0, type: '', doStep: 5, isMinor: true, doPc: 9, reason: '調号なしの短調（平行短調）なので C の短3度下の A（ラ）が do です。' },
+        { label: 'E マイナー do基準 (♯1つ)', acc: 1, type: 'sharp', doStep: 2, isMinor: true, doPc: 4, reason: 'G長調の平行短調なので、G の短3度下の E（ミ）が do です。' },
+        { label: 'D マイナー do基準 (♭1つ)', acc: 1, type: 'flat', doStep: 1, isMinor: true, doPc: 2, reason: 'F長調の平行短調なので、F の短3度下の D（レ）が do です。' },
+        { label: 'G マイナー do基準 (♭2つ)', acc: 2, type: 'flat', doStep: 4, isMinor: true, doPc: 7, reason: 'B♭長調の平行短調なので、B♭ の短3度下の G（ソ）が do です。' },
+        { label: 'C マイナー do基準 (♭3つ)', acc: 3, type: 'flat', doStep: 0, isMinor: true, doPc: 0, reason: 'E♭長調の平行短調なので、E♭ の短3度下の C（ド）が do です。' }
+      ]
+    };
+
+    window.setFlashLevel = function (lv, btn) {
+      flashLv = lv;
+      document.querySelectorAll('#flash-lv-btns .sf-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderFlashChoices();
+      nextFlashQuestion();
+    };
+
+    window.toggleFlashHint = function () {
+      flashHint = !flashHint;
+      const btn = document.getElementById('flash-hint-btn');
+      btn.classList.toggle('active', flashHint);
+      btn.textContent = '主音 do の位置を光らせる: ' + (flashHint ? 'ON' : 'OFF');
+      if (flashCurrent) drawFlashStaff();
+    };
+
+    function renderFlashChoices() {
+      const syls = flashLv === 3
+        ? ['do', 're', 'me', 'fa', 'sol', 'le', 'te']
+        : ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+      const box = document.getElementById('flash-choices');
+      box.innerHTML = '';
+      syls.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'sf-syl-btn';
+        b.dataset.syl = s;
+        b.innerHTML = `<span class="sf-syl-main">${s}</span><span class="sf-syl-sub">${SYL_INFO[s].deg.split(' ')[0]}</span>`;
+        b.onclick = () => checkFlashAnswer(s, b);
+        box.appendChild(b);
+      });
+    }
+
+    // Staff step: 0=C4(加線), 1=D4, 2=E4(第1線), 3=F4, 4=G4(第2線), 5=A4, 6=B4(第3線), 7=C5, 8=D5, 9=E5, 10=F5
+    function stepToY(step) { return 114 - step * 7; }
+
+    function drawFlashStaff() {
+      const svg = document.getElementById('flash-svg');
+      const { keyObj, noteStep } = flashCurrent;
+      let html = '';
+      // 5 lines: E4(2), G4(4), B4(6), D5(8), F5(10)
+      [2, 4, 6, 8, 10].forEach(st => {
+        const y = stepToY(st);
+        html += `<line x1="20" y1="${y}" x2="400" y2="${y}" stroke="#52525b" stroke-width="1.4"/>`;
+      });
+      // Treble clef mark
+      html += `<text x="30" y="99" font-size="60" font-family="serif" fill="#18181b">𝄞</text>`;
+      // Key signature
+      const sharpSteps = [10, 7, 11]; // F5, C5, G5
+      const flatSteps  = [6, 9, 5, 8]; // B4, E5, A4, D5
+      for (let i = 0; i < keyObj.acc; i++) {
+        const st = keyObj.type === 'sharp' ? sharpSteps[i] : flatSteps[i];
+        const sym = keyObj.type === 'sharp' ? '♯' : '♭';
+        html += `<text x="${82 + i * 16}" y="${stepToY(st) + 6}" font-size="22" font-weight="700" fill="#18181b">${sym}</text>`;
+      }
+      // Optional do-line highlight
+      if (flashHint) {
+        [keyObj.doStep, keyObj.doStep + 7].filter(s => s >= 0 && s <= 11).forEach(ds => {
+          const dy = stepToY(ds);
+          html += `<line x1="150" y1="${dy}" x2="390" y2="${dy}" stroke="#f59e0b" stroke-width="6" stroke-opacity="0.28"/>`;
+          html += `<text x="366" y="${dy + 4}" font-size="11" font-weight="800" fill="#b45309">do</text>`;
+        });
+      }
+      // Ledger line for C4 (step 0)
+      if (noteStep === 0) {
+        const ly = stepToY(0);
+        html += `<line x1="234" y1="${ly}" x2="274" y2="${ly}" stroke="#18181b" stroke-width="1.6"/>`;
+      }
+      // Note head & stem (down on left for B4 and above)
+      const ny = stepToY(noteStep);
+      html += `<ellipse cx="254" cy="${ny}" rx="9" ry="6.5" transform="rotate(-15 254 ${ny})" fill="#18181b"/>`;
+      if (noteStep >= 6) {
+        html += `<line x1="246" y1="${ny}" x2="246" y2="${ny + 34}" stroke="#18181b" stroke-width="2"/>`;
+      } else {
+        html += `<line x1="262" y1="${ny}" x2="262" y2="${ny - 34}" stroke="#18181b" stroke-width="2"/>`;
+      }
+      svg.innerHTML = html;
+    }
+
+    window.playFlashReference = function () {
+      if (!flashCurrent) return;
+      const doMidi = 60 + flashCurrent.keyObj.doPc;
+      const targetMidi = doMidi + SYL_INFO[flashCurrent.targetSyl].semi;
+      playMidi(doMidi, 0.55);
+      setTimeout(() => playMidi(targetMidi, 0.85), 520);
+    };
+
+    window.nextFlashQuestion = function () {
+      flashAnswered = false;
+      document.querySelectorAll('#flash-choices .sf-syl-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      const keys = FLASH_KEYS[flashLv];
+      const keyObj = keys[Math.floor(Math.random() * keys.length)];
+      const deg = Math.floor(Math.random() * 7); // 0..6
+      let noteStep = keyObj.doStep + deg;
+      if (noteStep > 10) noteStep -= 7;
+      if (noteStep < 0) noteStep += 7;
+      const syls = keyObj.isMinor
+        ? ['do', 're', 'me', 'fa', 'sol', 'le', 'te']
+        : ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+      flashCurrent = { keyObj, noteStep, targetSyl: syls[deg] };
+      document.getElementById('flash-key-label').textContent = `調性：${keyObj.label}`;
+      document.getElementById('flash-feedback').className = 'sf-feedback';
+      document.getElementById('flash-feedback').textContent = 'この調における音符の「移動ド」を選んでください。';
+      drawFlashStaff();
+    };
+
+    function checkFlashAnswer(syl, btn) {
+      if (!flashCurrent || flashAnswered) return;
+      flashAnswered = true;
+      flashTotal++;
+      const ok = (syl === flashCurrent.targetSyl);
+      if (ok) { flashScore++; flashStreak++; } else { flashStreak = 0; }
+      document.getElementById('flash-score').textContent = flashScore;
+      document.getElementById('flash-total').textContent = flashTotal;
+      document.getElementById('flash-streak').textContent = flashStreak;
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) {
+        const rightBtn = document.querySelector(`#flash-choices [data-syl="${flashCurrent.targetSyl}"]`);
+        if (rightBtn) rightBtn.classList.add('correct');
+      }
+      playFlashReference();
+      const fb = document.getElementById('flash-feedback');
+      fb.className = 'sf-feedback ' + (ok ? 'ok' : 'ng');
+      fb.innerHTML = (ok ? '⭕ 正解！' : `❌ 不正解（正解は <strong>${flashCurrent.targetSyl}</strong>）`) +
+        ` — ${flashCurrent.keyObj.label} の ${SYL_INFO[flashCurrent.targetSyl].deg}。<br><span style="color:var(--ink-secondary);">${flashCurrent.keyObj.reason}</span>`;
+    }
+
+    // Init
+    const params = new URLSearchParams(location.search);
+    const pKey = parseInt(params.get('key') || '', 10);
+    if (!isNaN(pKey) && pKey >= 0 && pKey <= 11) {
+      labKey = pKey;
+      document.getElementById('lab-key').value = String(pKey);
+    }
+    const pScale = params.get('scale');
+    if (pScale && SCALES[pScale]) {
+      labScale = pScale;
+      document.querySelectorAll('#lab-scale-btns .sf-pill').forEach(b => b.classList.toggle('active', b.dataset.scale === pScale));
+    }
+    const pTrans = parseInt(params.get('trans') || '', 10);
+    if ([0, 2, 7, 9].includes(pTrans)) {
+      labTrans = pTrans;
+      document.querySelectorAll('#lab-trans-btns .sf-pill').forEach(b => b.classList.toggle('active', parseInt(b.dataset.trans, 10) === pTrans));
+    }
+
+    renderLab();
+    renderEarChoices();
+    renderFlashChoices();
+
+    const m = params.get('mode');
+    const lv = parseInt(params.get('lv') || '', 10);
+    if (m === 'ear' || m === 'flash' || m === 'lab') switchMode(m);
+    if (m === 'ear' && lv >= 1 && lv <= 6) {
+      const btn = document.querySelector(`#ear-lv-btns [data-lv="${lv}"]`);
+      if (btn) setEarLevel(lv, btn);
+    }
+  })();
+  </script>
+</body>
+</html>
