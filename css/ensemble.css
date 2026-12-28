@@ -1,0 +1,282 @@
+/* Flute Quartet Practice Player & SVG Score Viewer */
+.ep-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+.ep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ep-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ep-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+}
+.ep-live {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+.ep-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ep-dl {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.ep-dl-pdf { background: #1e3a5f; color: #ffffff; }
+.ep-dl-xml { background: #eef2f6; color: #1e293b; border-color: #cbd5e1; }
+.ep-dl-mp3 { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+
+.ep-transport-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ep-main-btns { display: flex; gap: 8px; }
+.ep-play-btn {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ep-play-btn.playing { background: #dc2626; }
+.ep-stop-btn {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ep-speed-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ep-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
+.ep-spd-btn, .ep-pre-btn, .ep-pg-btn, .ep-opt-btn {
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ep-spd-btn.active, .ep-opt-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0d9488;
+}
+.ep-pg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ep-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ep-seek {
+  flex: 1;
+  accent-color: #0f766e;
+  height: 6px;
+  cursor: pointer;
+}
+.ep-time {
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+  min-width: 88px;
+  text-align: right;
+}
+
+.ep-parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ep-part {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ep-part.is-muted {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+.ep-part-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.ep-part-actions {
+  display: flex;
+  gap: 6px;
+}
+.ep-part-btn {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ep-part-btn.is-on { background: #0f766e; color: #ffffff; }
+.ep-part-btn.is-muted { background: #dc2626; color: #ffffff; }
+.ep-solo-btn {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ep-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Score Viewer */
+.ep-score-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+.ep-score-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+.ep-score-nav, .ep-score-opts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ep-pg-info {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+  min-width: 90px;
+  text-align: center;
+}
+.ep-score-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+.ep-page-wrap {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ep-page-caption {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+.ep-page-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+}
+
+.ep-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.ep-note-box {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.ep-note-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f766e;
+}
+.ep-note-box p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #1e293b;
+}

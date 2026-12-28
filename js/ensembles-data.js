@@ -1,7 +1,8 @@
-// Flute Quartet Scores & Practice Player Data
+// Flute Quartet Scores & Practice Player Data (per-song audio folders + SVG pages)
 window.OTOTOKI_ENSEMBLES = [
   {
     id: "001_haru_ga_kita_flute_quartet",
+    pageUrl: "ensemble-001-haru-ga-kita.html",
     number: 1,
     title: "春が来た（フルート四重奏）",
     subtitle: "文部省唱歌 / 転調付きコンサートアレンジ",
@@ -16,12 +17,19 @@ window.OTOTOKI_ENSEMBLES = [
     durationLabel: "約2分04秒",
     pdf: "scores/ensembles/pdf/001_haru_ga_kita_flute_quartet.pdf",
     xml: "scores/ensembles/001_haru_ga_kita_flute_quartet.musicxml",
-    mixAudio: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet.mp3",
+    mixAudio: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet/mix.mp3",
     stems: [
-      { key: "fl1",  label: "Flute 1（主旋律・装飾）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet_fl1.mp3" },
-      { key: "fl2",  label: "Flute 2（ハモリ・2番主旋律）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet_fl2.mp3" },
-      { key: "alto", label: "Alto Flute（in G・内声）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet_alto.mp3" },
-      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet_bass.mp3" }
+      { key: "fl1",  label: "Flute 1（主旋律・装飾）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet/fl1.mp3" },
+      { key: "fl2",  label: "Flute 2（ハモリ・2番主旋律）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet/fl2.mp3" },
+      { key: "alto", label: "Alto Flute（in G・内声）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet/alto.mp3" },
+      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/001_haru_ga_kita_flute_quartet/bass.mp3" }
+    ],
+    pages: [
+      { img: "scores/ensembles/pages/001_haru_ga_kita_flute_quartet/page-1.svg", startBar: 1, endBar: 12 },
+      { img: "scores/ensembles/pages/001_haru_ga_kita_flute_quartet/page-2.svg", startBar: 13, endBar: 24 },
+      { img: "scores/ensembles/pages/001_haru_ga_kita_flute_quartet/page-3.svg", startBar: 25, endBar: 36 },
+      { img: "scores/ensembles/pages/001_haru_ga_kita_flute_quartet/page-4.svg", startBar: 37, endBar: 48 },
+      { img: "scores/ensembles/pages/001_haru_ga_kita_flute_quartet/page-5.svg", startBar: 49, endBar: 56 }
     ],
     sections: [
       { start: 1, label: "Intro", key: "ハ長調 (C)" },
@@ -39,6 +47,7 @@ window.OTOTOKI_ENSEMBLES = [
   },
   {
     id: "018_furusato_flute_quartet",
+    pageUrl: "ensemble-018-furusato.html",
     number: 2,
     title: "故郷（フルート四重奏）",
     subtitle: "文部省唱歌 / ト長調〜変ロ長調〜ト長調 コンサート編曲",
@@ -53,12 +62,19 @@ window.OTOTOKI_ENSEMBLES = [
     durationLabel: "約2分05秒",
     pdf: "scores/ensembles/pdf/018_furusato_flute_quartet.pdf",
     xml: "scores/ensembles/018_furusato_flute_quartet.musicxml",
-    mixAudio: "scores/ensembles/audio/018_furusato_flute_quartet.mp3",
+    mixAudio: "scores/ensembles/audio/018_furusato_flute_quartet/mix.mp3",
     stems: [
-      { key: "fl1",  label: "Flute 1（主旋律）", url: "scores/ensembles/audio/018_furusato_flute_quartet_fl1.mp3" },
-      { key: "fl2",  label: "Flute 2（ハモリ・内声）", url: "scores/ensembles/audio/018_furusato_flute_quartet_fl2.mp3" },
-      { key: "alto", label: "Alto Flute（in G・内声）", url: "scores/ensembles/audio/018_furusato_flute_quartet_alto.mp3" },
-      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/018_furusato_flute_quartet_bass.mp3" }
+      { key: "fl1",  label: "Flute 1（主旋律）", url: "scores/ensembles/audio/018_furusato_flute_quartet/fl1.mp3" },
+      { key: "fl2",  label: "Flute 2（ハモリ・内声）", url: "scores/ensembles/audio/018_furusato_flute_quartet/fl2.mp3" },
+      { key: "alto", label: "Alto Flute（in G・内声）", url: "scores/ensembles/audio/018_furusato_flute_quartet/alto.mp3" },
+      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/018_furusato_flute_quartet/bass.mp3" }
+    ],
+    pages: [
+      { img: "scores/ensembles/pages/018_furusato_flute_quartet/page-1.svg", startBar: 1, endBar: 12 },
+      { img: "scores/ensembles/pages/018_furusato_flute_quartet/page-2.svg", startBar: 13, endBar: 24 },
+      { img: "scores/ensembles/pages/018_furusato_flute_quartet/page-3.svg", startBar: 25, endBar: 36 },
+      { img: "scores/ensembles/pages/018_furusato_flute_quartet/page-4.svg", startBar: 37, endBar: 48 },
+      { img: "scores/ensembles/pages/018_furusato_flute_quartet/page-5.svg", startBar: 49, endBar: 60 }
     ],
     sections: [
       { start: 1, label: "Intro", key: "ト長調 (G)" },
@@ -73,6 +89,7 @@ window.OTOTOKI_ENSEMBLES = [
   },
   {
     id: "042_kojo_no_tsuki_flute_quartet",
+    pageUrl: "ensemble-042-kojo-no-tsuki.html",
     number: 3,
     title: "荒城の月（フルート四重奏）",
     subtitle: "明治唱歌 / ロ短調〜ニ短調〜ロ短調 コンサート編曲",
@@ -87,12 +104,18 @@ window.OTOTOKI_ENSEMBLES = [
     durationLabel: "約2分06秒",
     pdf: "scores/ensembles/pdf/042_kojo_no_tsuki_flute_quartet.pdf",
     xml: "scores/ensembles/042_kojo_no_tsuki_flute_quartet.musicxml",
-    mixAudio: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet.mp3",
+    mixAudio: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet/mix.mp3",
     stems: [
-      { key: "fl1",  label: "Flute 1（主旋律）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet_fl1.mp3" },
-      { key: "fl2",  label: "Flute 2（短調ハモリ）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet_fl2.mp3" },
-      { key: "alto", label: "Alto Flute（in G・中低音）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet_alto.mp3" },
-      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet_bass.mp3" }
+      { key: "fl1",  label: "Flute 1（主旋律）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet/fl1.mp3" },
+      { key: "fl2",  label: "Flute 2（短調ハモリ）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet/fl2.mp3" },
+      { key: "alto", label: "Alto Flute（in G・中低音）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet/alto.mp3" },
+      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/042_kojo_no_tsuki_flute_quartet/bass.mp3" }
+    ],
+    pages: [
+      { img: "scores/ensembles/pages/042_kojo_no_tsuki_flute_quartet/page-1.svg", startBar: 1, endBar: 12 },
+      { img: "scores/ensembles/pages/042_kojo_no_tsuki_flute_quartet/page-2.svg", startBar: 13, endBar: 24 },
+      { img: "scores/ensembles/pages/042_kojo_no_tsuki_flute_quartet/page-3.svg", startBar: 25, endBar: 36 },
+      { img: "scores/ensembles/pages/042_kojo_no_tsuki_flute_quartet/page-4.svg", startBar: 37, endBar: 40 }
     ],
     sections: [
       { start: 1, label: "Intro", key: "ロ短調 (Bm)" },
@@ -106,6 +129,7 @@ window.OTOTOKI_ENSEMBLES = [
   },
   {
     id: "041_hana_flute_quartet",
+    pageUrl: "ensemble-041-hana.html",
     number: 4,
     title: "花（フルート四重奏）",
     subtitle: "明治唱歌 / ト長調〜ハ長調〜ト長調 コンサート編曲",
@@ -120,12 +144,18 @@ window.OTOTOKI_ENSEMBLES = [
     durationLabel: "約2分00秒",
     pdf: "scores/ensembles/pdf/041_hana_flute_quartet.pdf",
     xml: "scores/ensembles/041_hana_flute_quartet.musicxml",
-    mixAudio: "scores/ensembles/audio/041_hana_flute_quartet.mp3",
+    mixAudio: "scores/ensembles/audio/041_hana_flute_quartet/mix.mp3",
     stems: [
-      { key: "fl1",  label: "Flute 1（主旋律）", url: "scores/ensembles/audio/041_hana_flute_quartet_fl1.mp3" },
-      { key: "fl2",  label: "Flute 2（デュエット・3度下）", url: "scores/ensembles/audio/041_hana_flute_quartet_fl2.mp3" },
-      { key: "alto", label: "Alto Flute（in G・8分音符伴奏）", url: "scores/ensembles/audio/041_hana_flute_quartet_alto.mp3" },
-      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/041_hana_flute_quartet_bass.mp3" }
+      { key: "fl1",  label: "Flute 1（主旋律）", url: "scores/ensembles/audio/041_hana_flute_quartet/fl1.mp3" },
+      { key: "fl2",  label: "Flute 2（デュエット・3度下）", url: "scores/ensembles/audio/041_hana_flute_quartet/fl2.mp3" },
+      { key: "alto", label: "Alto Flute（in G・8分音符伴奏）", url: "scores/ensembles/audio/041_hana_flute_quartet/alto.mp3" },
+      { key: "bass", label: "Bass Flute（低音・8vb）", url: "scores/ensembles/audio/041_hana_flute_quartet/bass.mp3" }
+    ],
+    pages: [
+      { img: "scores/ensembles/pages/041_hana_flute_quartet/page-1.svg", startBar: 1, endBar: 12 },
+      { img: "scores/ensembles/pages/041_hana_flute_quartet/page-2.svg", startBar: 13, endBar: 24 },
+      { img: "scores/ensembles/pages/041_hana_flute_quartet/page-3.svg", startBar: 25, endBar: 36 },
+      { img: "scores/ensembles/pages/041_hana_flute_quartet/page-4.svg", startBar: 37, endBar: 48 }
     ],
     sections: [
       { start: 1, label: "Intro", key: "ト長調 (G)" },

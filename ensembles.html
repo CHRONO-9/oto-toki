@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>フルート四重奏 実践アンサンブル譜（音源・パート別ミュート練習プレイヤー付き） | オトトキ</title>
-  <meta name="description" content="パブリックドメインの日本唱歌・明治唱歌を Flute 1 / Flute 2 / Alto Flute (in G) / Bass Flute の転調付きコンサート用フルート四重奏に編曲。総譜PDF・MusicXML、実音スタジオ音源、パート別ミュート＆テンポ調整付き練習プレイヤーを無料で公開。">
+  <title>フルート四重奏 実践アンサンブル譜 | オトトキ</title>
+  <meta name="description" content="パブリックドメインの日本唱歌・明治唱歌を Flute 1 / Flute 2 / Alto Flute (in G) / Bass Flute の転調付きコンサート用フルート四重奏に編曲。各曲専用ページで楽譜を見ながらパート別ミュート＆テンポ調整付きプレイヤーで練習できます。">
   <link rel="canonical" href="https://oto-toki.com/ensembles.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="フルート四重奏 実践アンサンブル譜 | オトトキ">
-  <meta property="og:description" content="春が来た・故郷・荒城の月・花のフルート四重奏スコア（PDF/MusicXML）とパート別ミュート練習プレイヤー。">
+  <meta property="og:description" content="春が来た・故郷・荒城の月・花のフルート四重奏（各曲専用練習ページ・楽譜ビューアー・4パート別ミュートプレイヤー付き）。">
   <meta property="og:url" content="https://oto-toki.com/ensembles.html">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,204 +16,59 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=1">
   <style>
-    .ens-grid {
+    .ens-catalog {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
       margin-bottom: 40px;
     }
     .ens-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #cbd5e1;
       border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 6px 20px rgba(24, 34, 48, 0.05);
-    }
-    .ens-head {
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 14px;
     }
     .ens-num {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      color: var(--accent);
-      background: rgba(44, 122, 123, 0.10);
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .ens-title {
-      margin: 0;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--ink-primary);
-    }
-    .ens-sub {
-      margin: 4px 0 0;
-      font-size: 0.86rem;
-      color: var(--ink-secondary);
-    }
-    .ens-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 16px;
-    }
-    .ens-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-    }
-    .ens-cols {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .ens-box {
-      background: rgba(248, 250, 252, 0.9);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .ens-box-label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .ens-box p {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--ink-primary);
-    }
-    .ens-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .ens-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
+    .ens-title { margin: 0 0 4px; font-size: 1.22rem; font-weight: 800; color: #0f172a; }
+    .ens-sub { margin: 0 0 12px; font-size: 0.84rem; color: #475569; }
+    .ens-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .ens-badge { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+    .ens-desc { margin: 0; font-size: 0.88rem; line-height: 1.7; color: #334155; }
+    .ens-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ens-open-btn {
+      flex: 1;
+      text-align: center;
+      background: #0f766e;
+      color: #ffffff;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .ens-pdf-btn {
+      background: #1e3a5f;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-    .ens-btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
-    .ens-btn-play { background: #2f855a; color: #fff; }
-    .ens-btn-play.playing { background: #c53030; }
-    .ens-btn-pdf { background: #1e3a5f; color: #fff; }
-    .ens-btn-xml { background: #eef2f6; color: #1e293b; border-color: #cbd5e1; }
-    .ens-btn-mp3 { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
-
-    /* Practice Player Bar (normal flow, never obscures content on scroll) */
-    .ens-player {
-      position: relative;
-      background: rgba(15, 23, 42, 0.96);
-      color: #f8fafc;
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
-    }
-    .ep-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .ep-title { font-size: 1.05rem; font-weight: 800; margin: 0; }
-    .ep-status { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
-    .ep-transport {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .ep-btn {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ep-btn:hover { background: #334155; }
-    .ep-btn.active { background: #0d9488; color: #fff; border-color: #14b8a6; }
-    .ep-btn-main { background: #16a34a; color: #fff; border-color: #22c55e; padding: 7px 16px; }
-    .ep-btn-main.playing { background: #dc2626; border-color: #ef4444; }
-    .ep-seek-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .ep-seek {
-      flex: 1;
-      accent-color: #14b8a6;
-      cursor: pointer;
-    }
-    .ep-time { font-size: 0.82rem; font-variant-numeric: tabular-nums; color: #cbd5e1; min-width: 92px; text-align: right; }
-    .ep-stems {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .ep-stem {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .ep-stem.muted { opacity: 0.55; border-color: #475569; }
-    .ep-stem-name { font-size: 0.84rem; font-weight: 700; }
-    .ep-stem-btns { display: flex; gap: 6px; }
-    .ep-mute-btn {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #f8fafc;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ep-mute-btn.is-on { background: #0d9488; border-color: #14b8a6; }
-    .ep-mute-btn.is-muted { background: #b91c1c; border-color: #ef4444; }
-    .ep-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 0.8rem;
-      color: #94a3b8;
     }
   </style>
 </head>
@@ -237,88 +92,24 @@
     </div>
   </header>
 
-  <section class="hero" style="margin-bottom: 24px;">
+  <section class="hero" style="margin-bottom: 28px;">
     <nav class="level-breadcrumb" aria-label="パンくずリスト">
       <a href="index.html">トップ</a>
       <span>›</span>
       <a href="scores.html">スコア集</a>
       <span>›</span>
-      <span>フルート四重奏 実践アンサンブル</span>
+      <span>フルート四重奏 実践アンサンブル譜</span>
     </nav>
     <span class="hero-kicker">FLUTE QUARTET ENSEMBLE LAB</span>
     <h1>フルート四重奏 実践アンサンブル譜</h1>
     <p class="hero-lead">
-      パブリックドメインの名曲を、<strong>Flute 1・Flute 2・Alto Flute (in G)・Bass Flute</strong> の転調付きコンサート用四重奏に編曲しました。<br>
-      MuseScore 4 清書 PDF・MusicXML に加え、<strong>4パート別ミュート＆テンポ調整付きプレイヤー</strong>で一人でもアンサンブル練習ができます。
+      <strong>Flute 1・Flute 2・Alto Flute (in G)・Bass Flute</strong> の4本で奏でる約2分間のコンサート用編曲集です。<br>
+      各曲の専用練習ページでは、<strong>楽譜を表示（自動譜めくり対応）しながらパート別ミュート・テンポ調整</strong>で一人練習ができます。
     </p>
   </section>
 
-  <main class="container" style="max-width: 1020px; margin: 0 auto; padding: 0 16px;">
-    <!-- Interactive Multi-Track Practice Player -->
-    <section class="ens-player" id="ens-player" aria-label="フルート三重奏 練習プレイヤー">
-      <div class="ep-top">
-        <div>
-          <h2 class="ep-title" id="ep-title">曲を選んで再生してください（初期選択：春が来た）</h2>
-          <div class="ep-status" id="ep-status">待機中 — 1小節目 / Intro / ♪=108</div>
-        </div>
-        <div class="ep-transport">
-          <button type="button" class="ep-btn ep-btn-main" id="ep-play-btn" onclick="togglePlay()">▶ 再生</button>
-          <button type="button" class="ep-btn" onclick="stopPlayback()">■ 停止</button>
-          <button type="button" class="ep-btn" id="ep-spd-06" onclick="setSpeed(0.6)">0.6x</button>
-          <button type="button" class="ep-btn" id="ep-spd-075" onclick="setSpeed(0.75)">0.75x</button>
-          <button type="button" class="ep-btn" id="ep-spd-09" onclick="setSpeed(0.9)">0.9x</button>
-          <button type="button" class="ep-btn active" id="ep-spd-10" onclick="setSpeed(1.0)">1.0x</button>
-          <button type="button" class="ep-btn" id="ep-spd-115" onclick="setSpeed(1.15)">1.15x</button>
-        </div>
-      </div>
-
-      <div class="ep-seek-row">
-        <input type="range" min="0" max="1000" value="0" class="ep-seek" id="ep-seek" aria-label="再生位置">
-        <div class="ep-time" id="ep-time">0:00 / 2:04</div>
-      </div>
-
-      <div class="ep-stems">
-        <div class="ep-stem" id="ep-stem-0">
-          <span class="ep-stem-name">Flute 1（主旋律）</span>
-          <div class="ep-stem-btns">
-            <button type="button" class="ep-mute-btn is-on" id="ep-mute-0" onclick="toggleMute(0)">ON</button>
-            <button type="button" class="ep-mute-btn" onclick="soloPart(0)">Solo</button>
-          </div>
-        </div>
-        <div class="ep-stem" id="ep-stem-1">
-          <span class="ep-stem-name">Flute 2（ハモリ・対旋律）</span>
-          <div class="ep-stem-btns">
-            <button type="button" class="ep-mute-btn is-on" id="ep-mute-1" onclick="toggleMute(1)">ON</button>
-            <button type="button" class="ep-mute-btn" onclick="soloPart(1)">Solo</button>
-          </div>
-        </div>
-        <div class="ep-stem" id="ep-stem-2">
-          <span class="ep-stem-name">Alto Flute（in G）</span>
-          <div class="ep-stem-btns">
-            <button type="button" class="ep-mute-btn is-on" id="ep-mute-2" onclick="toggleMute(2)">ON</button>
-            <button type="button" class="ep-mute-btn" onclick="soloPart(2)">Solo</button>
-          </div>
-        </div>
-        <div class="ep-stem" id="ep-stem-3">
-          <span class="ep-stem-name">Bass Flute（8vb）</span>
-          <div class="ep-stem-btns">
-            <button type="button" class="ep-mute-btn is-on" id="ep-mute-3" onclick="toggleMute(3)">ON</button>
-            <button type="button" class="ep-mute-btn" onclick="soloPart(3)">Solo</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="ep-presets">
-        <span>一人練習プリセット：</span>
-        <button type="button" class="ep-btn" onclick="applyPreset('all')">全パート ON</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('fl1')">Fl.1 を吹く</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('fl2')">Fl.2 を吹く</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('alto')">Alto を吹く</button>
-        <button type="button" class="ep-btn" onclick="applyPreset('bass')">Bass を吹く</button>
-      </div>
-    </section>
-
-    <div class="ens-grid" id="ens-grid"></div>
+  <main class="container" style="max-width: 1040px; margin: 0 auto; padding: 0 16px;">
+    <div class="ens-catalog" id="ens-catalog"></div>
   </main>
 
   <footer class="site-footer" style="text-align:center; padding: 32px 16px 96px; color: var(--ink-secondary); font-size: 0.84rem;">
@@ -359,281 +150,29 @@
     </div>
   </div>
 
-  <script src="js/ensembles-data.js?v=20261228b"></script>
+  <script src="js/ensembles-data.js?v=20261228c"></script>
   <script src="js/piano-dock.js?v=20261221h"></script>
   <script>
-    const list = window.OTOTOKI_ENSEMBLES || [];
-    let currentSong = list[0];
-    let audioCtx = null;
-    let buffers = null;
-    let sources = [];
-    let gains = [];
-    let muted = [false, false, false, false];
-    let speed = 1.0;
-    let isPlaying = false;
-    let startCtxTime = 0;
-    let startOffset = 0;
-    let durationSec = 124;
-    let rafId = null;
-    const bufferCache = {};
-
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    function fmtTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    }
-
-    function ensureCtx() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC();
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    async function loadStems(song) {
-      ensureCtx();
-      if (bufferCache[song.id]) return bufferCache[song.id];
-      document.getElementById('ep-status').textContent = `${song.title} の実音フルート音源を読み込み中...`;
-      const decoded = await Promise.all(song.stems.map(async st => {
-        const res = await fetch(st.url + '?v=20261228b');
-        const arr = await res.arrayBuffer();
-        return await audioCtx.decodeAudioData(arr);
-      }));
-      bufferCache[song.id] = decoded;
-      return decoded;
-    }
-
-    function stopSourcesOnly() {
-      sources.forEach(s => { try { s.stop(); } catch (e) {} });
-      sources = [];
-      gains = [];
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    }
-
-    function currentPosition() {
-      if (!isPlaying || !audioCtx) return startOffset;
-      return Math.min(durationSec, startOffset + (audioCtx.currentTime - startCtxTime) * speed);
-    }
-
-    function startFromOffset(offsetSec) {
-      stopSourcesOnly();
-      if (!buffers) return;
-      ensureCtx();
-      durationSec = buffers[0].duration;
-      const clamped = Math.max(0, Math.min(offsetSec, Math.max(0, durationSec - 0.05)));
-      startOffset = clamped;
-      startCtxTime = audioCtx.currentTime;
-
-      sources = buffers.map((buf, idx) => {
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        src.playbackRate.value = speed;
-        const g = audioCtx.createGain();
-        g.gain.value = muted[idx] ? 0 : 1;
-        src.connect(g);
-        g.connect(audioCtx.destination);
-        src.start(0, clamped);
-        gains.push(g);
-        return src;
-      });
-
-      sources[0].onended = () => {
-        if (isPlaying && currentPosition() >= durationSec - 0.25) {
-          stopPlayback();
-        }
-      };
-
-      isPlaying = true;
-      updateButtonsUI();
-      tickUI();
-    }
-
-    function tickUI() {
-      const pos = currentPosition();
-      const ratio = durationSec > 0 ? Math.min(1, pos / durationSec) : 0;
-      const seekEl = document.getElementById('ep-seek');
-      if (seekEl) seekEl.value = Math.round(ratio * 1000);
-      document.getElementById('ep-time').textContent = `${fmtTime(pos / speed)} / ${fmtTime(durationSec / speed)}`;
-
-      if (currentSong) {
-        const secPerBar = (currentSong.beats * 60) / currentSong.tempo;
-        const bar = Math.min(currentSong.measures, Math.max(1, Math.floor(pos / secPerBar) + 1));
-        let secInfo = currentSong.sections[0];
-        for (const s of currentSong.sections) {
-          if (bar >= s.start) secInfo = s;
-        }
-        const bpm = Math.round(currentSong.tempo * speed);
-        document.getElementById('ep-status').textContent =
-          `${isPlaying ? '再生中' : '一時停止'} — ${bar}/${currentSong.measures}小節目 ｜ ${secInfo.label} ｜ ${secInfo.key} ｜ ♪=${bpm}`;
-      }
-
-      if (isPlaying) {
-        rafId = requestAnimationFrame(tickUI);
-      }
-    }
-
-    function updateButtonsUI() {
-      const playBtn = document.getElementById('ep-play-btn');
-      playBtn.textContent = isPlaying ? '❚❚ 一時停止' : '▶ 再生';
-      playBtn.classList.toggle('playing', isPlaying);
-
-      document.querySelectorAll('.ens-btn-play').forEach(b => {
-        const active = isPlaying && b.dataset.id === currentSong.id;
-        b.classList.toggle('playing', active);
-        b.textContent = active ? '❚❚ 一時停止' : '▶ 練習プレイヤーで再生';
-      });
-    }
-
-    async function selectAndPlay(songId) {
-      const song = list.find(x => x.id === songId);
-      if (!song) return;
-      if (currentSong && currentSong.id === songId && isPlaying) {
-        togglePlay();
-        return;
-      }
-      stopPlayback();
-      currentSong = song;
-      document.getElementById('ep-title').textContent = song.title;
-      buffers = await loadStems(song);
-      startFromOffset(0);
-    }
-
-    async function togglePlay() {
-      if (!currentSong) return;
-      if (isPlaying) {
-        startOffset = currentPosition();
-        isPlaying = false;
-        stopSourcesOnly();
-        updateButtonsUI();
-        tickUI();
-      } else {
-        document.getElementById('ep-title').textContent = currentSong.title;
-        if (!buffers) buffers = await loadStems(currentSong);
-        startFromOffset(startOffset);
-      }
-    }
-
-    function stopPlayback() {
-      isPlaying = false;
-      startOffset = 0;
-      stopSourcesOnly();
-      updateButtonsUI();
-      tickUI();
-    }
-
-    function setSpeed(spd) {
-      if (isPlaying) {
-        startOffset = currentPosition();
-        startCtxTime = audioCtx.currentTime;
-      }
-      speed = spd;
-      sources.forEach(s => { try { s.playbackRate.value = spd; } catch (e) {} });
-      ['06', '075', '09', '10', '115'].forEach(k => {
-        const map = { '06': 0.6, '075': 0.75, '09': 0.9, '10': 1.0, '115': 1.15 };
-        document.getElementById(`ep-spd-${k}`).classList.toggle('active', map[k] === spd);
-      });
-      tickUI();
-    }
-
-    function syncMuteUI() {
-      muted.forEach((m, i) => {
-        const card = document.getElementById(`ep-stem-${i}`);
-        const btn = document.getElementById(`ep-mute-${i}`);
-        card.classList.toggle('muted', m);
-        btn.classList.toggle('is-on', !m);
-        btn.classList.toggle('is-muted', m);
-        btn.textContent = m ? 'MUTE' : 'ON';
-        if (gains[i] && audioCtx) {
-          gains[i].gain.setValueAtTime(m ? 0 : 1, audioCtx.currentTime);
-        }
-      });
-    }
-
-    function toggleMute(idx) {
-      muted[idx] = !muted[idx];
-      syncMuteUI();
-    }
-
-    function soloPart(idx) {
-      const alreadySolo = !muted[idx] && muted.filter((m, i) => i !== idx && m).length === 3;
-      if (alreadySolo) {
-        muted = [false, false, false, false];
-      } else {
-        muted = [0, 1, 2, 3].map(i => i !== idx);
-      }
-      syncMuteUI();
-    }
-
-    function applyPreset(mode) {
-      if (mode === 'all') muted = [false, false, false, false];
-      else if (mode === 'fl1') muted = [true, false, false, false];
-      else if (mode === 'fl2') muted = [false, true, false, false];
-      else if (mode === 'alto') muted = [false, false, true, false];
-      else if (mode === 'bass') muted = [false, false, false, true];
-      syncMuteUI();
-    }
-
-    document.getElementById('ep-seek').addEventListener('input', async (e) => {
-      const ratio = Number(e.target.value) / 1000;
-      if (!buffers && currentSong) {
-        buffers = await loadStems(currentSong);
-        durationSec = buffers[0].duration;
-      }
-      const target = ratio * durationSec;
-      if (isPlaying) {
-        startFromOffset(target);
-      } else {
-        startOffset = target;
-        tickUI();
-      }
-    });
-
-    function renderEnsembles() {
-      const grid = document.getElementById('ens-grid');
-      grid.innerHTML = list.map(item => `
-        <article class="ens-card">
-          <div class="ens-head">
-            <div>
-              <span class="ens-num">ENSEMBLE ${String(item.number).padStart(2, '0')}</span>
-              <h2 class="ens-title">${esc(item.title)}</h2>
-              <p class="ens-sub">${esc(item.subtitle)} ｜ 作曲：${esc(item.composer)}</p>
-            </div>
-          </div>
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    document.getElementById('ens-catalog').innerHTML = (window.OTOTOKI_ENSEMBLES || []).map(item => `
+      <article class="ens-card">
+        <div>
+          <span class="ens-num">QUARTET ${String(item.number).padStart(2, '0')}</span>
+          <h2 class="ens-title">${esc(item.title)}</h2>
+          <p class="ens-sub">作曲：${esc(item.composer)}</p>
           <div class="ens-badges">
-            <span class="ens-badge">編成: ${esc(item.instrumentation)}</span>
             <span class="ens-badge">調性: ${esc(item.keys)}</span>
-            <span class="ens-badge">${esc(item.time)}拍子 / ♪=${item.tempo}</span>
+            <span class="ens-badge">${esc(item.time)} / ♪=${item.tempo}</span>
             <span class="ens-badge">${item.measures}小節（${esc(item.durationLabel)}）</span>
           </div>
-          <div class="ens-cols">
-            <div class="ens-box">
-              <span class="ens-box-label">アレンジの構成・聴きどころ</span>
-              <p>${esc(item.arrangementNote)}</p>
-            </div>
-            <div class="ens-box">
-              <span class="ens-box-label">パート練習のヒント</span>
-              <p>${esc(item.practiceTip)}</p>
-            </div>
-          </div>
-          <div class="ens-actions">
-            <button type="button" class="ens-btn ens-btn-play" data-id="${esc(item.id)}" onclick="selectAndPlay('${esc(item.id)}')">▶ 練習プレイヤーで再生</button>
-            <a class="ens-btn ens-btn-pdf" href="${esc(item.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
-            <a class="ens-btn ens-btn-xml" href="${esc(item.xml)}" download>MusicXML</a>
-            <a class="ens-btn ens-btn-mp3" href="${esc(item.mixAudio)}" download>完成音源 MP3</a>
-          </div>
-        </article>
-      `).join('');
-      if (currentSong) {
-        document.getElementById('ep-title').textContent = `${currentSong.title}（選択中）`;
-        tickUI();
-      }
-    }
-
-    renderEnsembles();
+          <p class="ens-desc">${esc(item.arrangementNote)}</p>
+        </div>
+        <div class="ens-actions">
+          <a class="ens-open-btn" href="${esc(item.pageUrl)}">楽譜を見ながら練習する ▶</a>
+          <a class="ens-pdf-btn" href="${esc(item.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
+        </div>
+      </article>
+    `).join('');
   </script>
 </body>
 </html>
