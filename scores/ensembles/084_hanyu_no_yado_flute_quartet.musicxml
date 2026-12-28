@@ -24,22 +24,22 @@
     <score-part id="P1">
       <part-name>Flute 1</part-name><part-abbreviation>Fl. 1</part-abbreviation>
       <score-instrument id="P1-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument>
-      <midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>74</midi-program><volume>88</volume><pan>-35</pan></midi-instrument>
+      <midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>74</midi-program><volume>112</volume><pan>-30</pan></midi-instrument>
     </score-part>
     <score-part id="P2">
       <part-name>Flute 2</part-name><part-abbreviation>Fl. 2</part-abbreviation>
       <score-instrument id="P2-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument>
-      <midi-instrument id="P2-I1"><midi-channel>2</midi-channel><midi-program>74</midi-program><volume>84</volume><pan>-10</pan></midi-instrument>
+      <midi-instrument id="P2-I1"><midi-channel>2</midi-channel><midi-program>74</midi-program><volume>90</volume><pan>-10</pan></midi-instrument>
     </score-part>
     <score-part id="P3">
       <part-name>Alto Flute (in G)</part-name><part-abbreviation>A. Fl.</part-abbreviation>
       <score-instrument id="P3-I1"><instrument-name>Alto Flute</instrument-name><instrument-sound>wind.flutes.flute.alto</instrument-sound></score-instrument>
-      <midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>74</midi-program><volume>84</volume><pan>15</pan></midi-instrument>
+      <midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>74</midi-program><volume>78</volume><pan>15</pan></midi-instrument>
     </score-part>
     <score-part id="P4">
       <part-name>Bass Flute</part-name><part-abbreviation>B. Fl.</part-abbreviation>
       <score-instrument id="P4-I1"><instrument-name>Bass Flute</instrument-name><instrument-sound>wind.flutes.flute.bass</instrument-sound></score-instrument>
-      <midi-instrument id="P4-I1"><midi-channel>4</midi-channel><midi-program>74</midi-program><volume>88</volume><pan>35</pan></midi-instrument>
+      <midi-instrument id="P4-I1"><midi-channel>4</midi-channel><midi-program>74</midi-program><volume>76</volume><pan>30</pan></midi-instrument>
     </score-part>
     <part-group type="stop" number="1"/>
   </part-list>
@@ -6142,7 +6142,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>96</duration>
         <voice>1</voice>
@@ -6165,7 +6165,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>96</duration>
         <voice>1</voice>
@@ -6176,7 +6176,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>96</duration>
         <voice>1</voice>
@@ -6189,7 +6189,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6199,7 +6199,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6210,7 +6210,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6219,7 +6219,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6230,7 +6230,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6239,7 +6239,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6250,7 +6250,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6259,7 +6259,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6277,7 +6277,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6287,7 +6287,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6298,7 +6298,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6307,7 +6307,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6319,7 +6319,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6328,7 +6328,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6339,7 +6339,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6348,7 +6348,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6367,7 +6367,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6377,7 +6377,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6388,7 +6388,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6397,7 +6397,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6408,7 +6408,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6417,7 +6417,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6428,7 +6428,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6437,7 +6437,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6455,7 +6455,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6465,7 +6465,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6476,7 +6476,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6485,7 +6485,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6497,7 +6497,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6506,7 +6506,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6517,7 +6517,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6526,7 +6526,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6545,7 +6545,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>72</duration>
         <voice>1</voice>
@@ -6555,7 +6555,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6566,7 +6566,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6575,7 +6575,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6586,7 +6586,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6595,7 +6595,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6606,7 +6606,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6624,7 +6624,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6634,7 +6634,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6645,7 +6645,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6654,7 +6654,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6665,7 +6665,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6675,7 +6675,7 @@
         <pitch>
           <step>B</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6686,7 +6686,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6695,7 +6695,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6714,7 +6714,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6723,7 +6723,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6734,7 +6734,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6744,7 +6744,7 @@
         <pitch>
           <step>E</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6756,7 +6756,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6766,7 +6766,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6778,7 +6778,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6788,7 +6788,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6803,7 +6803,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6813,7 +6813,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6825,7 +6825,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6835,7 +6835,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6847,7 +6847,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6857,7 +6857,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6869,7 +6869,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6879,7 +6879,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6898,7 +6898,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6908,7 +6908,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6920,7 +6920,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6930,7 +6930,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6942,7 +6942,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6952,7 +6952,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6964,7 +6964,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -6974,7 +6974,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -6994,7 +6994,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7004,7 +7004,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7016,7 +7016,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7026,7 +7026,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7038,7 +7038,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7048,7 +7048,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7060,7 +7060,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -7070,7 +7070,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7089,7 +7089,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7099,7 +7099,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7111,7 +7111,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7121,7 +7121,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7133,7 +7133,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7143,7 +7143,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7155,7 +7155,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -7165,7 +7165,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7185,7 +7185,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>72</duration>
         <voice>1</voice>
@@ -7196,7 +7196,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -7208,7 +7208,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7218,7 +7218,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7230,7 +7230,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7240,7 +7240,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7252,7 +7252,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7271,7 +7271,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7281,7 +7281,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7293,7 +7293,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7303,7 +7303,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7315,7 +7315,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7325,7 +7325,7 @@
         <pitch>
           <step>G</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7337,7 +7337,7 @@
         <pitch>
           <step>A</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <voice>1</voice>
@@ -7347,7 +7347,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7368,7 +7368,7 @@
         <pitch>
           <step>D</step>
           <alter>-1</alter>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7377,7 +7377,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7388,7 +7388,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7397,7 +7397,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7408,7 +7408,7 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7417,7 +7417,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>48</duration>
         <voice>1</voice>
@@ -7429,7 +7429,7 @@
       <note>
         <pitch>
           <step>F</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>96</duration>
         <voice>1</voice>

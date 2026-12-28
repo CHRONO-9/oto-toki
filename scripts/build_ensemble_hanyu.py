@@ -264,32 +264,32 @@ def build_score_data():
         b(("C4", Q), ("A3", H), ("R", Q)),
     ]
 
-    # Bass Flute (CONCERT pitch, deep F2-C3; written +12 semitones) in F major
+    # Bass Flute (CONCERT pitch, deep F3-C4; written +12 semitones => F4-C5, true Bass Flute range!)
     bass_F = [
-        b(("F2", H), ("Bb2", H)),
-        b(("C3", H), ("F2", H)),
-        b(("C3", H), ("C3", H)),
-        b(("C3", Q), ("F2", H), ("R", Q)),
-        b(("F2", H), ("Bb2", H)),
-        b(("C3", H), ("F2", H)),
-        b(("Bb2", H), ("C3", H)),
-        b(("C3", Q), ("F2", H), ("R", Q)),
-        b(("F2", H), ("Bb2", H)),
-        b(("C3", H), ("F2", H)),
-        b(("C3", H), ("C3", H)),
-        b(("C3", Q), ("F2", H), ("R", Q)),
-        b(("F2", H), ("Bb2", H)),
-        b(("C3", H), ("F2", H)),
-        b(("Bb2", H), ("C3", H)),
-        b(("C3", Q), ("F2", H), ("R", Q)),
-        b(("F2", DH), ("F2", Q)),
-        b(("C3", H), ("C3", H)),
-        b(("F2", H), ("C3", H)),
-        b(("F2", H), ("R", H)),
-        b(("F2", H), ("Bb2", H)),
-        b(("C3", H), ("F2", H)),
-        b(("C3", H), ("Bb2", H)),
-        b(("C3", Q), ("F2", H), ("R", Q)),
+        b(("F3", H), ("Bb3", H)),
+        b(("C4", H), ("F3", H)),
+        b(("C4", H), ("C4", H)),
+        b(("C4", Q), ("F3", H), ("R", Q)),
+        b(("F3", H), ("Bb3", H)),
+        b(("C4", H), ("F3", H)),
+        b(("Bb3", H), ("C4", H)),
+        b(("C4", Q), ("F3", H), ("R", Q)),
+        b(("F3", H), ("Bb3", H)),
+        b(("C4", H), ("F3", H)),
+        b(("C4", H), ("C4", H)),
+        b(("C4", Q), ("F3", H), ("R", Q)),
+        b(("F3", H), ("Bb3", H)),
+        b(("C4", H), ("F3", H)),
+        b(("Bb3", H), ("C4", H)),
+        b(("C4", Q), ("F3", H), ("R", Q)),
+        b(("F3", DH), ("F3", Q)),
+        b(("C4", H), ("C4", H)),
+        b(("F3", H), ("C4", H)),
+        b(("F3", H), ("R", H)),
+        b(("F3", H), ("Bb3", H)),
+        b(("C4", H), ("F3", H)),
+        b(("C4", H), ("Bb3", H)),
+        b(("C4", Q), ("F3", H), ("R", Q)),
     ]
 
     # --- Build full 60 bars ---
@@ -318,10 +318,10 @@ def build_score_data():
         b(("G4", H), ("Bb4", H)),
     ]
     bass += [
-        b(("F2", W)),
+        b(("F3", W)),
         b(("D3", W)),
-        b(("Bb2", W)),
-        b(("C3", W)),
+        b(("Bb3", W)),
+        b(("C4", W)),
     ]
 
     # [A] Verse 1 (m.5-28, F major)
@@ -350,10 +350,10 @@ def build_score_data():
         b(("Gb4", H), ("Gb4", H)),
     ]
     bass += [
-        b(("F2", H), ("F2", H)),
-        b(("F2", H), ("Eb2", H)),
-        b(("Gb2", H), ("Gb2", H)),
-        b(("Ab2", H), ("Ab2", H)),
+        b(("F3", H), ("F3", H)),
+        b(("F3", H), ("Eb3", H)),
+        b(("Gb3", H), ("Gb3", H)),
+        b(("Ab3", H), ("Ab3", H)),
     ]
 
     # [C] Verse 2 (m.33-56, Db major = F major transposed -4 semitones)
@@ -403,10 +403,10 @@ def build_score_data():
         b(("G3", W)),
     ]
     bass += [
-        b(("Db3", H), ("C3", H)),
-        b(("C3", H), ("C3", H)),
-        b(("C3", H), ("F2", H)),
-        b(("F2", W)),
+        b(("Db4", H), ("C4", H)),
+        b(("C4", H), ("C4", H)),
+        b(("C4", H), ("F3", H)),
+        b(("F3", W)),
     ]
 
     assert len(fl1) == len(fl2) == len(alto) == len(bass) == 60
@@ -525,22 +525,22 @@ def main() -> None:
     <score-part id="P1">
       <part-name>Flute 1</part-name><part-abbreviation>Fl. 1</part-abbreviation>
       <score-instrument id="P1-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument>
-      <midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>74</midi-program><volume>88</volume><pan>-35</pan></midi-instrument>
+      <midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>74</midi-program><volume>112</volume><pan>-30</pan></midi-instrument>
     </score-part>
     <score-part id="P2">
       <part-name>Flute 2</part-name><part-abbreviation>Fl. 2</part-abbreviation>
       <score-instrument id="P2-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument>
-      <midi-instrument id="P2-I1"><midi-channel>2</midi-channel><midi-program>74</midi-program><volume>84</volume><pan>-10</pan></midi-instrument>
+      <midi-instrument id="P2-I1"><midi-channel>2</midi-channel><midi-program>74</midi-program><volume>90</volume><pan>-10</pan></midi-instrument>
     </score-part>
     <score-part id="P3">
       <part-name>Alto Flute (in G)</part-name><part-abbreviation>A. Fl.</part-abbreviation>
       <score-instrument id="P3-I1"><instrument-name>Alto Flute</instrument-name><instrument-sound>wind.flutes.flute.alto</instrument-sound></score-instrument>
-      <midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>74</midi-program><volume>84</volume><pan>15</pan></midi-instrument>
+      <midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>74</midi-program><volume>78</volume><pan>15</pan></midi-instrument>
     </score-part>
     <score-part id="P4">
       <part-name>Bass Flute</part-name><part-abbreviation>B. Fl.</part-abbreviation>
       <score-instrument id="P4-I1"><instrument-name>Bass Flute</instrument-name><instrument-sound>wind.flutes.flute.bass</instrument-sound></score-instrument>
-      <midi-instrument id="P4-I1"><midi-channel>4</midi-channel><midi-program>74</midi-program><volume>88</volume><pan>35</pan></midi-instrument>
+      <midi-instrument id="P4-I1"><midi-channel>4</midi-channel><midi-program>74</midi-program><volume>76</volume><pan>30</pan></midi-instrument>
     </score-part>
     <part-group type="stop" number="1"/>
   </part-list>
