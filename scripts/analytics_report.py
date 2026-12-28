@@ -39,19 +39,25 @@ SCOPES = [
     "https://www.googleapis.com/auth/analytics.readonly",
     "https://www.googleapis.com/auth/webmasters.readonly",
 ]
+YT_SCOPES = [
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CLIENT_SECRETS = ROOT_DIR / "scripts" / "client_secrets.json"
 DEFAULT_TOKEN = ROOT_DIR / "scripts" / "analytics_token.json"
+DEFAULT_YT_TOKEN = ROOT_DIR / "scripts" / "youtube_analytics_token.json"
 
 GA4_PROPERTY_ID = "571418319"
 GSC_SITE_URL = "https://oto-toki.com/"
 
 
-def get_credentials(client_secrets: Path, token_path: Path) -> Credentials:
+def get_credentials(client_secrets: Path, token_path: Path, scopes: list[str] | None = None) -> Credentials:
+    use_scopes = scopes or SCOPES
     creds = None
     if token_path.exists():
-        creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+        creds = Credentials.from_authorized_user_file(str(token_path), use_scopes)
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
@@ -60,7 +66,7 @@ def get_credentials(client_secrets: Path, token_path: Path) -> Credentials:
                 raise FileNotFoundError(
                     f"OAuth client secrets not found: {client_secrets}"
                 )
-            flow = InstalledAppFlow.from_client_secrets_file(str(client_secrets), SCOPES)
+            flow = InstalledAppFlow.from_client_secrets_file(str(client_secrets), use_scopes)
             creds = flow.run_local_server(port=0)
         token_path.write_text(creds.to_json(), encoding="utf-8")
     return creds
@@ -196,6 +202,53 @@ def fetch_gsc(creds: Credentials, site_url: str, days: int) -> dict:
     }
 
 
+def fetch_youtube(creds: Credentials, days: int) -> dict:
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    yta = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+
+    ch_resp = yt.channels().list(part="snippet,statistics,contentDetails", mine=True).execute()
+    ch_items = ch_resp.get("items", [])
+    channel = ch_items[0] if ch_items else {}
+
+    uploads_id = channel.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+    videos = []
+    if uploads_id:
+        pl = yt.playlistItems().list(part="contentDetails", playlistId=uploads_id, maxResults=25).execute()
+        vids = [it["contentDetails"]["videoId"] for it in pl.get("items", [])]
+        if vids:
+            v_resp = yt.videos().list(part="snippet,statistics,status", id=",".join(vids)).execute()
+            videos = v_resp.get("items", [])
+
+    end_dt = date.today() - timedelta(days=1)
+    start_dt = end_dt - timedelta(days=days - 1)
+    start_str, end_str = start_dt.isoformat(), end_dt.isoformat()
+
+    totals = yta.reports().query(
+        ids="channel==MINE",
+        startDate=start_str,
+        endDate=end_str,
+        metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,subscribersGained",
+    ).execute()
+
+    by_traffic = yta.reports().query(
+        ids="channel==MINE",
+        startDate=start_str,
+        endDate=end_str,
+        dimensions="insightTrafficSourceType",
+        metrics="views,estimatedMinutesWatched",
+        sort="-views",
+    ).execute()
+
+    return {
+        "start_date": start_str,
+        "end_date": end_str,
+        "channel": channel,
+        "videos": videos,
+        "totals": totals,
+        "by_traffic": by_traffic,
+    }
+
+
 def _rows(resp: dict) -> list[dict]:
     return resp.get("rows", [])
 
@@ -312,14 +365,53 @@ def print_report(ga4: dict, gsc: dict, days: int) -> None:
         print(f"    {path}  submitted={submitted} last={last_dl} errors={errors} warnings={warnings}")
 
 
+def print_youtube_report(yt_data: dict) -> None:
+    ch = yt_data.get("channel", {})
+    title = ch.get("snippet", {}).get("title", "-")
+    st = ch.get("statistics", {})
+    print(f"\n## 3. YouTube ({title} / {yt_data['start_date']} ~ {yt_data['end_date']})")
+    print(
+        f"  登録者: {st.get('subscriberCount', '0')} / 総再生回数: {st.get('viewCount', '0')}"
+        f" / 公開動画数: {st.get('videoCount', '0')}"
+    )
+
+    t_rows = yt_data.get("totals", {}).get("rows", [])
+    if t_rows:
+        v, mins, avg_s, avg_pct, likes, subs_g = t_rows[0]
+        print(
+            f"  期間集計: views={int(v)} / 視聴時間={mins:.1f}分"
+            f" / 平均視聴={int(avg_s)}s ({avg_pct:.1f}%) / 高評価={int(likes)} / 登録+{int(subs_g)}"
+        )
+
+    tr_rows = yt_data.get("by_traffic", {}).get("rows", [])
+    if tr_rows:
+        print("\n  [トラフィックソース]")
+        for src, v, mins in tr_rows[:8]:
+            print(f"    {src:<26} views={int(v):<5} min={mins:.1f}")
+
+    vids = yt_data.get("videos", [])
+    if vids:
+        print("\n  [動画別ステータス]")
+        for v in vids:
+            vt = v["snippet"]["title"][:34]
+            vs = v.get("statistics", {})
+            priv = v.get("status", {}).get("privacyStatus", "")
+            print(
+                f"    {v['id']} [{priv:<8}] views={vs.get('viewCount','0'):<4} "
+                f"likes={vs.get('likeCount','0'):<3} {vt}"
+            )
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
-    parser = argparse.ArgumentParser(description="Fetch GA4 & Search Console report")
+    parser = argparse.ArgumentParser(description="Fetch GA4, Search Console & YouTube report")
     parser.add_argument("--days", type=int, default=28, help="Lookback window in days (default: 28)")
     parser.add_argument("--client-secrets", type=Path, default=DEFAULT_CLIENT_SECRETS)
     parser.add_argument("--token", type=Path, default=DEFAULT_TOKEN)
+    parser.add_argument("--yt-token", type=Path, default=DEFAULT_YT_TOKEN)
+    parser.add_argument("--auth-youtube", action="store_true", help="Authorize YouTube Analytics API now")
     parser.add_argument("--property-id", default=GA4_PROPERTY_ID)
     parser.add_argument("--site-url", default=GSC_SITE_URL)
     parser.add_argument("--json", type=Path, default=None, help="Optional JSON output path")
@@ -329,14 +421,26 @@ def main() -> None:
     ga4 = fetch_ga4(creds, args.property_id, args.days)
     gsc = fetch_gsc(creds, args.site_url, args.days)
 
+    yt_data = None
+    if args.auth_youtube or args.yt_token.exists():
+        yt_creds = get_credentials(args.client_secrets, args.yt_token, YT_SCOPES)
+        yt_data = fetch_youtube(yt_creds, args.days)
+
     if args.json:
+        payload = {"ga4": ga4, "gsc": gsc}
+        if yt_data:
+            payload["youtube"] = yt_data
         args.json.write_text(
-            json.dumps({"ga4": ga4, "gsc": gsc}, ensure_ascii=False, indent=2),
+            json.dumps(payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
         print(f"Saved JSON report to {args.json}")
 
     print_report(ga4, gsc, args.days)
+    if yt_data:
+        print_youtube_report(yt_data)
+    else:
+        print("\n## 3. YouTube (未認証: `python scripts/analytics_report.py --auth-youtube` で有効化)")
 
 
 if __name__ == "__main__":
