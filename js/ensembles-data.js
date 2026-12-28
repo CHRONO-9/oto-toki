@@ -192,12 +192,12 @@ window.OTOTOKI_ENSEMBLES = [
     durationLabel: "約2分50秒",
     pdf: "scores/ensembles/pdf/016_fuyugeshiki_flute_quartet.pdf",
     xml: "scores/ensembles/016_fuyugeshiki_flute_quartet.musicxml",
-    mixAudio: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/mix.mp3",
+    mixAudio: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/mix.mp3?v=20261228n",
     stems: [
-      { key: "fl1",  label: "Flute 1（1番主旋律・3番高音カノン）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/fl1.mp3" },
-      { key: "fl2",  label: "Flute 2（コラール内声・模倣対旋律）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/fl2.mp3" },
-      { key: "alto", label: "Alto Flute（in G・2番ソロ主旋律）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/alto.mp3" },
-      { key: "bass", label: "Bass Flute（ペダル低音・8vb）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/bass.mp3" }
+      { key: "fl1",  label: "Flute 1（1番主旋律・3番高音カノン）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/fl1.mp3?v=20261228n" },
+      { key: "fl2",  label: "Flute 2（コラール内声・模倣対旋律）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/fl2.mp3?v=20261228n" },
+      { key: "alto", label: "Alto Flute（in G・2番ソロ主旋律）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/alto.mp3?v=20261228n" },
+      { key: "bass", label: "Bass Flute（ペダル低音・8vb）", url: "scores/ensembles/audio/016_fuyugeshiki_flute_quartet/bass.mp3?v=20261228n" }
     ],
     pages: [
       {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_quartet/page-1.svg", "startBar": 1, "endBar": 8},
