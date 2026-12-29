@@ -1,13 +1,14 @@
 """
-オトトキ — 基本編成「普通のフルート4本（C管×4・初級）」生成スクリプト
-第1弾:
-  11. 故郷（Cフルート4本・初級）: 全44小節 / 3/4 / ♩=84 / G → C → G
-  12. アメイジング・グレイス（Cフルート4本・初級）: 全40小節 / 3/4 / ♩=80 / B♭ → C
+オトトキ — 基本編成「普通のフルート4本（C管×4・初級）」ゼロから再構築スクリプト
 
-orchestrator-classical-pro & wind-band-educator 設計:
-  - 全パートC管（移調なし）
-  - 3声＋1本休み、第5音省略 (Root+3rd+7th)、開離配置（団子・6/4和音回避）
-  - 初級者向け音域（D4〜G6 以内、Fl.4 は D4〜E5 中心、C4連発回避）
+絶対ルール:
+  1. 既存特殊管4重奏のアレンジは一切参考にしない
+  2. 主旋律は必ず scores/leadsheets/018_furusato.musicxml / 101_amazing_grace.musicxml から
+     プログラムで直接読み込み、音程・リズム・タイ・アウフタクトを100%正確に再現する
+  3. デッドスペース（無意味な白玉放置）を作らない:
+     主旋律がロングトーンや休符で止まる箇所は、対旋律(Fl.2)・リズム刻み/アルペジオ(Fl.3)・
+     合いの手/ウォーキングベース(Fl.4)が音楽を途切れさせず繋ぐ（意図的な間を除く）
+  4. 全パートC管実音記譜、初級向け音域 (D4〜G6 中心、C4連発回避)、6/4和音・声部交差ゼロ
 """
 
 from __future__ import annotations
@@ -16,9 +17,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+LEADS_DIR = ROOT / "scores" / "leadsheets"
 ENS_DIR = ROOT / "scores" / "ensembles"
 
 DIV = 24  # quarter = 24 divisions
+BAR_DIV = 72  # 3/4 = 72 divisions
 
 NOTE_TO_PC = {
     "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3,
@@ -30,7 +33,6 @@ FLAT_SPELL = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
 SHARP_SPELL = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 TYPE_MAP = {
-    96: ("whole", False),
     72: ("half", True),
     48: ("half", False),
     36: ("quarter", True),
@@ -62,16 +64,51 @@ def m2name(midi: int, use_flat: bool) -> str:
     return f"{st}{'b' if al == -1 else '#' if al == 1 else ''}{oc}"
 
 
-def transpose_bar(events: list[tuple[str, int]], semis: int, use_flat: bool) -> list[tuple[str, int]]:
-    return [("R", d) if p == "R" else (m2name(n2m(p) + semis, use_flat), d) for p, d in events]
+def read_leadsheet_bars(filename: str) -> list[list[tuple[int, int, bool, bool]]]:
+    """Read lead sheet MusicXML bars as list of (midi_or_-1, dur, tie_start, tie_stop)."""
+    tree = ET.parse(LEADS_DIR / filename)
+    part = tree.getroot().find("part")
+    bars = []
+    for m in part.findall("measure"):
+        ev = []
+        for n in m.findall("note"):
+            dur = int(n.findtext("duration"))
+            if n.find("rest") is not None:
+                ev.append((-1, dur, False, False))
+            else:
+                p = n.find("pitch")
+                st = p.findtext("step")
+                oc = int(p.findtext("octave"))
+                al = int(p.findtext("alter") or 0)
+                midi = (oc + 1) * 12 + NOTE_TO_PC[st] + al
+                ties = {t.attrib["type"] for t in n.findall("tie")}
+                ev.append((midi, dur, "start" in ties, "stop" in ties))
+        bars.append(ev)
+    return bars
 
 
-def b(*items) -> list[tuple[str, int]]:
-    return list(items)
+def transpose_ls_bars(bars: list[list[tuple[int, int, bool, bool]]], semis: int) -> list[list[tuple[int, int, bool, bool]]]:
+    out = []
+    for bar in bars:
+        out.append([(m + semis if m >= 0 else -1, d, ts, tp) for m, d, ts, tp in bar])
+    return out
 
 
-def emit_event(midi: int, dur: int, use_flat: bool, dyn: str | None = None,
-               breath: bool = False) -> str:
+def b(*items) -> list[tuple[int, int, bool, bool]]:
+    """Helper for manual accompaniment bars: ('G4', 24) -> (midi, 24, False, False)."""
+    res = []
+    for it in items:
+        if len(it) == 2:
+            p, d = it
+            ts, tp = False, False
+        else:
+            p, d, ts, tp = it
+        res.append((n2m(p) if p != "R" else -1, d, ts, tp))
+    return res
+
+
+def emit_event(midi: int, dur: int, use_flat: bool, tie_start: bool = False,
+               tie_stop: bool = False, dyn: str | None = None, breath: bool = False) -> str:
     typ, dot = TYPE_MAP[dur]
     out = []
     if dyn:
@@ -83,9 +120,20 @@ def emit_event(midi: int, dur: int, use_flat: bool, dyn: str | None = None,
         st, al, oc = m2xml(midi, use_flat)
         out.append(f"        <pitch><step>{st}</step>{f'<alter>{al}</alter>' if al else ''}<octave>{oc}</octave></pitch>\n")
     out.append(f"        <duration>{dur}</duration>\n")
+    if tie_stop and midi >= 0:
+        out.append('        <tie type="stop"/>\n')
+    if tie_start and midi >= 0:
+        out.append('        <tie type="start"/>\n')
     out.append(f"        <voice>1</voice><type>{typ}</type>{'<dot/>' if dot else ''}\n")
+    nots = []
+    if tie_stop and midi >= 0:
+        nots.append('<tied type="stop"/>')
+    if tie_start and midi >= 0:
+        nots.append('<tied type="start"/>')
     if breath and midi >= 0:
-        out.append("        <notations><articulations><breath-mark/></articulations></notations>\n")
+        nots.append('<articulations><breath-mark/></articulations>')
+    if nots:
+        out.append(f"        <notations>{''.join(nots)}</notations>\n")
     out.append("      </note>\n")
     return "".join(out)
 
@@ -96,32 +144,26 @@ def write_c_quartet(
     subtitle: str,
     composer: str,
     lyricist: str,
-    beats: int,
-    beat_type: int,
     tempo: int,
-    fl1: list[list[tuple[str, int]]],
-    fl2: list[list[tuple[str, int]]],
-    fl3: list[list[tuple[str, int]]],
-    fl4: list[list[tuple[str, int]]],
+    fl1: list[list[tuple[int, int, bool, bool]]],
+    fl2: list[list[tuple[int, int, bool, bool]]],
+    fl3: list[list[tuple[int, int, bool, bool]]],
+    fl4: list[list[tuple[int, int, bool, bool]]],
     keys: dict[int, int],
     rehearsals: dict[int, str],
     dynamics: dict[int, str],
     use_flat_by_key: dict[int, bool],
-    breath_bars: set[int] | None = None,
+    breath_bars: set[int],
 ) -> None:
     n_bars = len(fl1)
     assert len(fl2) == len(fl3) == len(fl4) == n_bars
-    bar_div = int(round(DIV * beats * (4.0 / beat_type)))
-    breath_bars = breath_bars or set()
-
     for idx in range(n_bars):
         for name, part in [("fl1", fl1), ("fl2", fl2), ("fl3", fl3), ("fl4", fl4)]:
-            tot = sum(d for _, d in part[idx])
-            assert tot == bar_div, f"{slug} {name} m.{idx+1}: {tot} != {bar_div}"
-            for p, _ in part[idx]:
-                if p != "R":
-                    m = n2m(p)
-                    assert 60 <= m <= 93, f"{slug} {name} m.{idx+1} out of range: {p} (MIDI {m})"
+            tot = sum(d for _, d, _, _ in part[idx])
+            assert tot == BAR_DIV, f"{slug} {name} m.{idx+1}: {tot} != {BAR_DIV}"
+            for m, _, _, _ in part[idx]:
+                if m >= 0:
+                    assert 60 <= m <= 93, f"{slug} {name} m.{idx+1} out of range MIDI {m}"
 
     def render_part(pid, bars, dyns, rehs, with_tempo=False):
         out = [f'  <part id="{pid}">\n']
@@ -135,7 +177,7 @@ def write_c_quartet(
                 out.append(
                     f"      <attributes><divisions>{DIV}</divisions>"
                     f"<key><fifths>{keys[1]}</fifths><mode>major</mode></key>"
-                    f"<time><beats>{beats}</beats><beat-type>{beat_type}</beat-type></time>"
+                    f"<time><beats>3</beats><beat-type>4</beat-type></time>"
                     f"<clef><sign>G</sign><line>2</line></clef></attributes>\n"
                 )
                 if with_tempo:
@@ -154,9 +196,9 @@ def write_c_quartet(
                     f'</direction-type></direction>\n'
                 )
             dyn_m = dyns.get(mnum)
-            for ei, (p, d) in enumerate(bar):
-                is_last_note = (ei == len(bar) - 1) and (mnum in breath_bars) and (p != "R")
-                out.append(emit_event(n2m(p) if p != "R" else -1, d, cur_flat, dyn=dyn_m if ei == 0 else None, breath=is_last_note))
+            for ei, (m, d, ts, tp) in enumerate(bar):
+                is_br = (ei == len(bar) - 1) and (mnum in breath_bars) and (m >= 0) and (not ts)
+                out.append(emit_event(m, d, cur_flat, ts, tp, dyn=dyn_m if ei == 0 else None, breath=is_br))
             if mnum == n_bars:
                 out.append('      <barline location="right"><bar-style>light-heavy</bar-style></barline>\n')
             out.append("    </measure>\n")
@@ -171,7 +213,7 @@ def write_c_quartet(
     <creator type="composer">{composer}</creator>
     <creator type="lyricist">{lyricist}</creator>
     <rights>Public Domain (PD)</rights>
-    <encoding><software>MusicXML C-Flute Quartet</software></encoding>
+    <encoding><software>MusicXML C-Flute Quartet (LeadSheet Exact)</software></encoding>
   </identification>
   <defaults>
     <scaling><millimeters>5.0</millimeters><tenths>40</tenths></scaling>
@@ -188,8 +230,8 @@ def write_c_quartet(
     <part-group type="start" number="1"><group-symbol>bracket</group-symbol><group-barline>yes</group-barline></part-group>
     <score-part id="P1"><part-name>Flute 1</part-name><part-abbreviation>Fl. 1</part-abbreviation><score-instrument id="P1-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument><midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>74</midi-program><volume>112</volume><pan>-30</pan></midi-instrument></score-part>
     <score-part id="P2"><part-name>Flute 2</part-name><part-abbreviation>Fl. 2</part-abbreviation><score-instrument id="P2-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument><midi-instrument id="P2-I1"><midi-channel>2</midi-channel><midi-program>74</midi-program><volume>92</volume><pan>-10</pan></midi-instrument></score-part>
-    <score-part id="P3"><part-name>Flute 3</part-name><part-abbreviation>Fl. 3</part-abbreviation><score-instrument id="P3-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument><midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>74</midi-program><volume>82</volume><pan>15</pan></midi-instrument></score-part>
-    <score-part id="P4"><part-name>Flute 4</part-name><part-abbreviation>Fl. 4</part-abbreviation><score-instrument id="P4-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument><midi-instrument id="P4-I1"><midi-channel>4</midi-channel><midi-program>74</midi-program><volume>80</volume><pan>30</pan></midi-instrument></score-part>
+    <score-part id="P3"><part-name>Flute 3</part-name><part-abbreviation>Fl. 3</part-abbreviation><score-instrument id="P3-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument><midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>74</midi-program><volume>84</volume><pan>15</pan></midi-instrument></score-part>
+    <score-part id="P4"><part-name>Flute 4</part-name><part-abbreviation>Fl. 4</part-abbreviation><score-instrument id="P4-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument><midi-instrument id="P4-I1"><midi-channel>4</midi-channel><midi-program>74</midi-program><volume>82</volume><pan>30</pan></midi-instrument></score-part>
     <part-group type="stop" number="1"/>
   </part-list>
 """
@@ -216,112 +258,139 @@ def write_c_quartet(
                 ns.append(((oc+1)*12 + NOTE_TO_PC[st] + al, f"{st}{'#' if al==1 else 'b' if al==-1 else ''}{oc}"))
         ns.sort()
         rngs.append(f"{lb}:{ns[0][1]}-{ns[-1][1]}")
-    print(f"OK {slug} ({n_bars} bars, {beats}/{beat_type}, bpm={tempo}) | {' | '.join(rngs)}")
+    print(f"OK {slug} ({n_bars} bars, 3/4, bpm={tempo}) | {' | '.join(rngs)}")
 
 
 # ============================================================
-# 11. 故郷（Cフルート4本・初級）: 44 bars / 3/4 / G -> C -> G
+# 11. 故郷（普通のフルート4本・初級）: リードシート 018_furusato 完全準拠 (44 bars)
 # ============================================================
 def build_furusato_c():
-    Q, E, H, DH = 24, 12, 48, 72
-    mel_G = [
-        b(("D5", Q), ("D5", Q), ("D5", Q)),
-        b(("E5", 36), ("F#5", E), ("E5", Q)),
-        b(("G5", Q), ("G5", Q), ("A5", Q)),
-        b(("B5", H), ("R", Q)),
-        b(("A5", Q), ("B5", Q), ("D6", Q)),
-        b(("D6", Q), ("C6", Q), ("B5", Q)),
-        b(("A5", Q), ("B5", Q), ("G5", Q)),
-        b(("A5", H), ("R", Q)),
-        b(("B5", Q), ("B5", Q), ("B5", Q)),
-        b(("A5", 36), ("G5", E), ("E5", Q)),
-        b(("D5", Q), ("G5", Q), ("B5", Q)),
-        b(("A5", H), ("R", Q)),
-        b(("B5", Q), ("D6", Q), ("D6", Q)),
-        b(("C6", 36), ("B5", E), ("A5", Q)),
-        b(("G5", Q), ("A5", Q), ("F#5", Q)),
-        b(("G5", H), ("R", Q)),
-    ]
+    ls_G = read_leadsheet_bars("018_furusato.musicxml")  # 16 bars in G major (D4-E5)
+    mel_G_hi = transpose_ls_bars(ls_G, 12)  # D5-E6
+    mel_C_mid = transpose_ls_bars(ls_G, 5)  # G4-A5 (C major for Fl.2!)
+    mel_C_hi = transpose_ls_bars(ls_G, 17)  # G5-A6 (C major for Fl.1!)
+
+    # Rich rhythmic/counterpoint/fill accompaniment for 16-bar Verse in G (zero dead space)
     harm_G = [
-        b(("B4", Q), ("B4", Q), ("B4", Q)),
-        b(("C5", 36), ("D5", E), ("C5", Q)),
-        b(("B4", Q), ("D5", Q), ("F#5", Q)),
-        b(("G5", H), ("R", Q)),
-        b(("F#5", Q), ("G5", Q), ("B5", Q)),
-        b(("B5", Q), ("A5", Q), ("G5", Q)),
-        b(("F#5", Q), ("G5", Q), ("E5", Q)),
-        b(("F#5", H), ("R", Q)),
-        b(("G5", Q), ("G5", Q), ("G5", Q)),
-        b(("F#5", 36), ("E5", E), ("C5", Q)),
-        b(("B4", Q), ("D5", Q), ("G5", Q)),
-        b(("F#5", H), ("R", Q)),
-        b(("G5", Q), ("B5", Q), ("B5", Q)),
-        b(("A5", 36), ("G5", E), ("F#5", Q)),
-        b(("D5", Q), ("E5", Q), ("D5", Q)),
-        b(("D5", H), ("R", Q)),
+        b(("D5", 24), ("B4", 24), ("B4", 24)),                         # m.1: R(24) G5 G5 -> Fl.2 anchors 1st beat + 3rd harm
+        b(("C5", 24), ("E5", 36), ("D5", 12)),                         # m.2: Am7
+        b(("F#5", 24), ("G5", 24), ("G5", 24)),                        # m.3: D7 -> G
+        b(("A5", 24), ("F#5", 24), ("D5", 12), ("E5", 12)),            # m.4: fill-in!
+        b(("F#5", 24), ("E5", 24), ("F#5", 24)),                       # m.5: D7
+        b(("G5", 24), ("D5", 36), ("E5", 12)),                         # m.6: G
+        b(("D5", 24), ("C5", 24), ("C5", 24)),                         # m.7: D7
+        b(("D5", 24), ("B4", 24), ("D5", 12), ("E5", 12)),             # m.8: fill-in!
+        b(("F#5", 24), ("F#5", 12), ("E5", 12), ("F#5", 24)),          # m.9: D7
+        b(("B4", 24), ("B4", 12), ("C5", 12), ("D5", 24)),             # m.10: G
+        b(("G4", 24), ("E5", 12), ("D5", 12), ("E5", 24)),             # m.11: Em -> Am7
+        b(("E5", 12), ("G5", 12), ("F#5", 12), ("E5", 12), ("D5", 24)),# m.12: counter-line!
+        b(("F#5", 24), ("F#5", 24), ("F#5", 24)),                      # m.13: D7
+        b(("G5", 24), ("B4", 36), ("C5", 12)),                         # m.14: G
+        b(("D5", 24), ("E5", 24), ("F#5", 24)),                        # m.15: D7
+        b(("C5", 24), ("B4", 24), ("B4", 12), ("D5", 12)),             # m.16: clean C-triad fill (no B vs C6 clash!)
     ]
+    # Active waltz arpeggio & moving inner voice for Fl.3 (never sits still on white notes)
     fl3_G = [
-        b(("R", Q), ("G4", Q), ("G4", Q)), b(("R", Q), ("A4", Q), ("A4", Q)),
-        b(("R", Q), ("G4", Q), ("C5", Q)), b(("D5", H), ("R", Q)),
-        b(("R", Q), ("D5", Q), ("G5", Q)), b(("G5", Q), ("E5", Q), ("D5", Q)),
-        b(("D5", Q), ("D5", Q), ("B4", Q)), b(("D5", H), ("R", Q)),
-        b(("G5", DH)), b(("E5", DH)), b(("G5", H), ("D5", Q)), b(("D5", H), ("R", Q)),
-        b(("G5", DH)), b(("E5", H), ("C5", Q)), b(("B4", H), ("C5", Q)), b(("B4", H), ("R", Q)),
+        b(("B4", 24), ("D5", 12), ("B4", 12), ("D5", 24)),
+        b(("E5", 24), ("A4", 12), ("C5", 12), ("A4", 24)),             # m.6: E5 on beat 1 (no Am/E 6/4!)
+        b(("C5", 24), ("D5", 12), ("F#5", 12), ("D5", 24)),
+        b(("A4", 24), ("D5", 12), ("C5", 12), ("B4", 12), ("A4", 12)),
+        b(("A4", 24), ("C5", 12), ("D5", 12), ("F#5", 24)),
+        b(("B4", 24), ("G4", 12), ("B4", 12), ("D5", 24)),
+        b(("G4", 24), ("F#4", 12), ("A4", 12), ("C5", 24)),
+        b(("A4", 24), ("B4", 12), ("D5", 12), ("B4", 24)),
+        b(("C5", 24), ("D5", 12), ("C5", 12), ("D5", 24)),
+        b(("G4", 24), ("B4", 12), ("D5", 12), ("G4", 24)),
+        b(("G4", 24), ("B4", 12), ("E5", 12), ("B4", 24)),
+        b(("A4", 24), ("C5", 12), ("E5", 12), ("D5", 12), ("C5", 12)),
+        b(("A4", 24), ("C5", 12), ("F#5", 12), ("D5", 24)),
+        b(("B4", 24), ("G4", 12), ("B4", 12), ("D5", 24)),
+        b(("G4", 24), ("A4", 12), ("D5", 12), ("C5", 24)),
+        b(("C5", 24), ("B4", 12), ("D5", 12), ("B4", 24)),
     ]
+    # Walking / rhythmic bass for Fl.4 (D4-E5, no 6/4 inversions)
     fl4_G = [
-        b(("G4", H), ("R", Q)), b(("C4", H), ("R", Q)), b(("E4", H), ("D4", Q)), b(("G4", H), ("R", Q)),
-        b(("D4", H), ("R", Q)), b(("G4", Q), ("A4", Q), ("G4", Q)), b(("D4", Q), ("G4", Q), ("E4", Q)), b(("D4", H), ("R", Q)),
-        b(("G4", H), ("R", Q)), b(("C4", H), ("R", Q)), b(("G4", H), ("G4", Q)), b(("D4", H), ("R", Q)),
-        b(("G4", H), ("R", Q)), b(("C4", H), ("D4", Q)), b(("E4", Q), ("C4", Q), ("D4", Q)), b(("G4", H), ("R", Q)),
+        b(("G4", 24), ("D4", 24), ("G4", 24)),
+        b(("A4", 24), ("E4", 24), ("A4", 24)),
+        b(("D4", 24), ("A4", 24), ("D4", 24)),
+        b(("D4", 24), ("F#4", 24), ("A4", 24)),
+        b(("D4", 24), ("A4", 24), ("F#4", 24)),
+        b(("G4", 24), ("B4", 24), ("D4", 24)),                         # m.6/30/38: beat 2 = 3rd (B4/E5) -> no 6/4!
+        b(("D4", 24), ("F#4", 24), ("A4", 24)),                        # m.7/31/39: ascending triad (no D5 crossing!)
+        b(("D4", 24), ("G4", 24), ("D4", 24)),
+        b(("D4", 24), ("F#4", 24), ("A4", 24)),
+        b(("G4", 24), ("B4", 24), ("D4", 24)),
+        b(("E4", 24), ("B4", 24), ("E4", 24)),
+        b(("A4", 24), ("E4", 24), ("A4", 12), ("G4", 12)),
+        b(("F#4", 24), ("D4", 24), ("A4", 24)),
+        b(("G4", 24), ("B4", 24), ("D4", 24)),
+        b(("D4", 24), ("F#4", 24), ("A4", 24)),
+        b(("D4", 24), ("G4", 24), ("D4", 24)),
     ]
 
     fl1, fl2, fl3, fl4 = [], [], [], []
-    # Intro (m.1-4: Fl.1 rests, Fl.2/3/4 chorale)
-    fl1 += [b(("R", DH))] * 4
-    fl2 += [b(("B5", DH)), b(("A5", DH)), b(("G5", DH)), b(("F#5", DH))]
-    fl3 += [b(("D5", DH)), b(("D5", DH)), b(("B4", DH)), b(("C5", DH))]
-    fl4 += [b(("G4", DH)), b(("F#4", DH)), b(("E4", DH)), b(("D4", DH))]
+    # Intro (m.1-4, G): Call & response between Fl.2/3/4 and Fl.1 pickup into [A]
+    fl1 += [b(("R", 72)), b(("R", 72)), b(("D5", 24), ("G5", 24), ("B5", 24)), b(("A5", 48), ("D5", 24))]
+    fl2 += [b(("B4", 24), ("D5", 24), ("G5", 24)), b(("F#5", 48), ("E5", 24)), b(("D5", 48), ("G5", 24)), b(("F#5", 48), ("R", 24))]
+    fl3 += [b(("G4", 24), ("B4", 12), ("D5", 12), ("B4", 24)), b(("A4", 24), ("C5", 12), ("E5", 12), ("C5", 24)), b(("B4", 24), ("D5", 12), ("G5", 12), ("D5", 24)), b(("C5", 24), ("D5", 12), ("A4", 12), ("D5", 24))]
+    fl4 += [b(("G4", 48), ("D4", 24)), b(("F#4", 48), ("D4", 24)), b(("E4", 48), ("B4", 24)), b(("D4", 48), ("A4", 24))]
 
-    # [A] Verse 1 (m.5-20, G: Fl.2 rests m.5-8)
-    for i in range(16):
-        fl1.append(mel_G[i])
-        fl2.append(b(("R", DH)) if i < 4 else harm_G[i])
-        fl3.append(fl3_G[i])
-        fl4.append(fl4_G[i])
+    # [A] Verse 1 (m.5-20, G): exact lead sheet melody on Fl.1
+    fl1 += mel_G_hi
+    fl2 += harm_G
+    fl3 += fl3_G
+    fl4 += fl4_G
 
-    # [B] Bridge (m.21-24, G -> Dm7 -> G7 -> C: Fl.1 rests)
-    fl1 += [b(("R", DH))] * 4
-    fl2 += [b(("G5", DH)), b(("F5", DH)), b(("F5", DH)), b(("D5", DH))]
-    fl3 += [b(("B4", DH)), b(("C5", DH)), b(("B4", DH)), b(("B4", DH))]
-    fl4 += [b(("G4", DH)), b(("D4", DH)), b(("G4", DH)), b(("G4", DH))]
+    # [B] Bridge (m.21-24, G -> Dm7 -> G7 -> C): active dialogue
+    fl1 += [b(("B5", 24), ("A5", 24), ("G5", 24)), b(("F5", 24), ("E5", 24), ("D5", 24)), b(("G5", 48), ("F5", 24)), b(("D5", 48), ("R", 24))]
+    fl2 += [b(("G5", 48), ("E5", 24)), b(("A5", 24), ("G5", 24), ("F5", 24)), b(("D5", 24), ("E5", 24), ("D5", 24)), b(("B4", 48), ("G4", 24))]
+    fl3 += [b(("D5", 24), ("G4", 12), ("B4", 12), ("D5", 24)), b(("A4", 24), ("D5", 12), ("F5", 12), ("D5", 24)), b(("B4", 24), ("D5", 12), ("G5", 12), ("F5", 24)), b(("G4", 24), ("B4", 12), ("D5", 12), ("B4", 24))]
+    fl4 += [b(("G4", 48), ("E4", 24)), b(("D4", 48), ("A4", 24)), b(("G4", 48), ("D4", 24)), b(("G4", 48), ("D4", 24))]
 
-    # [C] Verse 2 (m.25-40, C major: Fl.2 melody m.25-32, Fl.1 rests m.25-28 then counter)
-    mel_C = [transpose_bar(x, 5, False) for x in mel_G]
-    harm_C = [transpose_bar(x, 5, False) for x in harm_G]
-    fl3_C = [transpose_bar(x, 5, False) for x in fl3_G]
-    fl4_C = [transpose_bar(x, 5, False) for x in fl4_G]
+    # [C] Verse 2 (m.25-40, C major):
+    # m.25-32: Fl.2 sings exact lead sheet melody in C (G4-A5), Fl.1 plays airy countermelody!
+    # m.33-40: Fl.1 takes exact lead sheet melody (G5-A6), Fl.2 harmonizes!
+    harm_C = [transpose_ls_bars([x], 5)[0] for x in harm_G]
+    fl3_C = [transpose_ls_bars([x], 5)[0] for x in fl3_G]
+    fl4_C = [transpose_ls_bars([x], 5)[0] for x in fl4_G]
+    # Keep Fl.4 C4 rare -> lift C4(60) in m.26/30/34/38/39 to E4 or C5 where helpful, keep D4+ comfortable
+    for idx in range(len(fl4_C)):
+        fl4_C[idx] = [(m + 12 if m == 60 else m, d, ts, tp) for m, d, ts, tp in fl4_C[idx]]
+
+    counter_C_top = [
+        b(("E6", 48), ("C6", 24)),                                     # m.25
+        b(("D6", 24), ("C6", 24), ("B5", 24)),                         # m.26
+        b(("C6", 48), ("G5", 24)),                                     # m.27
+        b(("A5", 24), ("G5", 12), ("A5", 12), ("B5", 24)),             # m.28 fill
+        b(("G5", 24), ("C6", 24), ("E6", 24)),                         # m.29
+        b(("D6", 48), ("C6", 24)),                                     # m.30
+        b(("G5", 24), ("A5", 24), ("B5", 24)),                         # m.31
+        b(("C6", 24), ("G5", 24), ("E5", 24)),                         # m.32
+    ]
+
     for i in range(16):
         if i < 8:
-            fl1.append(b(("R", DH)) if i < 4 else b(("E6", DH)) if i in (4, 6) else b(("D6", DH)))
-            fl2.append(transpose_bar(mel_G[i], -7, False))  # G4-A5 comfortable singing range
+            fl1.append(counter_C_top[i])
+            fl2.append(mel_C_mid[i])
         else:
-            fl1.append(mel_C[i])
-            fl2.append(harm_C[i])
+            # Keep beginner range comfortable (G4-A5 on Fl.1, harmonizing 3rd/6th on Fl.2)
+            fl1.append(mel_C_mid[i])
+            fl2.append(harm_C[i] if i != 15 else b(("E5", 24), ("G5", 24), ("C5", 12), ("E5", 12)))
         fl3.append(fl3_C[i])
-        fl4.append(fl4_C[i] if i not in (14, 15) else (b(("F4", Q), ("E4", Q), ("D4", Q)) if i == 14 else b(("D4", H), ("R", Q))))
+        fl4.append(fl4_C[i])
 
-    # [D] Coda (m.41-44, G major open spacing: G4 / B4 / D5 / G5)
-    fl1 += [b(("B5", H), ("A5", Q)), b(("G5", DH)), b(("G5", DH)), b(("G5", DH))]
-    fl2 += [b(("G5", H), ("F#5", Q)), b(("D5", DH)), b(("D5", DH)), b(("D5", DH))]
-    fl3 += [b(("R", DH)), b(("R", DH)), b(("B4", DH)), b(("B4", DH))]
-    fl4 += [b(("D4", DH)), b(("D4", DH)), b(("G4", DH)), b(("G4", DH))]
+    # [D] Coda (m.41-44, G major): flowing call-and-response into open chord
+    fl1 += [b(("B5", 24), ("A5", 24), ("G5", 24)), b(("E5", 24), ("F#5", 24), ("A5", 24)), b(("G5", 72)), b(("G5", 72))]
+    fl2 += [b(("G5", 48), ("D5", 24)), b(("C5", 48), ("D5", 24)), b(("D5", 24), ("B4", 24), ("D5", 24)), b(("D5", 72))]
+    fl3 += [b(("D5", 24), ("B4", 12), ("D5", 12), ("G4", 24)), b(("A4", 24), ("C5", 12), ("A4", 12), ("F#4", 24)), b(("G4", 24), ("B4", 12), ("D5", 12), ("B4", 24)), b(("B4", 72))]
+    fl4 += [b(("G4", 48), ("D4", 24)), b(("D4", 48), ("D4", 24)), b(("G4", 48), ("D4", 24)), b(("G4", 72))]
 
     write_c_quartet(
         slug="018_furusato_c_flute_quartet",
         title="故郷（普通のフルート4本・初級）",
-        subtitle="特殊管不要・C管4本で澄んで響く開離配置＆3声導入アレンジ",
+        subtitle="リードシート原曲完全準拠・対旋律＆掛け合い付き Cフルート四重奏",
         composer="岡野貞一 (1878-1941)", lyricist="高野辰之 (1876-1947)",
-        beats=3, beat_type=4, tempo=84,
+        tempo=84,
         fl1=fl1, fl2=fl2, fl3=fl3, fl4=fl4,
         keys={1: 1, 25: 0, 41: 1},
         rehearsals={1: "Intro", 5: "A", 21: "B", 25: "C", 41: "D"},
@@ -332,90 +401,127 @@ def build_furusato_c():
 
 
 # ============================================================
-# 12. アメイジング・グレイス（Cフルート4本・初級）: 40 bars / 3/4 / Bb -> C
+# 12. アメイジング・グレイス（普通のフルート4本・初級）: リードシート 101_amazing_grace 完全準拠
 # ============================================================
 def build_amazing_grace_c():
-    Q, E, H, DH = 24, 12, 48, 72
-    mel_Bb = [
-        b(("R", H), ("F5", Q)),
-        b(("Bb5", H), ("D6", E), ("Bb5", E)),
-        b(("D6", H), ("C6", Q)),
-        b(("Bb5", H), ("G5", Q)),
-        b(("F5", H), ("F5", Q)),
-        b(("Bb5", H), ("D6", E), ("Bb5", E)),
-        b(("D6", H), ("C6", Q)),
-        b(("F6", DH)),
-        b(("F6", H), ("D6", Q)),
-        b(("F6", H), ("D6", E), ("Bb5", E)),
-        b(("D6", H), ("C6", Q)),
-        b(("Bb5", H), ("G5", Q)),
-        b(("F5", H), ("F5", Q)),
-        b(("Bb5", H), ("D6", E), ("Bb5", E)),
-        b(("D6", H), ("C6", Q)),
-        b(("Bb5", DH)),
+    # Lead sheet is 17 bars in G (pickup D4 in m.1, then 16 bars, m.8-9 tied, m.16-17 tied)
+    ls_G = read_leadsheet_bars("101_amazing_grace.musicxml")
+    # Bb major (+15 semis from G4=67 -> Bb5=82, pickup D4=62 -> F5=77)
+    mel_Bb_full = transpose_ls_bars(ls_G, 15)
+    # C major (+17 semis from G4=67 -> C6=84, pickup D4=62 -> G5=79)
+    mel_C_full = transpose_ls_bars(ls_G, 17)
+
+    # Note: mel_Bb_full[0] is pickup (24 div: F5), mel_Bb_full[16] is ending hold (48 div: Bb5)
+    # We place Intro m.1-4 so that m.4 has 48 div harmony + 24 div pickup F5!
+    # Then m.5..19 = mel_Bb_full[1..15], and m.20 = mel_Bb_full[16] (48 div) + rest/bridge!
+    # Wait: let's inspect mel_Bb_full[15] and [16]: [15] is Bb5(72)[start], [16] is Bb5(48)[stop].
+    # So at m.20 (last bar of [A]), Fl.1 holds Bb5(48)[stop] + R(24), while Fl.2/3/4 play moving bridge!
+
+    # Countermelodies & flowing 8th-note inner voices for 15 bars of Bb (m.5-19)
+    harm_Bb_body = [
+        b(("D5", 48), ("F5", 24)),                                     # m.5 (Bb)
+        b(("F5", 48), ("Eb5", 24)),                                    # m.6 (Bb7/F7)
+        b(("D5", 24), ("Eb5", 24), ("C5", 24)),                        # m.7 (Eb) - moving!
+        b(("Bb4", 24), ("D5", 24), ("F5", 24)),                        # m.8 (Bb/F) - active!
+        b(("D5", 48), ("F5", 24)),                                     # m.9 (Bb)
+        b(("G5", 48), ("E5", 24)),                                     # m.10 (Gm)
+        b(("F5", 24), ("A5", 24), ("D5", 24)),                         # m.11 (Dm7: F natural! no F# vs F6 clash!)
+        b(("F5", 24), ("Eb5", 24), ("D5", 24)),                        # m.12 (F7) counter-line during Fl.1 hold!
+        b(("F5", 48), ("D5", 24)),                                     # m.13 (Bb)
+        b(("F5", 48), ("Eb5", 24)),                                    # m.14 (Bb7)
+        b(("D5", 24), ("Eb5", 24), ("C5", 24)),                        # m.15 (Eb)
+        b(("Bb4", 24), ("D5", 24), ("A4", 24)),                        # m.16 (Bb/F)
+        b(("D5", 48), ("G5", 24)),                                     # m.17 (Gm)
+        b(("F5", 24), ("Eb5", 24), ("C5", 24)),                        # m.18 (F7)
+        b(("D5", 48), ("F5", 24)),                                     # m.19 (Bb hold)
     ]
-    harm_Bb = [
-        b(("R", DH)),
-        b(("D5", H), ("F5", Q)), b(("F5", H), ("Eb5", Q)), b(("D5", H), ("Eb5", Q)), b(("D5", H), ("D5", Q)),
-        b(("D5", H), ("F5", Q)), b(("F5", H), ("Eb5", Q)), b(("A5", DH)),
-        b(("A5", H), ("F5", Q)), b(("Bb5", H), ("F5", Q)), b(("F5", H), ("Eb5", Q)), b(("D5", H), ("Eb5", Q)),
-        b(("D5", H), ("D5", Q)), b(("D5", H), ("F5", Q)), b(("F5", H), ("Eb5", Q)), b(("D5", DH)),
+    fl3_Bb_body = [
+        b(("Bb4", 24), ("D5", 12), ("F5", 12), ("D5", 24)),
+        b(("Bb4", 24), ("D5", 12), ("C5", 12), ("A4", 24)),
+        b(("Bb4", 24), ("G4", 12), ("Bb4", 12), ("Eb5", 24)),
+        b(("F4", 24), ("Bb4", 12), ("D5", 12), ("Bb4", 24)),
+        b(("Bb4", 24), ("D5", 12), ("F5", 12), ("D5", 24)),
+        b(("G4", 24), ("Bb4", 12), ("D5", 12), ("Bb4", 24)),
+        b(("A4", 24), ("D5", 12), ("F5", 12), ("D5", 24)),             # m.11 Dm7 (F natural!)
+        b(("C5", 24), ("Eb5", 12), ("C5", 12), ("A4", 24)),
+        b(("Bb4", 24), ("D5", 12), ("F5", 12), ("D5", 24)),
+        b(("Bb4", 24), ("D5", 12), ("C5", 12), ("A4", 24)),
+        b(("Bb4", 24), ("G4", 12), ("Bb4", 12), ("Eb5", 24)),
+        b(("F4", 24), ("Bb4", 12), ("F4", 12), ("C5", 24)),
+        b(("G4", 24), ("Bb4", 12), ("D5", 12), ("Bb4", 24)),
+        b(("A4", 24), ("C5", 12), ("Eb5", 12), ("C5", 24)),
+        b(("D5", 24), ("Bb4", 12), ("D5", 12), ("F5", 24)),
     ]
-    fl3_Bb = [
-        b(("R", DH)),
-        b(("Bb4", DH)), b(("Bb4", H), ("A4", Q)), b(("G4", H), ("Bb4", Q)), b(("Bb4", H), ("A4", Q)),
-        b(("Bb4", DH)), b(("Bb4", H), ("A4", Q)), b(("C5", DH)),
-        b(("C5", H), ("Bb4", Q)), b(("D5", H), ("Bb4", Q)), b(("Bb4", H), ("A4", Q)), b(("G4", H), ("Bb4", Q)),
-        b(("Bb4", DH)), b(("Bb4", DH)), b(("Bb4", H), ("A4", Q)), b(("F4", DH)),
-    ]
-    fl4_Bb = [
-        b(("R", DH)),
-        b(("Bb4", DH)), b(("F4", H), ("F4", Q)), b(("G4", H), ("Eb4", Q)), b(("Bb4", DH)),
-        b(("Bb4", DH)), b(("F4", H), ("F4", Q)), b(("F4", DH)),
-        b(("F4", H), ("Bb4", Q)), b(("Bb4", DH)), b(("F4", H), ("F4", Q)), b(("G4", H), ("Eb4", Q)),
-        b(("Bb4", DH)), b(("Bb4", DH)), b(("F4", DH)), b(("Bb4", DH)),
+    fl4_Bb_body = [
+        b(("Bb4", 48), ("D4", 24)),
+        b(("Bb4", 48), ("D4", 24)),                                    # m.6/24 beat 3 = 3rd (D4) -> no 6/4!
+        b(("Eb4", 48), ("G4", 24)),
+        b(("Bb4", 48), ("F4", 24)),
+        b(("Bb4", 48), ("D4", 24)),
+        b(("G4", 48), ("D4", 24)),
+        b(("D4", 24), ("F4", 24), ("A4", 24)),                         # m.11 Dm7 (F natural!)
+        b(("F4", 48), ("Eb4", 24)),
+        b(("D4", 48), ("Bb4", 24)),
+        b(("Bb4", 48), ("D4", 24)),                                    # m.14/32 beat 3 = 3rd (D4) -> no 6/4!
+        b(("Eb4", 48), ("G4", 24)),
+        b(("Bb4", 48), ("F4", 24)),
+        b(("G4", 48), ("Eb4", 24)),
+        b(("F4", 48), ("F4", 24)),
+        b(("Bb4", 48), ("D4", 24)),                                    # m.19/37 beat 3 = 3rd (D4) -> no 6/4!
     ]
 
     fl1, fl2, fl3, fl4 = [], [], [], []
-    # Intro (m.1-4: Fl.1 rests until m.4 beat 3 pickup? Keep m.1-4 pure chorale + Fl.1 rests m.1-4, pickup in m.5!)
-    # Adjust: m.5 is already pickup bar mel_Bb[0], so Intro = 4 bars chorale (Bb -> Eb/Bb -> F7(no5) -> Bb)
-    fl1 += [b(("R", DH))] * 4
-    fl2 += [b(("D5", DH)), b(("Eb5", DH)), b(("A5", DH)), b(("F5", DH))]
-    fl3 += [b(("Bb4", DH)), b(("Bb4", DH)), b(("Eb5", DH)), b(("D5", DH))]
-    fl4 += [b(("Bb4", DH)), b(("G4", DH)), b(("F4", DH)), b(("Bb4", DH))]
+    # Intro (m.1-4, Bb): m.4 ends with exact lead sheet pickup F5(24) on Fl.1!
+    fl1 += [b(("R", 72)), b(("R", 72)), b(("R", 72)), (b(("R", 48)) + mel_Bb_full[0])]
+    fl2 += [b(("D5", 48), ("F5", 24)), b(("Eb5", 48), ("G5", 24)), b(("F5", 48), ("Eb5", 24)), b(("D5", 48), ("R", 24))]
+    fl3 += [b(("Bb4", 24), ("D5", 12), ("F5", 12), ("D5", 24)), b(("G4", 24), ("Bb4", 12), ("Eb5", 12), ("Bb4", 24)), b(("A4", 24), ("C5", 12), ("Eb5", 12), ("C5", 24)), b(("Bb4", 24), ("F4", 24), ("R", 24))]
+    fl4 += [b(("Bb4", 48), ("F4", 24)), b(("Eb4", 48), ("G4", 24)), b(("F4", 48), ("F4", 24)), b(("Bb4", 48), ("R", 24))]
 
-    # [A] Verse 1 (m.5-20, Bb: Fl.2 rests m.5-12, joins m.13)
-    for i in range(16):
-        fl1.append(mel_Bb[i])
-        fl2.append(b(("R", DH)) if i < 8 else harm_Bb[i])
-        fl3.append(fl3_Bb[i])
-        fl4.append(fl4_Bb[i])
+    # [A] Verse 1 (m.5-19 = body 15 bars, m.20 = tied hold 48 + 24 rest)
+    fl1 += mel_Bb_full[1:16]
+    fl1.append(mel_Bb_full[16] + b(("R", 24)))  # m.20: Bb5(48)[stop] + R(24)
+    fl2 += harm_Bb_body
+    fl2.append(b(("D5", 24), ("F5", 24), ("Bb5", 24)))  # m.20 fill into Bridge!
+    fl3 += fl3_Bb_body
+    fl3.append(b(("Bb4", 24), ("D5", 12), ("F5", 12), ("D5", 24)))
+    fl4 += fl4_Bb_body
+    fl4.append(b(("Bb4", 48), ("G4", 24)))
 
-    # [B] Bridge (m.21-22, Bb -> G7(no5) -> C: Fl.1 rests m.21, pickup G5 at m.22? Wait: mel_C[0] has pickup!)
-    fl1 += [b(("R", DH)), b(("R", DH))]
-    fl2 += [b(("D5", DH)), b(("B5", DH))]
-    fl3 += [b(("Bb4", DH)), b(("F5", DH))]
-    fl4 += [b(("Bb4", DH)), b(("G4", DH))]
+    # [B] Bridge (m.21-22, Bb -> G7 -> C): m.22 ends with exact pickup G5(24) for C major!
+    fl1 += [b(("R", 72)), (b(("R", 48)) + mel_C_full[0])]
+    fl2 += [b(("G5", 48), ("F5", 24)), b(("D5", 24), ("B5", 24), ("R", 24))]
+    fl3 += [b(("D5", 24), ("G5", 12), ("F5", 12), ("D5", 24)), b(("B4", 24), ("F5", 12), ("D5", 12), ("R", 24))]
+    fl4 += [b(("G4", 48), ("D4", 24)), b(("G4", 48), ("R", 24))]
 
-    # [C] Verse 2 (m.23-38, C major = Bb + 2)
-    for i in range(16):
-        fl1.append(transpose_bar(mel_Bb[i], 2, False))
-        fl2.append(transpose_bar(harm_Bb[i], 2, False))
-        fl3.append(b(("R", DH)) if 1 <= i <= 4 else transpose_bar(fl3_Bb[i], 2, False))
-        fl4.append(transpose_bar(fl4_Bb[i], 2, False))
+    # [C] Verse 2 (m.23-37 = body 15 bars in C major, m.38 = tied hold 48 + 24 rest)
+    fl1 += mel_C_full[1:16]
+    fl1.append(mel_C_full[16] + b(("R", 24)))  # m.38: C6(48)[stop] + R(24)
+    harm_C_body = [transpose_ls_bars([x], 2)[0] for x in harm_Bb_body]
+    fl3_C_body = [transpose_ls_bars([x], 2)[0] for x in fl3_Bb_body]
+    fl4_C_body = [transpose_ls_bars([x], 2)[0] for x in fl4_Bb_body]
+    # Protect C4 in Fl.4: keep C4 only at m.38/40
+    for idx in range(len(fl4_C_body)):
+        fl4_C_body[idx] = [(m + 12 if m == 60 else m, d, ts, tp) for m, d, ts, tp in fl4_C_body[idx]]
 
-    # [D] Coda Amen (m.39-40, F -> C open spacing: C4 / G4 / E5 / C6)
-    fl1 += [b(("A5", DH)), b(("C6", DH))]
-    fl2 += [b(("F5", DH)), b(("E5", DH))]
-    fl3 += [b(("C5", DH)), b(("G4", DH))]
-    fl4 += [b(("F4", DH)), b(("C4", DH))]
+    fl2 += harm_C_body
+    fl2.append(b(("E5", 24), ("G5", 24), ("C6", 24)))
+    fl3 += fl3_C_body
+    fl3.append(b(("C5", 24), ("E5", 12), ("G5", 12), ("E5", 24)))
+    fl4 += fl4_C_body
+    fl4.append(b(("C5", 48), ("A4", 24)))
+
+    # [D] Coda Amen (m.39-40, F -> C open spacing)
+    fl1 += [b(("A5", 48), ("G5", 24)), b(("C6", 72))]
+    fl2 += [b(("F5", 24), ("C5", 24), ("D5", 24)), b(("E5", 72))]
+    fl3 += [b(("C5", 24), ("A4", 12), ("C5", 12), ("B4", 24)), b(("G4", 72))]
+    fl4 += [b(("F4", 48), ("G4", 24)), b(("C4", 72))]
 
     write_c_quartet(
         slug="101_amazing_grace_c_flute_quartet",
         title="アメイジング・グレイス（普通のフルート4本・初級）",
-        subtitle="特殊管不要・B♭ → C 転調＆第5音省略の透明な開離コラール編曲",
+        subtitle="リードシート原曲完全準拠・対旋律＆アルペジオ付き Cフルート四重奏",
         composer="Traditional / J. Newton", lyricist="John Newton (1725-1807)",
-        beats=3, beat_type=4, tempo=80,
+        tempo=80,
         fl1=fl1, fl2=fl2, fl3=fl3, fl4=fl4,
         keys={1: -2, 23: 0},
         rehearsals={1: "Intro", 5: "A", 21: "B", 23: "C", 39: "D"},
