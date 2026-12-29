@@ -81,6 +81,66 @@
     .diff-初級 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .diff-中級 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
     .diff-上級 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .ens-stars {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: #d97706;
+      line-height: 1;
+    }
+    .ens-stars .star-empty { color: #cbd5e1; }
+    .ens-diff-guide {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(25, 39, 68, 0.11);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .ens-diff-guide summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e3a5f;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ens-diff-guide summary::-webkit-details-marker { display: none; }
+    .ens-diff-guide summary::after {
+      content: "▼ 開く";
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .ens-diff-guide[open] summary::after { content: "▲ 閉じる"; }
+    .ens-diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ens-diff-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .ens-diff-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-weight: 800;
+      color: #0f172a;
+    }
     .form-badge {
       font-size: 0.72rem;
       font-weight: 700;
@@ -301,11 +361,36 @@
       </div>
       <div class="ens-filter-group" role="group" aria-label="難易度で絞り込み">
         <button type="button" class="ens-filter-btn active" data-diff="all" onclick="setDiffFilter('all', this)">難易度: すべて</button>
-        <button type="button" class="ens-filter-btn" data-diff="初級" onclick="setDiffFilter('初級', this)">初級</button>
-        <button type="button" class="ens-filter-btn" data-diff="中級" onclick="setDiffFilter('中級', this)">中級</button>
-        <button type="button" class="ens-filter-btn" data-diff="上級" onclick="setDiffFilter('上級', this)">上級</button>
+        <button type="button" class="ens-filter-btn" data-diff="初級" onclick="setDiffFilter('初級', this)">★1–2 初級</button>
+        <button type="button" class="ens-filter-btn" data-diff="中級" onclick="setDiffFilter('中級', this)">★3 中級</button>
+        <button type="button" class="ens-filter-btn" data-diff="上級" onclick="setDiffFilter('上級', this)">★4–5 上級</button>
       </div>
     </div>
+    <details class="ens-diff-guide" open>
+      <summary>難易度の目安（★ 5段階ガイド）</summary>
+      <div class="ens-diff-grid">
+        <div class="ens-diff-item">
+          <div class="ens-diff-item-head"><span>入門・初級</span><span class="ens-stars" aria-label="難易度 1 / 5">★<span class="star-empty">☆☆☆☆</span></span></div>
+          <div><strong>Fl.2本＋ピアノ</strong>中心。ピアノが低音と和声を支え、調号も少なく初めての合奏に最適です。</div>
+        </div>
+        <div class="ens-diff-item">
+          <div class="ens-diff-item-head"><span>初級</span><span class="ens-stars" aria-label="難易度 2 / 5">★★<span class="star-empty">☆☆☆</span></span></div>
+          <div><strong>Cフルート4本</strong>や素直な4重奏。G / B♭ / C など馴染みやすい調性で、3度・6度のハモリを学べます。</div>
+        </div>
+        <div class="ens-diff-item">
+          <div class="ens-diff-item-head"><span>中級</span><span class="ens-stars" aria-label="難易度 3 / 5">★★★<span class="star-empty">☆☆</span></span></div>
+          <div>複数回の転調、6/8拍子、8分音符アルペジオ、都節音階、Fl.2への主旋律交代など合奏力が必要です。</div>
+        </div>
+        <div class="ens-diff-item">
+          <div class="ens-diff-item-head"><span>上級</span><span class="ens-stars" aria-label="難易度 4 / 5">★★★★<span class="star-empty">☆</span></span></div>
+          <div>遠隔調（D♭・G♭など♭5〜6つ）への転調と、Alto Fluteのソロ主旋律を含む表現力重視の編曲です。</div>
+        </div>
+        <div class="ens-diff-item">
+          <div class="ens-diff-item-head"><span>最上級</span><span class="ens-stars" aria-label="難易度 5 / 5">★★★★★</span></div>
+          <div>カノン導入・模倣対位法・♯4つ（E長調）への転調とAltoソロを備えた、72小節のコンサート向け大曲です。</div>
+        </div>
+      </div>
+    </details>
     <div class="ens-index-wrap" id="ens-index"></div>
     <div class="ens-catalog" id="ens-catalog" hidden></div>
   </main>
@@ -348,10 +433,14 @@
     </div>
   </div>
 
-  <script src="js/ensembles-data.js?v=20261229i"></script>
+  <script src="js/ensembles-data.js?v=20261230a"></script>
   <script src="js/piano-dock.js?v=20261221h"></script>
   <script>
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const renderStars = (n) => {
+      const s = Math.max(1, Math.min(5, Number(n) || 1));
+      return `<span class="ens-stars" aria-label="難易度 ${s} / 5" title="難易度 ★${s}/5">${'★'.repeat(s)}${s < 5 ? `<span class="star-empty">${'☆'.repeat(5 - s)}</span>` : ''}</span>`;
+    };
     const allItems = window.OTOTOKI_ENSEMBLES || [];
     let curForm = 'all';
     let curDiff = 'all';
@@ -376,6 +465,7 @@
             <span class="ens-index-num">#${String(item.number).padStart(2, '0')}</span>
             <a class="ens-index-link" href="${esc(item.pageUrl)}">${esc(item.title)}</a>
             <div class="ens-index-meta">
+              ${item.stars ? renderStars(item.stars) : ''}
               ${item.difficulty ? `<span class="diff-badge diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>` : ''}
               ${item.formation ? `<span class="form-badge">${esc(item.formation)}</span>` : ''}
               <span class="ens-badge">${esc(item.keys)}</span>
@@ -395,6 +485,7 @@
           <div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
               <span class="ens-num" style="margin-bottom:0;">QUARTET ${String(item.number).padStart(2, '0')}</span>
+              ${item.stars ? renderStars(item.stars) : ''}
               ${item.difficulty ? `<span class="diff-badge diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>` : ''}
               ${item.formation ? `<span class="form-badge">${esc(item.formation)}</span>` : ''}
             </div>
