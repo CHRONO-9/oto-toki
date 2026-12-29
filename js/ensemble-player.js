@@ -86,6 +86,7 @@
           </div>
           <div class="ep-downloads">
             <a class="ep-dl ep-dl-pdf" href="${esc(song.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
+            ${song.altPdf ? `<a class="ep-dl ep-dl-pdf" href="${esc(song.altPdf)}" target="_blank" rel="noopener">C管代替(Fl.3/4) PDF</a>` : ''}
             <a class="ep-dl ep-dl-xml" href="${esc(song.xml)}" download>MusicXML</a>
             <a class="ep-dl ep-dl-mp3" href="${esc(song.mixAudio)}" download>MP3</a>
           </div>
