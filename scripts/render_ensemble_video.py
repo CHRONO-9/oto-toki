@@ -12,14 +12,18 @@ MuseScore書き出しのページ別 SVG + MusicXML + mix.mp3 から、
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import subprocess
 import sys
+import tempfile
+import wave
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
 import imageio_ffmpeg
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
@@ -37,11 +41,18 @@ STAGE_H = H - HEADER_H - FOOTER_H
 
 BG_COLOR = (251, 250, 247)       # #fbfaf7
 CARD_BG = (255, 255, 255)
+SOFT_OVAL = (244, 236, 229)      # soft warm beige matching youtube_banner_ototoki
 INK = (24, 24, 27)               # #18181b
 INK_MUTED = (113, 113, 122)      # #71717a
 ACCENT = (180, 83, 9)            # #b45309
+ACCENT_SOFT = (217, 155, 102)
 ACCENT_FILL = (180, 83, 9, 26)
 LINE_COLOR = (228, 228, 231)     # #e4e4e7
+STAFF_LINE = (226, 222, 217)
+
+INTRO_SEC = 5.5
+OUTRO_SEC = 5.0
+SAMPLE_RATE = 44100
 
 
 @dataclass
@@ -339,6 +350,238 @@ def fmt_time(sec: float) -> str:
     return f"{m}:{s:02d}"
 
 
+def _synth_harp_tone(freq: float, dur: float, gain: float = 0.20) -> np.ndarray:
+    n = int(round(SAMPLE_RATE * dur))
+    t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
+    env = np.minimum(1.0, t / 0.012) * np.exp(-3.4 * t / max(dur, 0.2))
+    sig = (
+        1.00 * np.sin(2 * math.pi * freq * t)
+        + 0.32 * np.sin(2 * math.pi * freq * 2 * t) * np.exp(-2.2 * t)
+        + 0.10 * np.sin(2 * math.pi * freq * 3 * t) * np.exp(-4.0 * t)
+    )
+    return (sig / 1.42) * env * gain
+
+
+def _synth_flute_tone(freq: float, dur: float, attack: float = 0.14, release: float = 0.45, gain: float = 0.15) -> np.ndarray:
+    n = int(round(SAMPLE_RATE * dur))
+    t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
+    vib = 1.0 + 0.003 * np.sin(2 * math.pi * 5.0 * t) * np.minimum(1.0, t / 0.4)
+    phase = 2 * math.pi * freq * np.cumsum(vib) / SAMPLE_RATE
+    sig = 1.00 * np.sin(phase) + 0.18 * np.sin(2 * phase) + 0.05 * np.sin(3 * phase)
+    rng = np.random.default_rng(int(freq * 10))
+    breath = rng.normal(0.0, 0.018, n) * np.exp(-t / 0.12)
+    env = np.ones(n, dtype=np.float64)
+    att_n = min(n, int(round(attack * SAMPLE_RATE)))
+    rel_n = min(n, int(round(release * SAMPLE_RATE)))
+    if att_n > 0:
+        env[:att_n] = np.sin(np.linspace(0, math.pi / 2, att_n))
+    if rel_n > 0:
+        env[-rel_n:] *= np.cos(np.linspace(0, math.pi / 2, rel_n))
+    return ((sig / 1.23) + breath) * env * gain
+
+
+def _synth_celesta_tone(freq: float, dur: float, gain: float = 0.18) -> np.ndarray:
+    n = int(round(SAMPLE_RATE * dur))
+    t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
+    env = np.minimum(1.0, t / 0.018) * np.exp(-2.8 * t / max(dur, 0.3))
+    sig = (
+        1.00 * np.sin(2 * math.pi * freq * t)
+        + 0.26 * np.sin(2 * math.pi * freq * 2 * t) * np.exp(-2.5 * t)
+        + 0.12 * np.sin(2 * math.pi * freq * 4 * t) * np.exp(-6.0 * t)
+    )
+    return (sig / 1.38) * env * gain
+
+
+def _add_tone(buf: np.ndarray, tone: np.ndarray, start_sec: float) -> None:
+    s = int(round(start_sec * SAMPLE_RATE))
+    e = min(len(buf), s + len(tone))
+    if e > s:
+        buf[s:e] += tone[: e - s]
+
+
+def synth_intro_jingle_wav(out_wav: Path, duration_sec: float = INTRO_SEC, style: int = 1) -> None:
+    """Synthesize one of 4 Ototoki intro jingles (3.0s stereo WAV)."""
+    freq = {
+        "C4": 261.63,
+        "D4": 293.66,
+        "E4": 329.63,
+        "F4": 349.23,
+        "G4": 392.00,
+        "A4": 440.00,
+        "B4": 493.88,
+        "C5": 523.25,
+        "D5": 587.33,
+        "G5": 783.99,
+    }
+    n_total = int(round(SAMPLE_RATE * duration_sec))
+    buf = np.zeros(n_total, dtype=np.float64)
+
+    if style == 1:
+        # 1: Ototoki 4-note motif (G4 -> D5 -> C5 -> G5, harp + flute)
+        for t0, note, dur in [(0.20, "G4", 1.2), (0.55, "D5", 1.2), (0.90, "C5", 1.4), (1.25, "G5", 1.7)]:
+            _add_tone(buf, _synth_harp_tone(freq[note], dur, gain=0.20), t0)
+        _add_tone(buf, _synth_flute_tone(freq["C4"], 1.65, attack=0.25, release=0.65, gain=0.10), 1.25)
+        _add_tone(buf, _synth_flute_tone(freq["G5"], 1.60, attack=0.20, release=0.65, gain=0.10), 1.25)
+    elif style == 2:
+        # 2: Wa-modern pentatonic (D4 -> E4 -> G4 -> A4 -> D5)
+        for t0, note, dur in [
+            (0.18, "D4", 0.9),
+            (0.42, "E4", 0.9),
+            (0.66, "G4", 1.0),
+            (0.92, "A4", 1.1),
+            (1.22, "D5", 1.7),
+        ]:
+            _add_tone(buf, _synth_flute_tone(freq[note], dur, attack=0.08, release=0.45, gain=0.15), t0)
+        _add_tone(buf, _synth_harp_tone(freq["D4"], 1.7, gain=0.14), 1.22)
+        _add_tone(buf, _synth_harp_tone(freq["A4"], 1.7, gain=0.11), 1.22)
+    elif style == 3:
+        # 3: Solo -> Quartet swelling harmony (finishes around 2.45s, leaving ~3.05s breath before music)
+        _add_tone(buf, _synth_flute_tone(freq["G4"], 2.15, attack=0.28, release=0.65, gain=0.14), 0.15)
+        _add_tone(buf, _synth_flute_tone(freq["E4"], 1.90, attack=0.30, release=0.65, gain=0.13), 0.45)
+        _add_tone(buf, _synth_flute_tone(freq["B4"], 1.68, attack=0.30, release=0.65, gain=0.12), 0.72)
+        _add_tone(buf, _synth_flute_tone(freq["C4"], 1.50, attack=0.30, release=0.65, gain=0.13), 0.95)
+        _add_tone(buf, _synth_flute_tone(freq["D5"], 1.45, attack=0.30, release=0.65, gain=0.10), 1.00)
+    elif style == 4:
+        # 4: Minimal celesta (F4 -> E4 -> C4+G4+D5)
+        _add_tone(buf, _synth_celesta_tone(freq["F4"], 0.85, gain=0.18), 0.25)
+        _add_tone(buf, _synth_celesta_tone(freq["E4"], 0.95, gain=0.18), 0.62)
+        for note, g in [("C4", 0.16), ("G4", 0.15), ("D5", 0.14)]:
+            _add_tone(buf, _synth_celesta_tone(freq[note], 1.90, gain=g), 1.02)
+    else:
+        raise ValueError(f"Unsupported jingle style: {style}")
+
+    # Smooth tail fade-out over the last 0.35s so it transitions cleanly into the piece
+    fade_n = int(round(0.35 * SAMPLE_RATE))
+    if 0 < fade_n < n_total:
+        buf[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
+
+    buf = np.clip(buf, -0.9, 0.9)
+    pcm = (buf * 32767.0).astype(np.int16)
+    stereo = np.column_stack([pcm, pcm]).ravel()
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+        wf.writeframes(stereo.tobytes())
+
+
+def draw_brand_backdrop(img: Image.Image) -> ImageDraw.ImageDraw:
+    """Draw Ototoki's signature warm paper backdrop, soft oval, and staff lines."""
+    d = ImageDraw.Draw(img)
+    # Soft warm oval in center (matching youtube_banner_ototoki.png)
+    oval_w, oval_h = 1280, 660
+    ox0 = (W - oval_w) // 2
+    oy0 = (H - oval_h) // 2
+    d.ellipse([ox0, oy0, ox0 + oval_w, oy0 + oval_h], fill=SOFT_OVAL)
+
+    # Delicate 5-line staff across the full width
+    staff_center_y = H // 2
+    gap = 20
+    for i in range(-2, 3):
+        y = staff_center_y + i * gap
+        d.line([0, y, W, y], fill=STAFF_LINE, width=2)
+
+    # Subtle horizontal accent rules inside the oval
+    rule_w = 880
+    rx0 = (W - rule_w) // 2
+    d.line([rx0, H // 2 - 210, rx0 + rule_w, H // 2 - 210], fill=ACCENT_SOFT, width=2)
+    d.line([rx0, H // 2 + 210, rx0 + rule_w, H // 2 + 210], fill=ACCENT_SOFT, width=2)
+
+    # Small diamond/note ornaments on left & right of center
+    for dx in (-470, 470):
+        cx, cy = W // 2 + dx, H // 2
+        d.line([cx, cy - 22, cx, cy + 22], fill=ACCENT_SOFT, width=2)
+        d.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=ACCENT_SOFT)
+    return d
+
+
+def draw_centered_text(
+    d: ImageDraw.ImageDraw,
+    y: int,
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fill: tuple[int, int, int],
+) -> int:
+    bbox = d.textbbox((0, 0), text, font=font)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    x = (W - tw) // 2 - bbox[0]
+    d.text((x, y - bbox[1]), text, font=font, fill=fill)
+    return th
+
+
+def build_intro_card(title: str, subtitle: str, bpm: float) -> Image.Image:
+    """Build 1920x1080 Ototoki intro card featuring brand + piece title."""
+    img = Image.new("RGB", (W, H), BG_COLOR)
+    d = draw_brand_backdrop(img)
+
+    font_kicker = load_font(22, bold=True)
+    font_brand = load_font(34, bold=True)
+    font_title = load_font(74, bold=True)
+    font_sub = load_font(30, bold=False)
+    font_url = load_font(24, bold=False)
+
+    draw_centered_text(d, H // 2 - 178, "PRACTICAL MUSIC THEORY & ENSEMBLE LAB", font_kicker, ACCENT)
+    draw_centered_text(d, H // 2 - 134, "オ ト ト キ", font_brand, INK)
+
+    # Main piece title
+    draw_centered_text(d, H // 2 - 48, title, font_title, INK)
+    # Subtitle + tempo
+    sub_line = f"{subtitle}   |   ♩= {int(round(bpm))}"
+    draw_centered_text(d, H // 2 + 56, sub_line, font_sub, INK_MUTED)
+
+    draw_centered_text(d, H // 2 + 148, "oto-toki.com", font_url, ACCENT)
+    return img
+
+
+def build_outro_card() -> Image.Image:
+    """Build 1920x1080 Ototoki ending card (Option B: simple search/site guidance)."""
+    img = Image.new("RGB", (W, H), BG_COLOR)
+    d = draw_brand_backdrop(img)
+
+    font_kicker = load_font(24, bold=True)
+    font_headline = load_font(48, bold=True)
+    font_search = load_font(38, bold=True)
+    font_sub = load_font(26, bold=False)
+
+    draw_centered_text(d, H // 2 - 175, "オトトキ  |  音の仕組みを解き学ぶ、実践音楽理論ラボ", font_kicker, ACCENT)
+    draw_centered_text(d, H // 2 - 102, "楽譜のダウンロード・パート別音源はこちら", font_headline, INK)
+
+    # Search pill box: [ 🔍 検索：オトトキ   |   oto-toki.com ]
+    pill_w, pill_h = 780, 86
+    px0 = (W - pill_w) // 2
+    py0 = H // 2 - 2
+    d.rounded_rectangle(
+        [px0, py0, px0 + pill_w, py0 + pill_h],
+        radius=pill_h // 2,
+        fill=CARD_BG,
+        outline=ACCENT,
+        width=3,
+    )
+
+    # Magnifying glass icon inside pill
+    gx, gy = px0 + 48, py0 + pill_h // 2 - 3
+    d.ellipse([gx - 13, gy - 13, gx + 13, gy + 13], outline=ACCENT, width=4)
+    d.line([gx + 9, gy + 9, gx + 20, gy + 20], fill=ACCENT, width=4)
+
+    pill_text = "検索：オトトキ  （oto-toki.com）"
+    bbox = d.textbbox((0, 0), pill_text, font=font_search)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    tx = px0 + 92 + ((pill_w - 110) - tw) // 2 - bbox[0]
+    ty = py0 + (pill_h - th) // 2 - bbox[1]
+    d.text((tx, ty), pill_text, font=font_search, fill=INK)
+
+    draw_centered_text(
+        d,
+        H // 2 + 136,
+        "パート別ミュート・テンポ調整プレイヤーで練習できます",
+        font_sub,
+        INK_MUTED,
+    )
+    return img
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -350,6 +593,8 @@ def main() -> None:
     parser.add_argument("--fps", type=int, default=FPS)
     parser.add_argument("--audio", default="mix.mp3", help="Audio file inside audio/<slug>/")
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--no-intro-outro", action="store_true", help="Skip 3s brand intro and outro cards")
+    parser.add_argument("--jingle", type=int, default=3, choices=[1, 2, 3, 4], help="Intro jingle style (1-4)")
     args = parser.parse_args()
 
     slug = args.slug
@@ -429,28 +674,70 @@ def main() -> None:
     font_meta = load_font(26, bold=True)
     font_foot = load_font(20, bold=False)
 
-    total_frames = int(round(total_audio_sec * args.fps))
+    total_main_frames = int(round(total_audio_sec * args.fps))
+    with_cards = not args.no_intro_outro
+    intro_frames = int(round(INTRO_SEC * args.fps)) if with_cards else 0
+    outro_frames = int(round(OUTRO_SEC * args.fps)) if with_cards else 0
+    total_frames = intro_frames + total_main_frames + outro_frames
+
     ff = imageio_ffmpeg.get_ffmpeg_exe()
-    cmd = [
-        ff,
-        "-y",
-        "-f", "rawvideo",
-        "-vcodec", "rawvideo",
-        "-pix_fmt", "rgb24",
-        "-s", f"{W}x{H}",
-        "-r", str(args.fps),
-        "-i", "-",
-        "-i", str(audio_path),
-        "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-crf", "20",
-        "-pix_fmt", "yuv420p",
-        "-c:a", "aac",
-        "-b:a", "192k",
-        "-shortest",
-        str(out_path),
-    ]
-    print(f"Encoding {total_frames} frames ({args.fps} fps) -> {out_path} ...")
+    tmp_dir_obj = tempfile.TemporaryDirectory()
+    tmp_dir = Path(tmp_dir_obj.name)
+
+    if with_cards:
+        intro_wav = tmp_dir / "intro_jingle.wav"
+        synth_intro_jingle_wav(intro_wav, duration_sec=INTRO_SEC, style=args.jingle)
+        cmd = [
+            ff,
+            "-y",
+            "-f", "rawvideo",
+            "-vcodec", "rawvideo",
+            "-pix_fmt", "rgb24",
+            "-s", f"{W}x{H}",
+            "-r", str(args.fps),
+            "-i", "-",
+            "-i", str(intro_wav),
+            "-i", str(audio_path),
+            "-f", "lavfi", "-t", f"{OUTRO_SEC:.3f}", "-i", f"anullsrc=r={SAMPLE_RATE}:cl=stereo",
+            "-filter_complex",
+            (
+                f"[1:a]aresample={SAMPLE_RATE},aformat=sample_fmts=fltp:channel_layouts=stereo[a0];"
+                f"[2:a]aresample={SAMPLE_RATE},aformat=sample_fmts=fltp:channel_layouts=stereo[a1];"
+                f"[3:a]aformat=sample_fmts=fltp:channel_layouts=stereo[a2];"
+                "[a0][a1][a2]concat=n=3:v=0:a=1[aout]"
+            ),
+            "-map", "0:v",
+            "-map", "[aout]",
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-crf", "20",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac",
+            "-b:a", "192k",
+            "-shortest",
+            str(out_path),
+        ]
+    else:
+        cmd = [
+            ff,
+            "-y",
+            "-f", "rawvideo",
+            "-vcodec", "rawvideo",
+            "-pix_fmt", "rgb24",
+            "-s", f"{W}x{H}",
+            "-r", str(args.fps),
+            "-i", "-",
+            "-i", str(audio_path),
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-crf", "20",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac",
+            "-b:a", "192k",
+            "-shortest",
+            str(out_path),
+        ]
+    print(f"Encoding {total_frames} frames ({args.fps} fps, intro/outro={'ON' if with_cards else 'OFF'}) -> {out_path} ...")
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
 
@@ -480,7 +767,7 @@ def main() -> None:
         md.line([0, HEADER_H, W, HEADER_H], fill=LINE_COLOR, width=2)
         md.text((48, 18), title, font=font_title, fill=INK)
         md.text((48, 66), args.subtitle, font=font_sub, fill=INK_MUTED)
-        meta_txt = f"M. {mb.measure_num:02d} / {len(measures)}   |   ♩= {int(round(bpm))}"
+        meta_txt = f"{mb.measure_num} / {len(measures)}小節   |   ♩= {int(round(bpm))}"
         bbox = md.textbbox((0, 0), meta_txt, font=font_meta)
         md.text((W - 48 - (bbox[2] - bbox[0]), 36), meta_txt, font=font_meta, fill=ACCENT)
 
@@ -500,8 +787,8 @@ def main() -> None:
     bar_y = H - FOOTER_H // 2
     total_time_str = fmt_time(total_audio_sec)
 
-    for fi in range(total_frames):
-        t = fi / args.fps
+    def render_main_frame(fi_main: int) -> Image.Image:
+        t = fi_main / args.fps
         mb = find_measure(t)
         m_img, sx0, sx1, sy0, sy1 = frame_cache_by_measure[mb.measure_num]
         frame = m_img.copy()
@@ -515,14 +802,51 @@ def main() -> None:
         fill_x = bar_x0 + (bar_x1 - bar_x0) * overall_prog
         d.rounded_rectangle([bar_x0, bar_y - 4, max(bar_x0 + 6, fill_x), bar_y + 4], radius=4, fill=ACCENT)
         d.text((bar_x1 + 24, bar_y - 12), f"{fmt_time(t)} / {total_time_str}", font=font_foot, fill=INK)
+        return frame
 
+    if with_cards:
+        blank_bg = Image.new("RGB", (W, H), BG_COLOR)
+        intro_card = build_intro_card(title, args.subtitle, bpm)
+        outro_card = build_outro_card()
+        first_main = render_main_frame(0)
+        last_main = render_main_frame(max(0, total_main_frames - 1))
+
+        fade_in_f = max(1, int(round(0.4 * args.fps)))
+        xfade_f = max(1, int(round(0.5 * args.fps)))
+        fade_out_f = max(1, int(round(0.4 * args.fps)))
+
+        for i in range(intro_frames):
+            if i < fade_in_f:
+                frame = Image.blend(blank_bg, intro_card, i / fade_in_f)
+            elif i >= intro_frames - xfade_f:
+                alpha = (i - (intro_frames - xfade_f)) / xfade_f
+                frame = Image.blend(intro_card, first_main, alpha)
+            else:
+                frame = intro_card
+            proc.stdin.write(frame.tobytes())
+
+    for fi in range(total_main_frames):
+        frame = render_main_frame(fi)
         proc.stdin.write(frame.tobytes())
 
         if fi % (args.fps * 20) == 0:
-            print(f"  progress: {fi}/{total_frames} frames ({overall_prog * 100:.0f}%)")
+            overall_prog = min(1.0, max(0.0, (fi / args.fps) / total_audio_sec))
+            print(f"  progress: {fi}/{total_main_frames} frames ({overall_prog * 100:.0f}%)")
+
+    if with_cards:
+        for i in range(outro_frames):
+            if i < xfade_f:
+                frame = Image.blend(last_main, outro_card, i / xfade_f)
+            elif i >= outro_frames - fade_out_f:
+                alpha = (i - (outro_frames - fade_out_f)) / fade_out_f
+                frame = Image.blend(outro_card, blank_bg, alpha)
+            else:
+                frame = outro_card
+            proc.stdin.write(frame.tobytes())
 
     proc.stdin.close()
     ret = proc.wait()
+    tmp_dir_obj.cleanup()
     if ret != 0:
         raise RuntimeError(f"ffmpeg exited with code {ret}")
     size_mb = out_path.stat().st_size / (1024 * 1024)
