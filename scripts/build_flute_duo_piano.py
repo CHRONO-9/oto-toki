@@ -5,11 +5,13 @@
   - 101_amazing_grace_flute_duo_piano (アメイジング・グレイス: Bb -> C, 40 bars, 3/4, bpm=80)
 
 遵守ルール (AGENTS.md セクション6):
-  1. 主旋律は scores/leadsheets/*.musicxml から直接読み込み、音高・リズム・タイ・アウフタクトを忠実再現
-  2. 主旋律の最上声配置と音響マスキング回避:
-     - ピアノ右手はフルート歌唱中 C3〜G4（最大 B4 以下）に抑え、旋律帯域を絶対に塞がない
-     - 故郷 [C]前半 (m.25-32) は Fl.2 が最上声で主旋律を歌い、Fl.1 はフレーズ末尾の合いの手のみ
-  3. 6/4 転回・声部交差・不要な不協和衝突なし、デッドスペースなし
+  1. <score-instrument><instrument-sound>wind.flutes.flute</instrument-sound> を P1/P2 に明示し、
+     MuseScore 4 で確実にフルート音色（P3 は keyboard.piano）として発音させる
+  2. 主旋律は scores/leadsheets/*.musicxml から直接読み込み、音高・リズム・タイ・アウフタクトを忠実再現
+  3. 自然なピアニスト書法:
+     - 機械的な全小節6連8分音符を避け、和音・呼吸（2分/4分音符）・必要な箇所のアルペジオ・内声の動きを織り交ぜる
+     - 各小節の和声変化に合わせたサステインペダル (<pedal>) とフレージングスラーを付与
+     - ピアノ右手はフルート歌唱中 C3〜G4（最大 B4 以下）に抑え、主旋律を絶対にマスクしない
 """
 
 from __future__ import annotations
@@ -99,7 +101,6 @@ def b(*items) -> list[tuple[int, int, bool, bool]]:
 
 
 def pb(*items) -> list[tuple[list[int], int]]:
-    """Piano staff bar helper: ('G3', 24) or (('B3','D4'), 24) or ('R', 72)."""
     res = []
     for p, d in items:
         if p == "R":
@@ -144,8 +145,15 @@ def emit_flute_note(midi: int, dur: int, use_flat: bool, tie_start: bool = False
 
 
 def emit_piano_staff(events: list[tuple[list[int], int]], use_flat: bool, staff: int, voice: int,
-                     dyn: str | None = None) -> str:
+                     dyn: str | None = None, pedal_bar: bool = True) -> str:
     out = []
+    if staff == 2 and pedal_bar:
+        out.append('      <direction placement="below"><direction-type><pedal type="start" line="yes"/></direction-type><staff>2</staff></direction>\n')
+    # Add gentle slur across multi-note bars in RH for legato phrasing
+    non_rest = [i for i, (m, _) in enumerate(events) if m]
+    slur_start_idx = non_rest[0] if (staff == 1 and len(non_rest) >= 3) else -1
+    slur_stop_idx = non_rest[-1] if (staff == 1 and len(non_rest) >= 3) else -1
+
     for idx, (midis, dur) in enumerate(events):
         typ, dot = TYPE_MAP[dur]
         if idx == 0 and dyn and staff == 1:
@@ -173,7 +181,16 @@ def emit_piano_staff(events: list[tuple[list[int], int]], use_flat: bool, staff:
                 if dot:
                     out.append("        <dot/>\n")
                 out.append(f"        <staff>{staff}</staff>\n")
+                if ci == 0 and (idx == slur_start_idx or idx == slur_stop_idx):
+                    out.append("        <notations>\n")
+                    if idx == slur_start_idx:
+                        out.append('          <slur type="start" number="1"/>\n')
+                    if idx == slur_stop_idx:
+                        out.append('          <slur type="stop" number="1"/>\n')
+                    out.append("        </notations>\n")
                 out.append("      </note>\n")
+    if staff == 2 and pedal_bar:
+        out.append('      <direction placement="below"><direction-type><pedal type="stop" line="yes"/></direction-type><staff>2</staff></direction>\n')
     return "".join(out)
 
 
@@ -192,7 +209,6 @@ def write_duo_piano(
     n_bars = len(fl1)
     assert len(fl2) == n_bars and len(pn_rh) == n_bars and len(pn_lh) == n_bars
 
-    # Validate exact bar duration = 72 and comfortable beginner ranges
     for idx in range(n_bars):
         for pname, bars, lo, hi in [
             ("Fl1", fl1, 62, 93),
@@ -227,16 +243,20 @@ def write_duo_piano(
         '<top-margin>78</top-margin><bottom-margin>78</bottom-margin></page-margins></page-layout>\n',
         '  </defaults>\n',
         '  <part-list>\n',
+        '    <part-group type="start" number="1"><group-symbol>bracket</group-symbol><group-barline>yes</group-barline></part-group>\n',
         '    <score-part id="P1"><part-name>Flute 1</part-name><part-abbreviation>Fl.1</part-abbreviation>'
-        '<midi-instrument id="P1-I1"><midi-program>74</midi-program><volume>80</volume></midi-instrument></score-part>\n',
+        '<score-instrument id="P1-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument>'
+        '<midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>74</midi-program><volume>96</volume><pan>-20</pan></midi-instrument></score-part>\n',
         '    <score-part id="P2"><part-name>Flute 2</part-name><part-abbreviation>Fl.2</part-abbreviation>'
-        '<midi-instrument id="P2-I1"><midi-program>74</midi-program><volume>80</volume></midi-instrument></score-part>\n',
+        '<score-instrument id="P2-I1"><instrument-name>Flute</instrument-name><instrument-sound>wind.flutes.flute</instrument-sound></score-instrument>'
+        '<midi-instrument id="P2-I1"><midi-channel>2</midi-channel><midi-program>74</midi-program><volume>92</volume><pan>20</pan></midi-instrument></score-part>\n',
+        '    <part-group type="stop" number="1"/>\n',
         '    <score-part id="P3"><part-name>Piano</part-name><part-abbreviation>Pno.</part-abbreviation>'
-        '<midi-instrument id="P3-I1"><midi-program>1</midi-program><volume>72</volume></midi-instrument></score-part>\n',
+        '<score-instrument id="P3-I1"><instrument-name>Piano</instrument-name><instrument-sound>keyboard.piano</instrument-sound></score-instrument>'
+        '<midi-instrument id="P3-I1"><midi-channel>3</midi-channel><midi-program>1</midi-program><volume>70</volume><pan>0</pan></midi-instrument></score-part>\n',
         '  </part-list>\n',
     ]
 
-    # Flute parts P1 & P2
     for pid, bars in [("P1", fl1), ("P2", fl2)]:
         xml.append(f'  <part id="{pid}">\n')
         cur_fifths, cur_flat = key_by_bar[1]
@@ -265,7 +285,6 @@ def write_duo_piano(
             xml.append('    </measure>\n')
         xml.append('  </part>\n')
 
-    # Piano grand staff P3
     xml.append('  <part id="P3">\n')
     cur_fifths, cur_flat = key_by_bar[1]
     for idx in range(n_bars):
@@ -285,9 +304,9 @@ def write_duo_piano(
                 xml.append('        <clef number="2"><sign>F</sign><line>4</line></clef>\n')
             xml.append('      </attributes>\n')
         dyn = dyn_by_bar.get(("P3", mnum))
-        xml.append(emit_piano_staff(pn_rh[idx], cur_flat, staff=1, voice=1, dyn=dyn))
+        xml.append(emit_piano_staff(pn_rh[idx], cur_flat, staff=1, voice=1, dyn=dyn, pedal_bar=False))
         xml.append(f'      <backup><duration>{BAR_DIV}</duration></backup>\n')
-        xml.append(emit_piano_staff(pn_lh[idx], cur_flat, staff=2, voice=2))
+        xml.append(emit_piano_staff(pn_lh[idx], cur_flat, staff=2, voice=2, pedal_bar=True))
         xml.append('    </measure>\n')
     xml.append('  </part>\n')
     xml.append('</score-partwise>\n')
@@ -301,90 +320,88 @@ def write_duo_piano(
 
 
 # ==============================================================================
-# 1. 故郷 (018_furusato_flute_duo_piano)
+# 1. 故郷 (018_furusato_flute_duo_piano) — 自然なワルツ伴奏＋ペダル＆呼吸
 # ==============================================================================
 def build_furusato_duo_piano():
-    ls_G = read_leadsheet_bars("018_furusato.musicxml")  # 16 bars in G (D4-E5)
-    mel_G_hi = transpose_ls_bars(ls_G, 12)              # D5-E6
-    mel_C_mid = transpose_ls_bars(ls_G, 5)              # G4-A5
+    ls_G = read_leadsheet_bars("018_furusato.musicxml")
+    mel_G_hi = transpose_ls_bars(ls_G, 12)
+    mel_C_mid = transpose_ls_bars(ls_G, 5)
 
-    # Fl.2 harmony & fill under Fl.1 in G (m.5-20)
     harm_G = [
-        b(("R", 24), ("B4", 24), ("B4", 24)),                         # m.5
-        b(("A4", 24), ("C5", 36), ("B4", 12)),                        # m.6
-        b(("D5", 24), ("D5", 24), ("B4", 24)),                        # m.7
-        b(("F#5", 24), ("D5", 24), ("D5", 12), ("E5", 12)),           # m.8 fill
-        b(("D5", 24), ("C5", 24), ("D5", 24)),                        # m.9
-        b(("B4", 24), ("B4", 36), ("C5", 12)),                        # m.10
-        b(("A4", 24), ("A4", 24), ("A4", 24)),                        # m.11
-        b(("B4", 24), ("G4", 24), ("B4", 12), ("D5", 12)),            # m.12 fill
-        b(("D5", 24), ("D5", 12), ("C5", 12), ("D5", 24)),            # m.13
-        b(("B4", 24), ("G4", 12), ("A4", 12), ("B4", 24)),            # m.14
-        b(("G4", 24), ("C5", 12), ("B4", 12), ("C5", 24)),            # m.15
-        b(("C5", 12), ("E5", 12), ("D5", 12), ("C5", 12), ("B4", 24)),# m.16 counter-line
-        b(("D5", 24), ("D5", 24), ("D5", 24)),                        # m.17
-        b(("B4", 24), ("B4", 36), ("C5", 12)),                        # m.18
-        b(("A4", 24), ("C5", 24), ("D5", 24)),                        # m.19
-        b(("C5", 24), ("B4", 24), ("B4", 12), ("D5", 12)),            # m.20 fill
+        b(("R", 24), ("B4", 24), ("B4", 24)),
+        b(("A4", 24), ("C5", 36), ("B4", 12)),
+        b(("D5", 24), ("D5", 24), ("B4", 24)),
+        b(("F#5", 24), ("D5", 24), ("D5", 12), ("E5", 12)),
+        b(("D5", 24), ("C5", 24), ("D5", 24)),
+        b(("B4", 24), ("B4", 36), ("C5", 12)),
+        b(("A4", 24), ("A4", 24), ("A4", 24)),
+        b(("B4", 24), ("G4", 24), ("B4", 12), ("D5", 12)),
+        b(("D5", 24), ("D5", 12), ("C5", 12), ("D5", 24)),
+        b(("B4", 24), ("G4", 12), ("A4", 12), ("B4", 24)),
+        b(("G4", 24), ("C5", 12), ("B4", 12), ("C5", 24)),
+        b(("C5", 12), ("E5", 12), ("D5", 12), ("C5", 12), ("B4", 24)),
+        b(("D5", 24), ("D5", 24), ("D5", 24)),
+        b(("B4", 24), ("B4", 36), ("C5", 12)),
+        b(("A4", 24), ("C5", 24), ("D5", 24)),
+        b(("C5", 24), ("B4", 24), ("B4", 12), ("D5", 12)),
     ]
 
-    # Piano accompaniment for 16-bar Verse in G (RH strictly <= G4/A4 to keep flutes clear)
+    # Natural pianist accompaniment in G: breathing waltz chords + gentle 8th-note fills at long tones
     pn_rh_G = [
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.5 G
-        pb(("A3", 12), ("C4", 12), ("E4", 12), ("C4", 12), ("A3", 12), ("C4", 12)),  # m.6 Am7
-        pb(("A3", 12), ("D4", 12), ("F#4", 12), ("D4", 12), ("B3", 12), ("D4", 12)), # m.7 D7->G
-        pb(("A3", 12), ("D4", 12), ("F#4", 12), ("D4", 12), ("E4", 12), ("F#4", 12)),# m.8 D7 fill
-        pb(("A3", 12), ("C4", 12), ("F#4", 12), ("D4", 12), ("C4", 12), ("D4", 12)), # m.9 D7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.10 G
-        pb(("A3", 12), ("C4", 12), ("F#4", 12), ("D4", 12), ("C4", 12), ("D4", 12)), # m.11 D7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.12 G
-        pb(("A3", 12), ("C4", 12), ("F#4", 12), ("D4", 12), ("C4", 12), ("D4", 12)), # m.13 D7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.14 G
-        pb(("B3", 12), ("E4", 12), ("G4", 12), ("C4", 12), ("E4", 12), ("G4", 12)),  # m.15 Em->C
-        pb(("A3", 12), ("D4", 12), ("F#4", 12), ("D4", 12), ("B3", 12), ("D4", 12)), # m.16 D7->G
-        pb(("A3", 12), ("C4", 12), ("F#4", 12), ("D4", 12), ("C4", 12), ("D4", 12)), # m.17 D7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.18 G
-        pb(("A3", 12), ("C4", 12), ("F#4", 12), ("D4", 12), ("C4", 12), ("D4", 12)), # m.19 D7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("F#4", 12), ("D4", 24)),             # m.20 G->Bridge
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),                                 # m.5 G (gentle waltz)
+        pb((("A3", "C4"), 24), ("E4", 24), ("C4", 12), ("D4", 12)),                    # m.6 Am7
+        pb((("A3", "D4"), 24), ("F#4", 24), ("D4", 24)),                                # m.7 D7->G
+        pb((("B3", "D4"), 24), ("G4", 12), ("F#4", 12), ("D4", 12), ("E4", 12)),       # m.8 breath & answer
+        pb((("A3", "C4"), 24), ("F#4", 24), ("D4", 24)),                                # m.9 D7
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),                                 # m.10 G
+        pb((("A3", "C4"), 24), ("F#4", 24), ("C4", 12), ("D4", 12)),                   # m.11 D7
+        pb((("B3", "D4"), 24), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),        # m.12 G fill
+        pb((("A3", "C4"), 24), ("F#4", 24), ("D4", 24)),                                # m.13 D7
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),                                 # m.14 G
+        pb((("B3", "E4"), 24), ("G4", 24), (("C4", "E4"), 24)),                        # m.15 Em -> C
+        pb((("A3", "D4"), 24), ("F#4", 24), (("B3", "D4"), 24)),                       # m.16 D7 -> G
+        pb((("A3", "C4"), 24), ("F#4", 24), ("D4", 24)),                                # m.17 D7
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),                                 # m.18 G
+        pb((("A3", "C4"), 24), ("F#4", 24), ("D4", 24)),                                # m.19 D7
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),                                 # m.20 G
     ]
     pn_lh_G = [
-        pb(("G2", 24), ("D3", 24), ("G3", 24)),  # m.5 G
-        pb(("A2", 24), ("E3", 24), ("C3", 24)),  # m.6 Am7
-        pb(("D3", 24), ("A2", 24), ("B2", 24)),  # m.7 D7->G/B
-        pb(("D3", 24), ("A2", 24), ("D2", 24)),  # m.8 D7
-        pb(("D3", 24), ("A2", 24), ("C3", 24)),  # m.9 D7
-        pb(("G2", 24), ("B2", 24), ("D3", 24)),  # m.10 G
-        pb(("D3", 24), ("A2", 24), ("F#2", 24)), # m.11 D7/F#
-        pb(("G2", 24), ("D3", 24), ("B2", 24)),  # m.12 G
-        pb(("D3", 24), ("A2", 24), ("D3", 24)),  # m.13 D7
-        pb(("G2", 24), ("B2", 24), ("D3", 24)),  # m.14 G
-        pb(("E2", 24), ("B2", 24), ("C3", 24)),  # m.15 Em->C
-        pb(("D3", 24), ("A2", 24), ("G2", 24)),  # m.16 D7->G
-        pb(("D3", 24), ("A2", 24), ("C3", 24)),  # m.17 D7
-        pb(("G2", 24), ("B2", 24), ("D3", 24)),  # m.18 G
-        pb(("D3", 24), ("F#2", 24), ("A2", 24)), # m.19 D7
-        pb(("G2", 24), ("D3", 24), ("G2", 24)),  # m.20 G
+        pb(("G2", 48), ("D3", 24)),
+        pb(("A2", 48), ("E3", 24)),
+        pb(("D3", 48), ("B2", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("D3", 48), ("C3", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("D3", 48), ("F#2", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("D3", 48), ("A2", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("E2", 48), ("C3", 24)),
+        pb(("D3", 48), ("G2", 24)),
+        pb(("D3", 48), ("C3", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("D3", 48), ("A2", 24)),
+        pb(("G2", 72)),
     ]
 
     fl1, fl2, pn_rh, pn_lh = [], [], [], []
 
-    # Intro (m.1-4, G): Piano solo motif m.1-2, Fl.1/2 enter in 3rds at m.3-4
+    # Intro (m.1-4, G): Expressive singing piano intro
     fl1 += [b(("R", 72)), b(("R", 72)), b(("B5", 24), ("A5", 24), ("G5", 24)), b(("F#5", 48), ("D5", 24))]
     fl2 += [b(("R", 72)), b(("R", 72)), b(("G5", 24), ("F#5", 24), ("E5", 24)), b(("D5", 48), ("B4", 24))]
     pn_rh += [
-        pb(("D4", 12), ("G4", 12), ("B4", 24), ("A4", 24)),
+        pb(("D4", 12), ("G4", 12), ("B4", 36), ("A4", 12)),
         pb(("G4", 24), ("E4", 24), ("G4", 24)),
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),
-        pb(("A3", 12), ("D4", 12), ("F#4", 12), ("D4", 12), ("G4", 24)),
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),
+        pb((("A3", "D4"), 24), ("F#4", 24), ("G4", 24)),
     ]
     pn_lh += [
-        pb(("G2", 24), ("D3", 24), ("B3", 24)),
-        pb(("C3", 24), ("G3", 24), ("E3", 24)),
-        pb(("G2", 24), ("D3", 24), ("E3", 24)),
-        pb(("D3", 24), ("A2", 24), ("G2", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("C3", 48), ("G3", 24)),
+        pb(("G2", 48), ("E3", 24)),
+        pb(("D3", 48), ("G2", 24)),
     ]
 
-    # [A] Verse 1 (m.5-20, G)
     fl1 += mel_G_hi
     fl2 += harm_G
     pn_rh += pn_rh_G
@@ -394,34 +411,25 @@ def build_furusato_duo_piano():
     fl1 += [b(("B5", 24), ("A5", 24), ("G5", 24)), b(("F5", 24), ("E5", 24), ("D5", 24)), b(("G5", 48), ("F5", 24)), b(("D5", 48), ("R", 24))]
     fl2 += [b(("G5", 48), ("E5", 24)), b(("A5", 24), ("G5", 24), ("F5", 24)), b(("D5", 24), ("E5", 24), ("D5", 24)), b(("B4", 48), ("G4", 24))]
     pn_rh += [
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),
-        pb(("C4", 12), ("E4", 12), ("A4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),
-        pb(("D4", 12), ("F4", 12), ("A4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),
-        pb(("B3", 12), ("D4", 12), ("F4", 12), ("D4", 12), ("G3", 24)),
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),
+        pb((("C4", "E4"), 24), ("A4", 24), ("E4", 24)),
+        pb((("D4", "F4"), 24), ("A4", 24), ("F4", 24)),
+        pb((("B3", "D4"), 24), ("F4", 24), ("D4", 24)),
     ]
     pn_lh += [
-        pb(("G2", 24), ("D3", 24), ("B2", 24)),
-        pb(("A2", 24), ("E3", 24), ("G3", 24)),
-        pb(("D3", 24), ("A3", 24), ("C3", 24)),
-        pb(("G2", 24), ("D3", 24), ("F3", 24)),
+        pb(("G2", 48), ("B2", 24)),
+        pb(("A2", 48), ("G3", 24)),
+        pb(("D3", 48), ("C3", 24)),
+        pb(("G2", 48), ("F3", 24)),
     ]
 
     # [C] Verse 2 (m.25-40, C major)
-    # m.25-32: Fl.2 sings lead sheet melody on TOP (B4-A5); Fl.1 breathes & plays phrase-end fills at m.28 & m.32
-    # Piano RH strictly <= G4 so Fl.2 projects cleanly!
     fl1 += [
-        b(("R", 72)),
-        b(("R", 72)),
-        b(("R", 48), ("G5", 24)),
-        b(("A5", 24), ("G5", 12), ("A5", 12), ("B5", 24)),
-        b(("R", 72)),
-        b(("R", 72)),
-        b(("R", 48), ("G5", 24)),
-        b(("R", 24), ("E5", 24), ("G5", 24)),
+        b(("R", 72)), b(("R", 72)), b(("R", 48), ("G5", 24)), b(("A5", 24), ("G5", 12), ("A5", 12), ("B5", 24)),
+        b(("R", 72)), b(("R", 72)), b(("R", 48), ("G5", 24)), b(("R", 24), ("E5", 24), ("G5", 24)),
     ]
     fl2 += mel_C_mid[:8]
 
-    # m.33-40: Fl.1 takes lead sheet melody on TOP (G4-G5), Fl.2 harmonizes 3rd/6th below
     harm_C_low = []
     for bar in harm_G[8:16]:
         harm_C_low.append([(m - 7 + 12 if (m >= 0 and m - 7 < 64) else (m - 7 if m >= 0 else -1), d, ts, tp) for m, d, ts, tp in bar])
@@ -429,59 +437,58 @@ def build_furusato_duo_piano():
     fl1 += mel_C_mid[8:16]
     fl2 += harm_C_low
 
-    # Piano C major accompaniment (transpose G->C down a 5th = -7 semitones, keep RH <= G4)
     pn_rh_C = [
-        pb(("C4", 12), ("E4", 12), ("G4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),  # m.25 C
-        pb(("D4", 12), ("F4", 12), ("G4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.26 Dm7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("C4", 12), ("E4", 12)),  # m.27 G7->C
-        pb(("B3", 12), ("D4", 12), ("F4", 12), ("G4", 12), ("F4", 12), ("D4", 12)),  # m.28 G7 fill
-        pb(("B3", 12), ("D4", 12), ("F4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.29 G7
-        pb(("C4", 12), ("E4", 12), ("G4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),  # m.30 C
-        pb(("B3", 12), ("D4", 12), ("F4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.31 G7
-        pb(("C4", 12), ("E4", 12), ("G4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),  # m.32 C
-        pb(("B3", 12), ("D4", 12), ("F4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.33 G7
-        pb(("C4", 12), ("E4", 12), ("G4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),  # m.34 C
-        pb(("C4", 12), ("E4", 12), ("A4", 12), ("D4", 12), ("F4", 12), ("A4", 12)),  # m.35 Am->Dm7
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("E4", 12), ("G4", 12), ("E4", 12)),  # m.36 G7->C
-        pb(("B3", 12), ("D4", 12), ("F4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.37 G7
-        pb(("C4", 12), ("E4", 12), ("G4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),  # m.38 C
-        pb(("D4", 12), ("F4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),  # m.39 Dm7->G7
-        pb(("C4", 12), ("E4", 12), ("G4", 12), ("E4", 12), ("C4", 24)),              # m.40 C
+        pb((("C4", "E4"), 24), ("G4", 24), ("E4", 24)),                                 # m.25 C (<=G4)
+        pb((("D4", "F4"), 24), ("G4", 24), ("F4", 12), ("E4", 12)),                    # m.26 Dm7
+        pb((("B3", "D4"), 24), ("G4", 24), ("E4", 24)),                                 # m.27 G7->C
+        pb((("B3", "D4"), 24), ("F4", 12), ("G4", 12), ("F4", 12), ("D4", 12)),        # m.28 G7 breath
+        pb((("B3", "D4"), 24), ("F4", 24), ("D4", 24)),                                 # m.29 G7
+        pb((("C4", "E4"), 24), ("G4", 24), ("E4", 24)),                                 # m.30 C
+        pb((("B3", "D4"), 24), ("F4", 24), ("D4", 24)),                                 # m.31 G7
+        pb((("C4", "E4"), 24), ("G4", 12), ("E4", 12), ("C4", 12), ("E4", 12)),        # m.32 C fill
+        pb((("B3", "D4"), 24), ("F4", 24), ("D4", 24)),                                 # m.33 G7
+        pb((("C4", "E4"), 24), ("G4", 24), ("E4", 24)),                                 # m.34 C
+        pb((("C4", "E4"), 24), ("A4", 24), (("D4", "F4"), 24)),                        # m.35 Am->Dm7
+        pb((("B3", "D4"), 24), ("G4", 24), (("C4", "E4"), 24)),                        # m.36 G7->C
+        pb((("B3", "D4"), 24), ("F4", 24), ("D4", 24)),                                 # m.37 G7
+        pb((("C4", "E4"), 24), ("G4", 24), ("E4", 24)),                                 # m.38 C
+        pb((("D4", "F4"), 24), ("G4", 24), ("D4", 24)),                                 # m.39 Dm7->G7
+        pb((("C4", "E4"), 24), ("G4", 24), ("E4", 24)),                                 # m.40 C
     ]
     pn_lh_C = [
-        pb(("C3", 24), ("G3", 24), ("E3", 24)),  # m.25 C
-        pb(("D3", 24), ("A3", 24), ("F3", 24)),  # m.26 Dm7
-        pb(("G2", 24), ("D3", 24), ("E3", 24)),  # m.27 G7->C/E
-        pb(("G2", 24), ("D3", 24), ("G3", 24)),  # m.28 G7
-        pb(("G2", 24), ("D3", 24), ("F3", 24)),  # m.29 G7
-        pb(("C3", 24), ("E3", 24), ("G3", 24)),  # m.30 C
-        pb(("G2", 24), ("D3", 24), ("B2", 24)),  # m.31 G7/B
-        pb(("C3", 24), ("G3", 24), ("E3", 24)),  # m.32 C
-        pb(("G2", 24), ("D3", 24), ("F3", 24)),  # m.33 G7
-        pb(("C3", 24), ("E3", 24), ("G3", 24)),  # m.34 C
-        pb(("A2", 24), ("E3", 24), ("D3", 24)),  # m.35 Am->Dm7
-        pb(("G2", 24), ("D3", 24), ("C3", 24)),  # m.36 G7->C
-        pb(("G2", 24), ("D3", 24), ("F3", 24)),  # m.37 G7
-        pb(("C3", 24), ("E3", 24), ("G3", 24)),  # m.38 C
-        pb(("D3", 24), ("A3", 24), ("G2", 24)),  # m.39 Dm7->G7
-        pb(("C3", 24), ("G2", 24), ("C3", 24)),  # m.40 C
+        pb(("C3", 48), ("G3", 24)),
+        pb(("D3", 48), ("A3", 24)),
+        pb(("G2", 48), ("E3", 24)),
+        pb(("G2", 48), ("D3", 24)),
+        pb(("G2", 48), ("F3", 24)),
+        pb(("C3", 48), ("G3", 24)),
+        pb(("G2", 48), ("B2", 24)),
+        pb(("C3", 48), ("G3", 24)),
+        pb(("G2", 48), ("F3", 24)),
+        pb(("C3", 48), ("G3", 24)),
+        pb(("A2", 48), ("D3", 24)),
+        pb(("G2", 48), ("C3", 24)),
+        pb(("G2", 48), ("F3", 24)),
+        pb(("C3", 48), ("G3", 24)),
+        pb(("D3", 48), ("G2", 24)),
+        pb(("C3", 72)),
     ]
     pn_rh += pn_rh_C
     pn_lh += pn_lh_C
 
-    # [D] Coda (m.41-44, G major): flowing call-and-response + piano arpeggio epilogue
+    # [D] Coda (m.41-44, G major): Warm ritardando-style arpeggio epilogue
     fl1 += [b(("B5", 24), ("A5", 24), ("G5", 24)), b(("E5", 24), ("F#5", 24), ("A5", 24)), b(("G5", 72)), b(("G5", 72))]
     fl2 += [b(("G5", 48), ("D5", 24)), b(("C5", 48), ("D5", 24)), b(("D5", 24), ("B4", 24), ("D5", 24)), b(("D5", 72))]
     pn_rh += [
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("D4", 12), ("B3", 12), ("D4", 12)),
-        pb(("C4", 12), ("E4", 12), ("A4", 12), ("D4", 12), ("F#4", 12), ("A4", 12)),
-        pb(("B3", 12), ("D4", 12), ("G4", 12), ("B4", 12), ("D5", 12), ("B4", 12)),
+        pb((("B3", "D4"), 24), ("G4", 24), ("D4", 24)),
+        pb((("C4", "E4"), 24), ("A4", 24), ("F#4", 24)),
+        pb(("B3", 12), ("D4", 12), ("G4", 12), ("B4", 12), ("D5", 24)),
         pb((("B3", "D4", "G4"), 72)),
     ]
     pn_lh += [
-        pb(("G2", 24), ("D3", 24), ("B2", 24)),
-        pb(("C3", 24), ("A2", 24), ("D3", 24)),
-        pb(("G2", 24), ("D3", 24), ("G3", 24)),
+        pb(("G2", 48), ("B2", 24)),
+        pb(("C3", 48), ("D3", 24)),
+        pb(("G2", 48), ("G3", 24)),
         pb((("G2", "D3"), 72)),
     ]
 
@@ -505,87 +512,85 @@ def build_furusato_duo_piano():
 
 
 # ==============================================================================
-# 2. アメイジング・グレイス (101_amazing_grace_flute_duo_piano)
+# 2. アメイジング・グレイス (101_amazing_grace_flute_duo_piano) — 賛美歌風コラール＋自然な流れ
 # ==============================================================================
 def build_amazing_grace_duo_piano():
-    ls_G = read_leadsheet_bars("101_amazing_grace.musicxml")  # 17 bars in G (pickup D4 in m.1)
-    mel_Bb_full = transpose_ls_bars(ls_G, 15)  # Bb: pickup F5(24) .. Bb5(48)
-    mel_C_full = transpose_ls_bars(ls_G, 17)   # C:  pickup G5(24) .. C6(48)
+    ls_G = read_leadsheet_bars("101_amazing_grace.musicxml")
+    mel_Bb_full = transpose_ls_bars(ls_G, 15)
+    mel_C_full = transpose_ls_bars(ls_G, 17)
 
-    # Fl.2 harmony under Fl.1 in Bb (m.5-19)
     harm_Bb = [
-        b(("D5", 48), ("F5", 24)),                                     # m.5
-        b(("F5", 48), ("Eb5", 24)),                                    # m.6
-        b(("D5", 24), ("Eb5", 24), ("C5", 24)),                        # m.7
-        b(("Bb4", 24), ("D5", 24), ("F5", 24)),                        # m.8
-        b(("D5", 48), ("F5", 24)),                                     # m.9
-        b(("G5", 48), ("E5", 24)),                                     # m.10
-        b(("F5", 24), ("A5", 24), ("D5", 24)),                         # m.11 Dm7
-        b(("F5", 24), ("Eb5", 24), ("D5", 24)),                        # m.12 F7 counter
-        b(("F5", 48), ("D5", 24)),                                     # m.13
-        b(("F5", 48), ("Eb5", 24)),                                    # m.14
-        b(("D5", 24), ("Eb5", 24), ("C5", 24)),                        # m.15
-        b(("Bb4", 24), ("D5", 24), ("A4", 24)),                        # m.16
-        b(("D5", 48), ("G5", 24)),                                     # m.17
-        b(("F5", 24), ("Eb5", 24), ("C5", 24)),                        # m.18
-        b(("D5", 48), ("F5", 24)),                                     # m.19
+        b(("D5", 48), ("F5", 24)),
+        b(("F5", 48), ("Eb5", 24)),
+        b(("D5", 24), ("Eb5", 24), ("C5", 24)),
+        b(("Bb4", 24), ("D5", 24), ("F5", 24)),
+        b(("D5", 48), ("F5", 24)),
+        b(("G5", 48), ("E5", 24)),
+        b(("F5", 24), ("A5", 24), ("D5", 24)),
+        b(("F5", 24), ("Eb5", 24), ("D5", 24)),
+        b(("F5", 48), ("D5", 24)),
+        b(("F5", 48), ("Eb5", 24)),
+        b(("D5", 24), ("Eb5", 24), ("C5", 24)),
+        b(("Bb4", 24), ("D5", 24), ("A4", 24)),
+        b(("D5", 48), ("G5", 24)),
+        b(("F5", 24), ("Eb5", 24), ("C5", 24)),
+        b(("D5", 48), ("F5", 24)),
     ]
 
-    # Piano RH in Bb (strictly <= G4/A4 so flutes shine)
+    # Hymn-like chorale + gentle arpeggios at long-tone ties (no robotic 8th-note grid)
     pn_rh_Bb = [
-        pb(("D4", 12), ("F4", 12), ("Bb4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.5 Bb
-        pb(("D4", 12), ("F4", 12), ("Ab4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.6 Bb7
-        pb(("Eb4", 12), ("G4", 12), ("Bb4", 12), ("G4", 12), ("Eb4", 12), ("G4", 12)),# m.7 Eb
-        pb(("D4", 12), ("F4", 12), ("Bb4", 12), ("F4", 12), ("C4", 12), ("Eb4", 12)), # m.8 Bb->F7
-        pb(("D4", 12), ("F4", 12), ("Bb4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.9 Bb
-        pb(("D4", 12), ("G4", 12), ("Bb4", 12), ("G4", 12), ("E4", 12), ("G4", 12)),  # m.10 Gm->C7
-        pb(("C4", 12), ("F4", 12), ("A4", 12), ("F4", 12), ("C4", 12), ("F4", 12)),  # m.11 F/Dm7
-        pb(("C4", 12), ("F4", 12), ("A4", 12), ("E4", 12), ("Eb4", 24)),              # m.12 F7 inner line!
-        pb(("D4", 12), ("F4", 12), ("Bb4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.13 Bb
-        pb(("D4", 12), ("F4", 12), ("Ab4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.14 Bb7
-        pb(("Eb4", 12), ("G4", 12), ("Bb4", 12), ("G4", 12), ("Eb4", 12), ("G4", 12)),# m.15 Eb
-        pb(("D4", 12), ("F4", 12), ("Bb4", 12), ("F4", 12), ("C4", 12), ("Eb4", 12)), # m.16 Bb->F7
-        pb(("D4", 12), ("G4", 12), ("Bb4", 12), ("G4", 12), ("D4", 12), ("G4", 12)),  # m.17 Gm
-        pb(("C4", 12), ("Eb4", 12), ("A4", 12), ("F4", 12), ("C4", 12), ("Eb4", 12)), # m.18 F7
-        pb(("D4", 12), ("F4", 12), ("Bb4", 12), ("F4", 12), ("D4", 12), ("F4", 12)),  # m.19 Bb
+        pb((("D4", "F4"), 48), ("Bb4", 24)),                                            # m.5 Bb
+        pb((("D4", "Ab4"), 48), ("F4", 24)),                                            # m.6 Bb7
+        pb((("Eb4", "G4"), 48), ("Bb4", 24)),                                           # m.7 Eb
+        pb((("D4", "F4"), 48), (("C4", "Eb4"), 24)),                                    # m.8 Bb->F7
+        pb((("D4", "F4"), 48), ("Bb4", 24)),                                            # m.9 Bb
+        pb((("D4", "G4"), 48), (("E4", "G4"), 24)),                                     # m.10 Gm->C7
+        pb((("C4", "F4"), 24), ("A4", 24), ("F4", 24)),                                 # m.11 F/Dm7 (tie bar 1)
+        pb(("C4", 12), ("F4", 12), ("A4", 12), ("E4", 12), ("Eb4", 24)),                # m.12 F7 inner line (tie bar 2)
+        pb((("D4", "F4"), 48), ("Bb4", 24)),                                            # m.13 Bb
+        pb((("D4", "Ab4"), 48), ("F4", 24)),                                            # m.14 Bb7
+        pb((("Eb4", "G4"), 48), ("Bb4", 24)),                                           # m.15 Eb
+        pb((("D4", "F4"), 48), (("C4", "Eb4"), 24)),                                    # m.16 Bb->F7
+        pb((("D4", "G4"), 48), ("Bb4", 24)),                                            # m.17 Gm
+        pb((("C4", "Eb4"), 48), ("A4", 24)),                                            # m.18 F7
+        pb((("D4", "F4"), 48), ("Bb4", 24)),                                            # m.19 Bb
     ]
     pn_lh_Bb = [
-        pb(("Bb2", 24), ("D3", 24), ("F3", 24)),
-        pb(("Bb2", 24), ("D3", 24), ("Ab3", 24)),
-        pb(("Eb3", 24), ("G3", 24), ("Bb3", 24)),
-        pb(("Bb2", 24), ("F3", 24), ("A2", 24)),
-        pb(("Bb2", 24), ("F3", 24), ("D3", 24)),
-        pb(("G2", 24), ("D3", 24), ("C3", 24)),
-        pb(("F2", 24), ("C3", 24), ("A2", 24)),
-        pb(("F2", 24), ("C3", 24), ("Eb3", 24)),
-        pb(("Bb2", 24), ("D3", 24), ("F3", 24)),
-        pb(("Bb2", 24), ("D3", 24), ("Ab3", 24)),
-        pb(("Eb3", 24), ("G3", 24), ("Bb3", 24)),
-        pb(("Bb2", 24), ("D3", 24), ("F3", 24)),
-        pb(("G2", 24), ("D3", 24), ("Bb2", 24)),
-        pb(("F2", 24), ("C3", 24), ("A2", 24)),
-        pb(("Bb2", 24), ("D3", 24), ("F3", 24)),
+        pb(("Bb2", 48), ("F3", 24)),
+        pb(("Bb2", 48), ("Ab3", 24)),
+        pb(("Eb3", 48), ("Bb3", 24)),
+        pb(("Bb2", 48), ("A2", 24)),
+        pb(("Bb2", 48), ("D3", 24)),
+        pb(("G2", 48), ("C3", 24)),
+        pb(("F2", 48), ("A2", 24)),
+        pb(("F2", 48), ("Eb3", 24)),
+        pb(("Bb2", 48), ("F3", 24)),
+        pb(("Bb2", 48), ("Ab3", 24)),
+        pb(("Eb3", 48), ("Bb3", 24)),
+        pb(("Bb2", 48), ("F3", 24)),
+        pb(("G2", 48), ("Bb2", 24)),
+        pb(("F2", 48), ("A2", 24)),
+        pb(("Bb2", 48), ("F3", 24)),
     ]
 
     fl1, fl2, pn_rh, pn_lh = [], [], [], []
 
-    # Intro (m.1-4, Bb): Piano chorale/arpeggio intro, Fl.2 joins m.3, Fl.1 pickup F5 at m.4 beat 3
+    # Intro (m.1-4, Bb)
     fl1 += [b(("R", 72)), b(("R", 72)), b(("R", 72)), b(("R", 48)) + mel_Bb_full[0]]
     fl2 += [b(("R", 72)), b(("R", 72)), b(("G4", 48), ("C5", 24)), b(("A4", 48), ("R", 24))]
     pn_rh += [
         pb(("D4", 12), ("F4", 12), ("Bb4", 24), ("D5", 24)),
         pb(("Eb4", 12), ("G4", 12), ("Bb4", 24), ("Eb5", 24)),
-        pb(("Eb4", 12), ("G4", 12), ("C5", 24), ("G4", 24)),
-        pb(("C4", 12), ("F4", 12), ("A4", 24), ("F4", 24)),
+        pb((("Eb4", "G4"), 24), ("C5", 24), ("G4", 24)),
+        pb((("C4", "F4"), 48), ("F4", 24)),
     ]
     pn_lh += [
-        pb(("Bb2", 24), ("F3", 24), ("D3", 24)),
-        pb(("Eb2", 24), ("Bb2", 24), ("G3", 24)),
-        pb(("C3", 24), ("G3", 24), ("Bb3", 24)),
-        pb(("F2", 24), ("C3", 24), ("Eb3", 24)),
+        pb(("Bb2", 48), ("D3", 24)),
+        pb(("Eb2", 48), ("G3", 24)),
+        pb(("C3", 48), ("Bb3", 24)),
+        pb(("F2", 48), ("Eb3", 24)),
     ]
 
-    # [A] Verse 1 (m.5-19 body + m.20 hold/bridge)
     fl1 += mel_Bb_full[1:16]
     fl2 += harm_Bb
     pn_rh += pn_rh_Bb
@@ -593,22 +598,22 @@ def build_amazing_grace_duo_piano():
 
     fl1.append(mel_Bb_full[16] + b(("R", 24)))
     fl2.append(b(("D5", 24), ("F5", 24), ("Bb5", 24)))
-    pn_rh.append(pb(("Eb4", 12), ("G4", 12), ("Bb4", 24), ("D4", 24)))
-    pn_lh.append(pb(("Eb3", 24), ("Bb2", 24), ("D3", 24)))
+    pn_rh.append(pb((("Eb4", "G4"), 24), ("Bb4", 24), ("D4", 24)))
+    pn_lh.append(pb(("Eb3", 48), ("D3", 24)))
 
     # [B] Bridge (m.21-22, Bb -> G7 -> C)
     fl1 += [b(("R", 72)), b(("R", 48)) + mel_C_full[0]]
     fl2 += [b(("G5", 24), ("F5", 24), ("D5", 24)), b(("B4", 48), ("R", 24))]
     pn_rh += [
-        pb(("D4", 12), ("F4", 12), ("Bb4", 24), ("G4", 24)),
-        pb(("C4", 12), ("D4", 12), ("G4", 24), ("F4", 24)),
+        pb((("D4", "F4"), 24), ("Bb4", 24), ("G4", 24)),
+        pb((("C4", "D4"), 24), ("G4", 24), ("F4", 24)),
     ]
     pn_lh += [
-        pb(("G2", 24), ("D3", 24), ("F3", 24)),
-        pb(("G2", 24), ("D3", 24), ("B2", 24)),
+        pb(("G2", 48), ("F3", 24)),
+        pb(("G2", 48), ("B2", 24)),
     ]
 
-    # [C] Verse 2 (m.23-37 body + m.38 hold, C major)
+    # [C] Verse 2 (m.23-38, C major)
     fl1 += mel_C_full[1:16]
     fl2 += transpose_ls_bars(harm_Bb, 2)
     pn_rh += [[([m + 2 for m in midis], d) for midis, d in bar] for bar in pn_rh_Bb]
@@ -616,19 +621,19 @@ def build_amazing_grace_duo_piano():
 
     fl1.append(mel_C_full[16] + b(("R", 24)))
     fl2.append(b(("E5", 24), ("G5", 24), ("A5", 24)))
-    pn_rh.append(pb(("F4", 12), ("A4", 12), ("C5", 24), ("E4", 24)))
-    pn_lh.append(pb(("F2", 24), ("C3", 24), ("E3", 24)))
+    pn_rh.append(pb((("F4", "A4"), 24), ("C5", 24), ("E4", 24)))
+    pn_lh.append(pb(("F2", 48), ("E3", 24)))
 
     # [D] Coda Amen (m.39-40, F -> C)
     fl1 += [b(("A5", 48), ("G5", 24)), b(("C6", 72))]
     fl2 += [b(("F5", 48), ("D5", 24)), b(("E5", 72))]
     pn_rh += [
-        pb(("C4", 12), ("F4", 12), ("A4", 24), ("F4", 24)),
+        pb((("C4", "F4"), 48), ("A4", 24)),
         pb(("D4", 12), ("E4", 12), ("G4", 24), ("C5", 24)),
     ]
     pn_lh += [
-        pb(("F2", 24), ("C3", 24), ("A2", 24)),
-        pb(("C2", 24), ("G2", 24), ("C3", 24)),
+        pb(("F2", 48), ("A2", 24)),
+        pb((("C2", "G2", "C3"), 72)),
     ]
 
     write_duo_piano(
