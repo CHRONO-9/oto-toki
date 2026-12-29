@@ -348,24 +348,51 @@ def build_furusato_c():
     fl4 += [b(("G4", 48), ("E4", 24)), b(("D4", 48), ("A4", 24)), b(("G4", 48), ("D4", 24)), b(("G4", 48), ("D4", 24))]
 
     # [C] Verse 2 (m.25-40, C major):
-    # m.25-32: Fl.2 sings exact lead sheet melody in C (G4-A5), Fl.1 plays airy countermelody!
-    # m.33-40: Fl.1 takes exact lead sheet melody (G5-A6), Fl.2 harmonizes!
-    harm_C = [transpose_ls_bars([x], 5)[0] for x in harm_G]
-    fl3_C = [transpose_ls_bars([x], 5)[0] for x in fl3_G]
-    fl4_C = [transpose_ls_bars([x], 5)[0] for x in fl4_G]
-    # Keep Fl.4 C4 rare -> lift C4(60) in m.26/30/34/38/39 to E4 or C5 where helpful, keep D4+ comfortable
-    for idx in range(len(fl4_C)):
-        fl4_C[idx] = [(m + 12 if m == 60 else m, d, ts, tp) for m, d, ts, tp in fl4_C[idx]]
+    # m.25-32: Fl.2 sings exact lead sheet melody in C (B4-A5) as the TOP voice!
+    #          Fl.1 rests during Fl.2's vocal phrase and answers with delicate fills at phrase endings (m.28, m.32)
+    #          Fl.3 & Fl.4 stay strictly BELOW Fl.2 (E4-E5 / C4-G4) so Fl.2 is never masked!
+    # m.33-40: Fl.1 takes exact lead sheet melody (G4-G5) on top, Fl.2 harmonizes 3rd/6th BELOW Fl.1, Fl.3/4 support below!
+    harm_C = []
+    for bar in harm_G:
+        b_h = []
+        for m, d, ts, tp in bar:
+            nm = m - 7 if m is not None else None  # transpose down a 5th so Fl.2 stays 3rd/6th below Fl.1's mel_C_mid
+            if nm is not None and nm < 64:  # keep >= E4 (64)
+                nm += 12
+            b_h.append((nm, d, ts, tp))
+        harm_C.append(b_h)
 
+    # Shift fl3_C and fl4_C down an octave from G->C(+5) => G->C(-7) so they stay cleanly in D4-E5 / C4-B4 below melody!
+    fl3_C = []
+    for bar in fl3_G:
+        b_low = []
+        for m, d, ts, tp in bar:
+            nm = m - 7 if m is not None else None
+            if nm is not None and nm < 62:  # keep >= D4 (62)
+                nm += 12
+            b_low.append((nm, d, ts, tp))
+        fl3_C.append(b_low)
+
+    fl4_C = []
+    for bar in fl4_G:
+        b_low = []
+        for m, d, ts, tp in bar:
+            nm = m - 7 if m is not None else None
+            if nm is not None and nm < 60:  # keep >= C4 (60)
+                nm += 12
+            b_low.append((nm, d, ts, tp))
+        fl4_C.append(b_low)
+
+    # Fl.1 in m.25-32: intentional breathing space during Fl.2's main phrase, gentle echo fills at m.28 & m.32
     counter_C_top = [
-        b(("E6", 48), ("C6", 24)),                                     # m.25
-        b(("D6", 24), ("C6", 24), ("B5", 24)),                         # m.26
-        b(("C6", 48), ("G5", 24)),                                     # m.27
-        b(("A5", 24), ("G5", 12), ("A5", 12), ("B5", 24)),             # m.28 fill
-        b(("G5", 24), ("C6", 24), ("E6", 24)),                         # m.29
-        b(("D6", 48), ("C6", 24)),                                     # m.30
-        b(("G5", 24), ("A5", 24), ("B5", 24)),                         # m.31
-        b(("C6", 24), ("G5", 24), ("E5", 24)),                         # m.32
+        b(("R", 72)),                                                  # m.25: let Fl.2 sing clearly on top
+        b(("R", 72)),                                                  # m.26
+        b(("R", 48), ("G5", 24)),                                      # m.27: gentle pickup into m.28 fill
+        b(("A5", 24), ("G5", 12), ("A5", 12), ("B5", 24)),             # m.28: phrase-end answer
+        b(("R", 72)),                                                  # m.29: let Fl.2 sing clearly on top
+        b(("R", 72)),                                                  # m.30
+        b(("R", 48), ("G5", 24)),                                      # m.31: gentle pickup into m.32 fill
+        b(("R", 24), ("E5", 24), ("G5", 24)),                          # m.32: gentle handoff to Fl.1 at m.33
     ]
 
     for i in range(16):
@@ -373,9 +400,10 @@ def build_furusato_c():
             fl1.append(counter_C_top[i])
             fl2.append(mel_C_mid[i])
         else:
-            # Keep beginner range comfortable (G4-A5 on Fl.1, harmonizing 3rd/6th on Fl.2)
+            # Keep beginner range comfortable (G4-G5 on Fl.1, harmonizing 3rd/6th below on Fl.2)
             fl1.append(mel_C_mid[i])
-            fl2.append(harm_C[i] if i != 15 else b(("E5", 24), ("G5", 24), ("C5", 12), ("E5", 12)))
+            hc = harm_C[i] if i != 15 else b(("E4", 24), ("G4", 24), ("C5", 12), ("E5", 12))
+            fl2.append(hc)
         fl3.append(fl3_C[i])
         fl4.append(fl4_C[i])
 
