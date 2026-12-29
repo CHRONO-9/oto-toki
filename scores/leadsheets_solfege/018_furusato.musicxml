@@ -92,9 +92,16 @@
         <kind text="">major</kind>
       </harmony>
       <note>
-        <rest/>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
         <duration>24</duration>
         <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>do</text>
+        </lyric>
       </note>
       <note>
         <pitch>
@@ -124,22 +131,10 @@
     <measure number="2">
       <harmony print-frame="no">
         <root>
-          <root-step>A</root-step>
+          <root-step>D</root-step>
         </root>
-        <kind text="m7">minor-seventh</kind>
+        <kind text="7">dominant</kind>
       </harmony>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>do</text>
-        </lyric>
-      </note>
       <note>
         <pitch>
           <step>A</step>
@@ -165,14 +160,6 @@
           <text>mi</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="3">
-      <harmony print-frame="no">
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -185,32 +172,38 @@
           <text>re</text>
         </lyric>
       </note>
-      <note>
-        <pitch>
-          <step>B</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>mi</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>B</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>mi</text>
-        </lyric>
-      </note>
     </measure>
-    <measure number="4">
+    <measure number="3">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>mi</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>mi</text>
+        </lyric>
+      </note>
       <note>
         <pitch>
           <step>C</step>
@@ -223,6 +216,14 @@
           <text>fa</text>
         </lyric>
       </note>
+    </measure>
+    <measure number="4">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -235,20 +236,19 @@
           <text>sol</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="5">
-      <print new-system="yes"/>
-      <harmony print-frame="no">
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
         <type>quarter</type>
       </note>
+    </measure>
+    <measure number="5">
+      <harmony print-frame="no">
+        <root>
+          <root-step>C</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -273,14 +273,6 @@
           <text>sol</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="6">
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -293,6 +285,14 @@
           <text>la</text>
         </lyric>
       </note>
+    </measure>
+    <measure number="6">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -318,14 +318,6 @@
           <text>fa</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="7">
-      <harmony print-frame="no">
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -338,38 +330,38 @@
           <text>mi</text>
         </lyric>
       </note>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>re</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>re</text>
-        </lyric>
-      </note>
     </measure>
-    <measure number="8">
+    <measure number="7">
       <harmony print-frame="no">
         <root>
-          <root-step>G</root-step>
+          <root-step>D</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>re</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>re</text>
+        </lyric>
+      </note>
       <note>
         <pitch>
           <step>F</step>
@@ -383,6 +375,14 @@
           <text>ti</text>
         </lyric>
       </note>
+    </measure>
+    <measure number="8">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -395,20 +395,19 @@
           <text>do</text>
         </lyric>
       </note>
+      <note>
+        <rest/>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
     </measure>
     <measure number="9">
-      <print new-system="yes"/>
       <harmony print-frame="no">
         <root>
           <root-step>D</root-step>
         </root>
         <kind text="7">dominant</kind>
       </harmony>
-      <note>
-        <rest/>
-        <duration>24</duration>
-        <type>quarter</type>
-      </note>
       <note>
         <pitch>
           <step>A</step>
@@ -445,14 +444,6 @@
           <text>re</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="10">
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -465,6 +456,14 @@
           <text>sol</text>
         </lyric>
       </note>
+    </measure>
+    <measure number="10">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -487,6 +486,18 @@
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
           <text>re</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>mi</text>
         </lyric>
       </note>
       <note>
@@ -505,22 +516,10 @@
     <measure number="11">
       <harmony print-frame="no">
         <root>
-          <root-step>E</root-step>
+          <root-step>C</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="">major</kind>
       </harmony>
-      <note>
-        <pitch>
-          <step>B</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>mi</text>
-        </lyric>
-      </note>
       <note>
         <pitch>
           <step>C</step>
@@ -551,48 +550,32 @@
           <octave>5</octave>
         </pitch>
         <duration>24</duration>
-        <tie type="start"/>
         <type>quarter</type>
-        <notations>
-          <tied type="start"/>
-        </notations>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
           <text>fa</text>
         </lyric>
-      </note>
-    </measure>
-    <measure number="12">
-      <harmony print-frame="no">
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind text="m7">minor-seventh</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>C</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>12</duration>
-        <tie type="stop"/>
-        <type>eighth</type>
-        <notations>
-          <tied type="stop"/>
-        </notations>
       </note>
       <note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
+        <duration>24</duration>
+        <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
           <text>la</text>
         </lyric>
       </note>
+    </measure>
+    <measure number="12">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -629,19 +612,30 @@
           <text>mi</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="13">
-      <print new-system="yes"/>
-      <harmony print-frame="no">
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
         <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="13">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>sol</text>
+        </lyric>
       </note>
       <note>
         <pitch>
@@ -677,18 +671,6 @@
       </harmony>
       <note>
         <pitch>
-          <step>D</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>sol</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
@@ -712,14 +694,6 @@
           <text>re</text>
         </lyric>
       </note>
-    </measure>
-    <measure number="15">
-      <harmony print-frame="no">
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -732,38 +706,38 @@
           <text>mi</text>
         </lyric>
       </note>
-      <note>
-        <pitch>
-          <step>C</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>fa</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>C</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>fa</text>
-        </lyric>
-      </note>
     </measure>
-    <measure number="16">
+    <measure number="15">
       <harmony print-frame="no">
         <root>
-          <root-step>G</root-step>
+          <root-step>D</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>fa</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+        <lyric number="1" placement="below">
+          <syllabic>single</syllabic>
+          <text>fa</text>
+        </lyric>
+      </note>
       <note>
         <pitch>
           <step>A</step>
@@ -776,6 +750,14 @@
           <text>re</text>
         </lyric>
       </note>
+    </measure>
+    <measure number="16">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -787,6 +769,11 @@
           <syllabic>single</syllabic>
           <text>do</text>
         </lyric>
+      </note>
+      <note>
+        <rest/>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>

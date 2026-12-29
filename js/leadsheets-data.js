@@ -560,21 +560,20 @@ window.OTOTOKI_LEADSHEETS = [
     "scale": "七音の長音階（メジャースケール）",
     "chords": [
       "G",
-      "Am7",
       "D7",
       "G",
-      "D7",
+      "C",
       "G",
       "D7",
       "G"
     ],
-    "xml": "scores/leadsheets/018_furusato.musicxml",
-    "pdf": "scores/leadsheets/pdf/018_furusato.pdf",
+    "xml": "scores/leadsheets/018_furusato.musicxml?v=20261229i",
+    "pdf": "scores/leadsheets/pdf/018_furusato.pdf?v=20261229i",
     "origin": "1914年（大正3年）の『尋常小学唱歌』第六学年用で発表された、日本を代表する文部省唱歌です。作詞・高野辰之、作曲・岡野貞一。離れて暮らす故郷の山川や父母・友への想いを普遍的な言葉で綴り、世代や国境を超えて歌い継がれています。",
-    "theory": "ト長調（♯1つ）・3/4拍子・16小節。七音の長音階を用い、冒頭の同音連打「ソ・ソ・ソ」から順次上行して頂点（高いミ）へ到達し、穏やかに解決する旋律線は完璧な黄金比を描きます。和声もG–Am7–D7–Gと機能和声の王道を歩み、3拍子の重心の置き方、フレーズの頂点設計、さらにはジャズ風リハーモナイズまであらゆる音楽理論学習の基準となる名曲です。",
-    "solfege_xml": "scores/leadsheets_solfege/018_furusato.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/018_furusato.pdf",
-    "vocal_audio": "audio/solfege/018_furusato.mp3"
+    "theory": "ト長調（♯1つ）・3/4拍子・16小節。七音の長音階を用い、冒頭の同音連打「ソ・ソ・ソ」から順次上行して頂点（高いミ）へ到達し、穏やかに解決する旋律線は完璧な黄金比を描きます。和声もG–D7–G–C–G–D7–Gと機能和声の王道を歩み、3拍子の重心の置き方、フレーズの頂点設計、さらにはジャズ風リハーモナイズまであらゆる音楽理論学習の基準となる名曲です。",
+    "solfege_xml": "scores/leadsheets_solfege/018_furusato.musicxml?v=20261229i",
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/018_furusato.pdf?v=20261229i",
+    "vocal_audio": "audio/solfege/018_furusato.mp3?v=20261229i"
   },
   {
     "id": "019_momotaro",
