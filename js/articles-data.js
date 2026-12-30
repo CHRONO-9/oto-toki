@@ -1805,5 +1805,49 @@ window.SOUNDHACK_COURSES = [
         ]
       }
     ]
+  },
+  {
+    "id": "leadsheet-practice",
+    "badge": "COURSE 11",
+    "difficulty": 3,
+    "title": "リードシート実践＆ジャズピアノ活用コース（10曲で学ぶ伴奏・編曲・即興）",
+    "url": "course-leadsheet.html",
+    "startUrl": "article-89.html",
+    "startLabel": "第1回（リードシートは練習の設計図）から始める",
+    "description": "無料の113曲リードシート集から厳選した10曲を使い、ジャズピアノの実践法（3通りの伴奏・コード置換・イントロ/エンディング・即興の入口・移調）を段階的に身につけるロードマップです。",
+    "phases": [
+      {
+        "id": "leadsheet-phase-1",
+        "title": "Phase 1：設計図の読み方と3通りの伴奏づくり",
+        "description": "リードシートの余白を埋める8つの視点を掴み、シェルボイシング・刻み・アルペジオ／ボサノバの伴奏パターンを身につけます。",
+        "articleIds": [
+          "article-89",
+          "article-28",
+          "article-62",
+          "article-73"
+        ]
+      },
+      {
+        "id": "leadsheet-phase-2",
+        "title": "Phase 2：コード置換・声部連結・曲の出入りを設計する",
+        "description": "セカンダリードミナントや裏コードによるリハーモナイズ、半音階的ボイスリーディング、イントロ・エンディング・フィルインの設計を学びます。",
+        "articleIds": [
+          "article-75",
+          "article-77",
+          "article-82"
+        ]
+      },
+      {
+        "id": "leadsheet-phase-3",
+        "title": "Phase 3：即興の入口・移調・アンサンブル実践へ",
+        "description": "移動ドを軸にした転調・II-V-I の把握から、1コード即興・ガイドトーン着地・コール＆レスポンスへと繋げます。",
+        "articleIds": [
+          "article-88",
+          "article-68",
+          "article-69",
+          "article-70"
+        ]
+      }
+    ]
   }
 ];
