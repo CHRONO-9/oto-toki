@@ -519,4 +519,33 @@ window.OTOTOKI_ENSEMBLES = [
     arrangementNote: "Introのピアノ前奏からアウフタクトでフルートが入り、ロングトーン箇所をピアノの内声とFl.2の対旋律が支える初級向けフルート2本＋ピアノ編曲です。",
     practiceTip: "5拍タイの伸ばしではピアノの8分音符の動きを聴きながら、最後までビブラートや息を保ちましょう。"
   }
+  ,{
+    id: "016_fuyugeshiki_flute_duo_piano",
+    pageUrl: "ensemble-016-fuyugeshiki-duo-piano.html",
+    number: 15,
+    difficulty: "初級",
+    stars: 1,
+    formation: "Fl.2本＋ピアノ",
+    title: "冬景色（フルート2本＋ピアノ・初級）",
+    subtitle: "主旋律交代＆フレーズ間の合いの手で歌う室内楽アレンジ",
+    composer: "文部省唱歌",
+    lyricist: "文部省唱歌",
+    instrumentation: "Flute 1 / Flute 2 / Piano",
+    keys: "G → C → G",
+    time: "3/4",
+    beats: 3,
+    tempo: 80,
+    measures: 44,
+    durationLabel: "約1分42秒",
+    pdf: "scores/ensembles/pdf/016_fuyugeshiki_flute_duo_piano.pdf?v=20261230b",
+    xml: "scores/ensembles/016_fuyugeshiki_flute_duo_piano.musicxml",
+    mixAudio: "scores/ensembles/audio/016_fuyugeshiki_flute_duo_piano/mix.mp3?v=20261230b",
+    stems: [{"key": "fl1", "label": "Flute 1（主旋律・合いの手）", "url": "scores/ensembles/audio/016_fuyugeshiki_flute_duo_piano/fl1.mp3?v=20261230b"}, {"key": "fl2", "label": "Flute 2（対旋律・合いの手・2番主旋律）", "url": "scores/ensembles/audio/016_fuyugeshiki_flute_duo_piano/fl2.mp3?v=20261230b"}, {"key": "piano", "label": "Piano（アルペジオ伴奏・ベース）", "url": "scores/ensembles/audio/016_fuyugeshiki_flute_duo_piano/piano.mp3?v=20261230b"}],
+    pages: [{"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-1.svg", "startBar": 1, "endBar": 21}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-2.svg", "startBar": 22, "endBar": 44}],
+    wideScore: {"svg": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/wide.svg", "vb": [153.3, 415.2, 13755.3, 1604.8], "staffY": [615.2, 1840.0], "barXs": [400.4, 923.0, 1238.5, 1526.0, 1771.2, 2058.7, 2340.6, 2661.9, 3016.8, 3304.2, 3586.1, 3926.9, 4281.9, 4527.1, 4870.8, 5211.6, 5566.5, 5854.0, 6135.9, 6476.7, 6764.2, 7051.6, 7339.1, 7594.8, 7890.3, 8218.3, 8500.2, 8821.5, 9108.9, 9396.4, 9678.3, 10019.1, 10334.7, 10580.0, 10923.6, 11264.5, 11619.4, 11906.8, 12197.7, 12538.6, 12783.8, 13029.1, 13364.2, 13651.6, 13846.4], "timings": [[0.0, 2.25], [2.25, 4.5], [4.5, 6.75], [6.75, 9.0], [9.0, 11.25], [11.25, 13.5], [13.5, 15.75], [15.75, 18.0], [18.0, 20.25], [20.25, 22.5], [22.5, 24.75], [24.75, 27.0], [27.0, 29.25], [29.25, 31.5], [31.5, 33.75], [33.75, 36.0], [36.0, 38.25], [38.25, 40.5], [40.5, 42.75], [42.75, 45.0], [45.0, 47.25], [47.25, 49.5], [49.5, 51.75], [51.75, 54.0], [54.0, 56.25], [56.25, 58.5], [58.5, 60.75], [60.75, 63.0], [63.0, 65.25], [65.25, 67.5], [67.5, 69.75], [69.75, 72.0], [72.0, 74.25], [74.25, 76.5], [76.5, 78.75], [78.75, 81.0], [81.0, 83.25], [83.25, 85.5], [85.5, 87.75], [87.75, 90.0], [90.0, 92.25], [92.25, 94.5], [94.5, 96.75], [96.75, 99.0]]},
+    systems: [{"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-1.svg", "vb": [0, 519.5, 2975.7, 1022.9], "startBar": 1, "endBar": 7, "barXs": [400.4, 942.9, 1278.4, 1583.7, 1844.0, 2149.3, 2448.8, 2785.6]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-1.svg", "vb": [0, 1719.7, 2975.7, 1022.9], "startBar": 8, "endBar": 14, "barXs": [337.4, 858.3, 1158.0, 1451.9, 1804.3, 2171.4, 2426.9, 2785.6]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-1.svg", "vb": [0, 2919.8, 2975.7, 1022.9], "startBar": 15, "endBar": 21, "barXs": [337.4, 847.6, 1219.0, 1523.0, 1821.1, 2177.6, 2481.6, 2785.6]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-2.svg", "vb": [0, 289.0, 2975.7, 863.8], "startBar": 22, "endBar": 28, "barXs": [337.4, 814.1, 1099.4, 1430.4, 1793.9, 2110.6, 2462.6, 2785.6]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-2.svg", "vb": [0, 1193.0, 2975.7, 855.4], "startBar": 29, "endBar": 35, "barXs": [337.4, 762.6, 1069.7, 1434.7, 1778.8, 2045.5, 2420.5, 2785.6]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-2.svg", "vb": [0, 2093.0, 2975.7, 887.3], "startBar": 36, "endBar": 42, "barXs": [337.4, 841.5, 1166.1, 1485.0, 1861.0, 2137.2, 2413.4, 2785.6]}, {"img": "scores/ensembles/pages/016_fuyugeshiki_flute_duo_piano/page-2.svg", "vb": [0, 3020.5, 2975.7, 922.2], "startBar": 43, "endBar": 44, "barXs": [337.4, 1887.7, 2785.6]}],
+    sections: [{"start": 1, "label": "Intro", "key": "ト長調 (G)"}, {"start": 5, "label": "[A] 1番", "key": "ト長調 (G)"}, {"start": 21, "label": "[B] 転調ブリッジ", "key": "G → C"}, {"start": 25, "label": "[C] 2番（主旋律交代）", "key": "ハ長調 (C)"}, {"start": 41, "label": "[D] Coda", "key": "ト長調 (G)"}],
+    arrangementNote: "4小節ごとのフレーズ末尾の余白に Fl.2（2番前半は Fl.1）が合いの手（フィルイン）を入れ、掛け合いながら進む初級室内楽アレンジです。2番前半（m.25-32）は Fl.2 が最上声で主旋律を歌います。",
+    practiceTip: "m.8・m.12・m.16・m.28・m.32 の合いの手は、主旋律の最後の音を聴いてから軽やかに受け継ぐと美しい掛け合いになります。"
+  }
 ];
