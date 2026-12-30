@@ -109,25 +109,48 @@
       </section>
     `;
 
-    function ensureCtx() {
+    function unlockAudioSync() {
+      if (navigator.audioSession) {
+        try { navigator.audioSession.type = 'playback'; } catch (e) {}
+      }
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AC();
       }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      try {
+        const silent = audioCtx.createBuffer(1, 1, audioCtx.sampleRate || 44100);
+        const node = audioCtx.createBufferSource();
+        node.buffer = silent;
+        node.connect(audioCtx.destination);
+        node.start(0);
+      } catch (e) {}
+      if (audioCtx.state === 'suspended') {
+        return audioCtx.resume().catch(() => {});
+      }
+      return Promise.resolve();
     }
 
     async function loadStems() {
-      ensureCtx();
+      await unlockAudioSync();
       if (buffers) return buffers;
-      document.getElementById('ep-status').textContent = '音源を読み込み中...';
-      buffers = await Promise.all(song.stems.map(async (st) => {
-        const res = await fetch(st.url + '?v=20261228g');
-        const arr = await res.arrayBuffer();
-        return await audioCtx.decodeAudioData(arr);
-      }));
-      durationSec = buffers[0].duration;
-      return buffers;
+      const statusEl = document.getElementById('ep-status');
+      statusEl.textContent = '音源を読み込み中...';
+      try {
+        buffers = await Promise.all(song.stems.map(async (st) => {
+          const res = await fetch(st.url + '?v=20261228g');
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const arr = await res.arrayBuffer();
+          return await new Promise((resolve, reject) => {
+            const p = audioCtx.decodeAudioData(arr, resolve, reject);
+            if (p && typeof p.then === 'function') p.then(resolve, reject);
+          });
+        }));
+        durationSec = buffers[0].duration;
+        return buffers;
+      } catch (err) {
+        statusEl.textContent = `音源の読み込みに失敗しました (${err.message || err})`;
+        throw err;
+      }
     }
 
     async function fetchSvgDoc(url) {
@@ -211,8 +234,10 @@
             }
           }
           const targetSec = barToSec(targetBar, targetFrac);
+          const unlockP = unlockAudioSync();
+          await unlockP;
           await loadStems();
-          if (isPlaying) startFromOffset(targetSec);
+          if (isPlaying) await startFromOffset(targetSec);
           else { startOffset = targetSec; tickUI(true); }
         });
       }
@@ -263,8 +288,10 @@
           }
         }
         const targetSec = barToSec(targetBar, targetFrac);
+        const unlockP = unlockAudioSync();
+        await unlockP;
         await loadStems();
-        if (isPlaying) startFromOffset(targetSec);
+        if (isPlaying) await startFromOffset(targetSec);
         else { startOffset = targetSec; tickUI(true); }
       });
 
@@ -426,10 +453,10 @@
       b.classList.toggle('playing', isPlaying);
     }
 
-    function startFromOffset(offsetSec) {
+    async function startFromOffset(offsetSec) {
       stopSourcesOnly();
       if (!buffers) return;
-      ensureCtx();
+      await unlockAudioSync();
       durationSec = buffers[0].duration;
       const clamped = Math.max(0, Math.min(offsetSec, Math.max(0, durationSec - 0.05)));
       startOffset = clamped;
@@ -485,8 +512,10 @@
         updatePlayBtn();
         tickUI(false);
       } else {
+        const unlockP = unlockAudioSync();
+        await unlockP;
         await loadStems();
-        startFromOffset(startOffset);
+        await startFromOffset(startOffset);
       }
     });
 
@@ -534,9 +563,11 @@
 
     document.getElementById('ep-seek').addEventListener('input', async (e) => {
       const ratio = Number(e.target.value) / 1000;
+      const unlockP = unlockAudioSync();
+      await unlockP;
       await loadStems();
       const target = ratio * durationSec;
-      if (isPlaying) startFromOffset(target);
+      if (isPlaying) await startFromOffset(target);
       else { startOffset = target; tickUI(true); }
     });
 
@@ -545,8 +576,10 @@
         const st = posToBarState(currentPosition());
         const targetBar = Math.max(0, st.barIdx - 1);
         const targetSec = barToSec(targetBar, 0);
-        if (isPlaying) startFromOffset(targetSec);
-        else { startOffset = targetSec; tickUI(true); }
+        if (isPlaying) {
+          await unlockAudioSync();
+          await startFromOffset(targetSec);
+        } else { startOffset = targetSec; tickUI(true); }
       } else if (curSys > 1) {
         curSys--;
         renderScoreView();
@@ -558,8 +591,10 @@
         const st = posToBarState(currentPosition());
         const targetBar = Math.min(song.measures - 1, st.barIdx + 1);
         const targetSec = barToSec(targetBar, 0);
-        if (isPlaying) startFromOffset(targetSec);
-        else { startOffset = targetSec; tickUI(true); }
+        if (isPlaying) {
+          await unlockAudioSync();
+          await startFromOffset(targetSec);
+        } else { startOffset = targetSec; tickUI(true); }
       } else if (curSys < song.systems.length) {
         curSys++;
         renderScoreView();
