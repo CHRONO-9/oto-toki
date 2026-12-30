@@ -1302,6 +1302,10 @@
     }
 
     renderScores();
+    if (window.location.hash && window.location.hash.startsWith('#song-')) {
+      const targetId = window.location.hash.slice('#song-'.length);
+      setTimeout(() => jumpToScore(targetId), 120);
+    }
   </script>
 </body>
 </html>
