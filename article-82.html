@@ -177,14 +177,19 @@
     initArticleProgress('article-82');
 
     let aNodes = [];
+    let arcTimers = [];
     if (window.registerStopHook) {
       window.registerStopHook(() => {
         aNodes.forEach(n => { try { n.stop(); } catch (e) {} });
         aNodes = [];
+        arcTimers.forEach(id => clearTimeout(id));
+        arcTimers = [];
       });
     }
     function stopExp() {
       if (window.stopAllAudio) window.stopAllAudio();
+      arcTimers.forEach(id => clearTimeout(id));
+      arcTimers = [];
       const s = document.getElementById('dock-status');
       if (s) s.textContent = '再生を停止しました';
     }
@@ -210,27 +215,79 @@
       const s = document.getElementById('dock-status');
       if (s) s.textContent = msg;
     }
+    function schedStatus(delayMs, msg) {
+      arcTimers.push(setTimeout(() => setStatus(msg), delayMs));
+    }
 
     function playPlain() {
       stopExp();
       const ctx = window.getSharedAudioCtx();
       const now = ctx.currentTime + 0.05;
-      setStatus('① そのまま1回：シンプルですがすぐ終わってしまいます');
-      [64,67,69,67,64,62,60].forEach((m, i) => playVoice(ctx, m, now + i*0.35, 0.32, 'triangle', 0.14));
+      setStatus('① そのまま1回：伴奏も展開もなく、単音メロディだけで終わってしまいます');
+      // Melody in C: E4 G4 A4 G4 | E4 D4 C4--
+      const mel = [
+        [0.0, 0.34, 64], [0.36, 0.34, 67], [0.72, 0.34, 69], [1.08, 0.34, 67],
+        [1.44, 0.34, 64], [1.80, 0.34, 62], [2.16, 0.85, 60]
+      ];
+      mel.forEach(([t, d, m]) => playVoice(ctx, m, now + t, d, 'triangle', 0.16));
     }
+
     function playConcertArc() {
       stopExp();
       const ctx = window.getSharedAudioCtx();
       const now = ctx.currentTime + 0.05;
-      setStatus('② 5ブロック設計：Intro(V7半終止) → 1番(C) → Am7-D7 → 2番(G) → Coda着地！');
-      // Intro V7 fanfare
-      [[67,71,74],[67,71,74,77]].forEach((ch, i) => ch.forEach(m => playVoice(ctx, m, now + i*0.42, 0.38, 'triangle', 0.11)));
-      // 1st verse (C)
-      [[60,64,76],[65,69,77],[60,64,76]].forEach((ch, i) => ch.forEach(m => playVoice(ctx, m, now + 0.95 + i*0.4, 0.36, 'triangle', 0.11)));
-      // Bridge Am7 -> D7
-      [[57,60,64,67],[62,66,69,72]].forEach((ch, i) => ch.forEach(m => playVoice(ctx, m, now + 2.25 + i*0.45, 0.42, 'triangle', 0.105)));
-      // 2nd verse (G) + Coda (full D7 -> G)
-      [[67,71,79],[62,66,69,78],[67,71,74,79]].forEach((ch, i) => ch.forEach(m => playVoice(ctx, m, now + 3.25 + i*0.45, i===2?0.95:0.42, 'triangle', 0.115)));
+      const playChord = (t, d, notes, vol) => notes.forEach(m => playVoice(ctx, m, now + t, d, 'sine', vol || 0.065));
+
+      // 1. Intro (0.0 - 1.5s): Dm7 -> G7 half cadence
+      schedStatus(0, '【Intro】V7（G7）の半終止で「これから始まる」期待感をつくる');
+      playChord(0.0, 0.65, [50, 57, 60, 65], 0.06); // Dm7
+      playVoice(ctx, 69, now + 0.0, 0.32, 'triangle', 0.12);
+      playVoice(ctx, 65, now + 0.34, 0.32, 'triangle', 0.12);
+      playChord(0.7, 0.78, [43, 55, 59, 62, 65], 0.065); // G7
+      playVoice(ctx, 71, now + 0.7, 0.75, 'triangle', 0.13);
+
+      // 2. 1st Verse in C (1.6 - 4.4s): Same melody with warm C-F-G7-C backing
+      schedStatus(1600, '【1番 [A]】原調Cメジャー：同じメロディに温かい和音を添える');
+      const v1 = [
+        [1.60, 0.34, 64], [1.96, 0.34, 67], [2.32, 0.34, 69], [2.68, 0.34, 67],
+        [3.04, 0.34, 64], [3.40, 0.34, 62], [3.76, 0.72, 60]
+      ];
+      v1.forEach(([t, d, m]) => playVoice(ctx, m, now + t, d, 'triangle', 0.15));
+      playChord(1.60, 0.68, [48, 60, 64, 67], 0.06); // C
+      playChord(2.32, 0.68, [41, 57, 60, 65], 0.06); // F
+      playChord(3.04, 0.68, [43, 55, 59, 62], 0.06); // G
+      playChord(3.76, 0.72, [48, 55, 60, 64], 0.06); // C
+
+      // 3. Bridge (4.6 - 6.0s): Am7 -> D7 modulation to G major!
+      schedStatus(4600, '【転調Bridge】Am7 → D7（新調へのII-V）でGメジャーへ橋渡し！');
+      playChord(4.60, 0.65, [45, 55, 60, 64], 0.065); // Am7
+      playVoice(ctx, 69, now + 4.60, 0.32, 'triangle', 0.12);
+      playVoice(ctx, 72, now + 4.94, 0.32, 'triangle', 0.12);
+      playChord(5.30, 0.75, [50, 57, 60, 66], 0.07);  // D7 (F#!)
+      playVoice(ctx, 74, now + 5.30, 0.34, 'triangle', 0.13);
+      playVoice(ctx, 78, now + 5.66, 0.34, 'triangle', 0.14);
+
+      // 4. 2nd Verse Climax in G (6.1 - 8.9s): Same melody transposed UP to G major + fuller harmony!
+      schedStatus(6100, '【2番・クライマックス】新調Gメジャーへ転調！同じメロディが一段高く華やかに');
+      const v2 = [
+        [6.10, 0.34, 71], [6.46, 0.34, 74], [6.82, 0.34, 76], [7.18, 0.34, 74],
+        [7.54, 0.34, 71], [7.90, 0.34, 69], [8.26, 0.72, 67]
+      ];
+      v2.forEach(([t, d, m]) => playVoice(ctx, m, now + t, d, 'triangle', 0.17));
+      playChord(6.10, 0.68, [43, 55, 59, 62, 67], 0.07); // G
+      playChord(6.82, 0.68, [48, 55, 60, 64, 67], 0.07); // C
+      playChord(7.54, 0.68, [50, 57, 60, 66], 0.07);     // D7
+      playChord(8.26, 0.72, [43, 55, 59, 62], 0.07);     // G
+
+      // 5. Coda (9.1 - 11.3s): rit. cadence C -> D7 -> G
+      schedStatus(9100, '【Coda】少しテンポを落として（rit.）余韻を残して着地');
+      playChord(9.10, 0.55, [48, 55, 60, 64], 0.065); // C
+      playVoice(ctx, 76, now + 9.10, 0.52, 'triangle', 0.14);
+      playChord(9.70, 0.65, [50, 57, 60, 66], 0.065); // D7
+      playVoice(ctx, 74, now + 9.70, 0.30, 'triangle', 0.14);
+      playVoice(ctx, 78, now + 10.02, 0.32, 'triangle', 0.14);
+      playChord(10.40, 1.40, [43, 55, 59, 62, 67], 0.075); // G final
+      playVoice(ctx, 79, now + 10.40, 1.40, 'triangle', 0.16);
     }
 
   </script>
