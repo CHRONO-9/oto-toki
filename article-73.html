@@ -195,21 +195,21 @@
       aNodes.push(o);
     }
 
-    // Shared vocal melody (2 bars, moving on beats 0..3.5, resting on beats 4..7.5, moving 8..11.5, resting 12..15.5)
+    // Shared vocal melody (2 bars in 4/4, eighth = 1/2 beat; bar1=0..7, bar2=8..15)
     function playVocalMelody(ctx, now, eighth) {
       const mel = [
-        // Bar 1 (moving)
+        // Bar 1: moving on beats 1-2 (0..4), leaving beats 3.5-4 (5..7) as space
         { s: 0, d: 0.9, f: 329.63 }, // E4
         { s: 1, d: 0.9, f: 392.00 }, // G4
         { s: 2, d: 0.9, f: 440.00 }, // A4
-        { s: 3, d: 2.5, f: 392.00 }, // G4-- (held/rest after)
-        // Bar 3 (moving)
+        { s: 3, d: 1.5, f: 392.00 }, // G4 (ends at 4.5)
+        // Bar 2: moving on beats 1-2 (8..11), landing on C4 at 11, leaving 13..15 as space
         { s: 8, d: 0.9, f: 349.23 }, // F4
         { s: 9, d: 0.9, f: 329.63 }, // E4
         { s: 10, d: 0.9, f: 293.66 },// D4
-        { s: 11, d: 3.0, f: 261.63 } // C4--
+        { s: 11, d: 1.8, f: 261.63 } // C4 (ends at 12.8)
       ];
-      mel.forEach(n => playANote(ctx, n.f, now + n.s * eighth, n.d * eighth, 'triangle', 0.21));
+      mel.forEach(n => playANote(ctx, n.f, now + n.s * eighth, n.d * eighth, 'triangle', 0.22));
     }
 
     function playBusyNG() {
@@ -222,9 +222,9 @@
 
       playVocalMelody(ctx, now, eighth);
 
-      // Busy 8th-note chord strumming non-stop
+      // Busy 8th-note chord strumming non-stop (same progression: C -> G7 -> C)
       for (let i = 0; i < 16; i++) {
-        const chord = i < 8 ? [261.63, 329.63, 392.00] : [196.00, 293.66, 392.00];
+        const chord = (i < 8 || i >= 11) ? [261.63, 329.63, 392.00] : [196.00, 293.66, 349.23];
         chord.forEach(f => playANote(ctx, f, now + i * eighth, eighth * 0.72, 'sawtooth', 0.045));
       }
     }
@@ -239,18 +239,22 @@
 
       playVocalMelody(ctx, now, eighth);
 
-      // Bar 1-2: C (White note support on 0..3.5, then gentle arpeggio fill on 4..7)
-      [130.81, 261.63, 329.63, 392.00].forEach(f => playANote(ctx, f, now + 0 * eighth, 7.6 * eighth, 'sine', 0.075));
-      [261.63, 329.63, 392.00, 523.25].forEach((f, idx) => {
-        playANote(ctx, f, now + (4.5 + idx * 0.8) * eighth, 1.0 * eighth, 'sine', 0.11);
-      });
+      // Bar 1: C white-note pad on 0..7.8, then rhythmic 8th-note arpeggio fill strictly in the gap (5, 6, 7)
+      [130.81, 196.00, 261.63, 329.63].forEach(f => playANote(ctx, f, now + 0 * eighth, 7.8 * eighth, 'sine', 0.075));
+      [
+        { s: 5, d: 0.95, f: 329.63 }, // E4
+        { s: 6, d: 0.95, f: 392.00 }, // G4
+        { s: 7, d: 1.10, f: 523.25 }  // C5
+      ].forEach(n => playANote(ctx, n.f, now + n.s * eighth, n.d * eighth, 'sine', 0.11));
 
-      // Bar 3-4: G -> C (White note support on 8..11.5, then gentle arpeggio fill on 12..15)
-      [196.00, 293.66, 392.00].forEach(f => playANote(ctx, f, now + 8 * eighth, 3.6 * eighth, 'sine', 0.075));
-      [130.81, 261.63, 329.63, 392.00].forEach(f => playANote(ctx, f, now + 11.6 * eighth, 4.4 * eighth, 'sine', 0.075));
-      [392.00, 329.63, 261.63, 523.25].forEach((f, idx) => {
-        playANote(ctx, f, now + (12.5 + idx * 0.8) * eighth, 1.2 * eighth, 'sine', 0.11);
-      });
+      // Bar 2: G7 white-note pad on 8..10.9, resolve to C at 11, then gentle arpeggio fill strictly in the gap (13, 14, 15)
+      [196.00, 293.66, 349.23].forEach(f => playANote(ctx, f, now + 8 * eighth, 2.9 * eighth, 'sine', 0.075));
+      [130.81, 196.00, 261.63, 329.63].forEach(f => playANote(ctx, f, now + 11 * eighth, 5.2 * eighth, 'sine', 0.075));
+      [
+        { s: 13, d: 0.95, f: 329.63 }, // E4
+        { s: 14, d: 0.95, f: 392.00 }, // G4
+        { s: 15, d: 1.80, f: 523.25 }  // C5
+      ].forEach(n => playANote(ctx, n.f, now + n.s * eighth, n.d * eighth, 'sine', 0.11));
     }
   </script>
 </body>
