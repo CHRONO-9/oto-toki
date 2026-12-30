@@ -1,4 +1,4 @@
-// Shared Flute Quartet Practice Studio (Exact Piecewise Bar Playhead + Click-to-Seek)
+// Shared Flute Quartet Practice Studio (Continuous Horizontal Scroll + Piecewise Bar Playhead + Click-to-Seek)
 (function () {
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -22,10 +22,12 @@
     let isPlaying = false;
     let startCtxTime = 0;
     let startOffset = 0;
-    let durationSec = Math.round((song.measures * song.beats * 60) / song.tempo);
+    let durationSec = song.wideScore && song.wideScore.timings.length
+      ? song.wideScore.timings[song.wideScore.timings.length - 1][1]
+      : Math.round((song.measures * song.beats * 60) / song.tempo);
     let rafId = null;
 
-    let viewMode = 'system';
+    let viewMode = song.wideScore ? 'scroll' : 'system';
     let curSys = 1;
     let curPage = 1;
     let autoTurn = true;
@@ -80,9 +82,13 @@
       <section class="ep-score-card" aria-label="楽譜ビューアー">
         <div class="ep-score-bar">
           <div class="ep-score-nav">
-            <button type="button" class="ep-pg-btn" id="ep-prev-pg">◀ 前の段</button>
-            <span class="ep-pg-info" id="ep-pg-info">1 / ${song.systems.length} 段</span>
-            <button type="button" class="ep-pg-btn" id="ep-next-pg">次の段 ▶</button>
+            <button type="button" class="ep-pg-btn" id="ep-prev-pg">◀ 前の小節</button>
+            <span class="ep-pg-info" id="ep-pg-info">1 / ${song.measures} 小節</span>
+            <button type="button" class="ep-pg-btn" id="ep-next-pg">次の小節 ▶</button>
+            ${song.wideScore ? `
+              <button type="button" class="ep-opt-btn active" id="ep-auto-btn" title="再生に合わせて自動で横スクロール">自動追従 ON</button>
+              <button type="button" class="ep-opt-btn" id="ep-mode-btn" title="連続スクロール表示と段ごとの表示を切り替え">段表示に切替</button>
+            ` : ''}
           </div>
           <div class="ep-downloads">
             <a class="ep-dl ep-dl-pdf" href="${esc(song.pdf)}" target="_blank" rel="noopener">総譜 PDF</a>
@@ -126,11 +132,39 @@
 
     async function fetchSvgDoc(url) {
       if (svgCache[url]) return svgCache[url];
-      const txt = await (await fetch(url + '?v=20261228g')).text();
+      const txt = await (await fetch(url + '?v=20261230a')).text();
       const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
       const svgEl = doc.documentElement;
       svgCache[url] = svgEl;
       return svgEl;
+    }
+
+    function posToBarState(posSec) {
+      const ws = song.wideScore;
+      if (ws && ws.timings && ws.timings.length) {
+        const ts = ws.timings;
+        for (let i = 0; i < ts.length; i++) {
+          if (posSec < ts[i][1] || i === ts.length - 1) {
+            const dur = Math.max(0.001, ts[i][1] - ts[i][0]);
+            const frac = Math.max(0, Math.min(1, (posSec - ts[i][0]) / dur));
+            return { barIdx: i, frac, barFloat: i + frac };
+          }
+        }
+      }
+      const secPerBar = (song.beats * 60) / song.tempo;
+      const bf = Math.max(0, posSec / secPerBar);
+      const bi = Math.min(song.measures - 1, Math.floor(bf));
+      return { barIdx: bi, frac: bf - bi, barFloat: bf };
+    }
+
+    function barToSec(barIdx, frac) {
+      const ws = song.wideScore;
+      if (ws && ws.timings && ws.timings[barIdx]) {
+        const t = ws.timings[barIdx];
+        return t[0] + frac * (t[1] - t[0]);
+      }
+      const secPerBar = (song.beats * 60) / song.tempo;
+      return (barIdx + frac) * secPerBar;
     }
 
     function calcPlayheadX(sys, barFloat) {
@@ -163,26 +197,77 @@
         line.setAttribute('stroke-linecap', 'round');
         clone.appendChild(line);
 
-        // Click anywhere on current system to jump playback to that exact measure/beat!
         clone.addEventListener('click', async (ev) => {
           const rect = clone.getBoundingClientRect();
           const clickSvgX = ((ev.clientX - rect.left) / rect.width) * sys.vb[2];
           const xs = sys.barXs;
-          let targetBarFloat = sys.startBar - 1;
+          let targetBar = sys.startBar - 1;
+          let targetFrac = 0;
           for (let i = 0; i < xs.length - 1; i++) {
             if (clickSvgX <= xs[i + 1] || i === xs.length - 2) {
-              const f = Math.max(0, Math.min(1, (clickSvgX - xs[i]) / Math.max(1, xs[i + 1] - xs[i])));
-              targetBarFloat = (sys.startBar - 1) + i + f;
+              targetFrac = Math.max(0, Math.min(1, (clickSvgX - xs[i]) / Math.max(1, xs[i + 1] - xs[i])));
+              targetBar = (sys.startBar - 1) + i;
               break;
             }
           }
-          const secPerBar = (song.beats * 60) / song.tempo;
-          const targetSec = targetBarFloat * secPerBar;
+          const targetSec = barToSec(targetBar, targetFrac);
           await loadStems();
           if (isPlaying) startFromOffset(targetSec);
-          else { startOffset = targetSec; tickUI(); }
+          else { startOffset = targetSec; tickUI(true); }
         });
       }
+      return clone;
+    }
+
+    function buildWideScrollSvg(baseSvg, ws) {
+      const clone = baseSvg.cloneNode(true);
+      clone.setAttribute('viewBox', ws.vb.join(' '));
+      clone.removeAttribute('width');
+      clone.removeAttribute('height');
+      clone.setAttribute('class', 'ep-wide-svg');
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const hl = document.createElementNS(ns, 'rect');
+      hl.setAttribute('id', 'ep-scroll-hl');
+      hl.setAttribute('x', String(ws.barXs[0]));
+      hl.setAttribute('y', String(ws.staffY[0] - 18));
+      hl.setAttribute('width', String(Math.max(1, ws.barXs[1] - ws.barXs[0])));
+      hl.setAttribute('height', String(ws.staffY[1] - ws.staffY[0] + 36));
+      hl.setAttribute('fill', '#b45309');
+      hl.setAttribute('fill-opacity', '0.10');
+      clone.appendChild(hl);
+
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('id', 'ep-playhead');
+      line.setAttribute('x1', String(ws.barXs[0]));
+      line.setAttribute('x2', String(ws.barXs[0]));
+      line.setAttribute('y1', String(ws.staffY[0] - 24));
+      line.setAttribute('y2', String(ws.staffY[1] + 24));
+      line.setAttribute('stroke', '#b45309');
+      line.setAttribute('stroke-width', '5');
+      line.setAttribute('stroke-opacity', '0.85');
+      line.setAttribute('stroke-linecap', 'round');
+      clone.appendChild(line);
+
+      clone.addEventListener('click', async (ev) => {
+        const rect = clone.getBoundingClientRect();
+        const clickSvgX = ws.vb[0] + ((ev.clientX - rect.left) / rect.width) * ws.vb[2];
+        const xs = ws.barXs;
+        let targetBar = 0;
+        let targetFrac = 0;
+        for (let i = 0; i < xs.length - 1; i++) {
+          if (clickSvgX <= xs[i + 1] || i === xs.length - 2) {
+            targetFrac = Math.max(0, Math.min(1, (clickSvgX - xs[i]) / Math.max(1, xs[i + 1] - xs[i])));
+            targetBar = i;
+            break;
+          }
+        }
+        const targetSec = barToSec(targetBar, targetFrac);
+        await loadStems();
+        if (isPlaying) startFromOffset(targetSec);
+        else { startOffset = targetSec; tickUI(true); }
+      });
+
       return clone;
     }
 
@@ -191,10 +276,40 @@
       const info = document.getElementById('ep-pg-info');
       const prevBtn = document.getElementById('ep-prev-pg');
       const nextBtn = document.getElementById('ep-next-pg');
+      const modeBtn = document.getElementById('ep-mode-btn');
 
-      if (viewMode === 'system') {
+      if (modeBtn) {
+        modeBtn.textContent = viewMode === 'scroll' ? '段表示に切替' : 'スクロール表示に切替';
+        modeBtn.classList.toggle('active', viewMode === 'scroll');
+      }
+
+      if (viewMode === 'scroll' && song.wideScore) {
+        const ws = song.wideScore;
+        prevBtn.textContent = '◀ 前の小節';
+        nextBtn.textContent = '次の小節 ▶';
+        const st = posToBarState(currentPosition());
+        info.textContent = `${st.barIdx + 1} / ${song.measures} 小節`;
+        prevBtn.disabled = st.barIdx <= 0;
+        nextBtn.disabled = st.barIdx >= song.measures - 1;
+
+        const baseSvg = await fetchSvgDoc(ws.svg);
+        const wrap = document.createElement('div');
+        wrap.className = 'ep-scroll-wrap';
+        wrap.innerHTML = `<div class="ep-sys-label"><span>▶ 連続横スクロール譜面（全${song.measures}小節）</span><span>楽譜クリックで任意の位置から再生・左右スクロール可</span></div>`;
+
+        const vp = document.createElement('div');
+        vp.className = 'ep-scroll-viewport';
+        vp.id = 'ep-scroll-viewport';
+        vp.appendChild(buildWideScrollSvg(baseSvg, ws));
+        wrap.appendChild(vp);
+
+        stage.innerHTML = '';
+        stage.appendChild(wrap);
+        updatePlayhead(st, true);
+      } else if (viewMode === 'system') {
+        prevBtn.textContent = '◀ 前の段';
+        nextBtn.textContent = '次の段 ▶';
         const sys = song.systems[curSys - 1];
-        const nextSys = song.systems[curSys] || null;
         info.textContent = `${curSys} / ${song.systems.length} 段（${sys.startBar}〜${sys.endBar}小節）`;
         prevBtn.disabled = curSys <= 1;
         nextBtn.disabled = curSys >= song.systems.length;
@@ -208,28 +323,7 @@
         stage.innerHTML = '';
         stage.appendChild(curWrap);
 
-        const secPerBar = (song.beats * 60) / song.tempo;
-        updatePlayhead(currentPosition() / secPerBar);
-      } else if (viewMode === 'page') {
-        const p = song.pages[curPage - 1];
-        info.textContent = `${curPage} / ${song.pages.length} ページ`;
-        prevBtn.disabled = curPage <= 1;
-        nextBtn.disabled = curPage >= song.pages.length;
-        stage.innerHTML = `
-          <div class="ep-page-wrap">
-            <img src="${esc(p.img)}" alt="${esc(song.title)} ${curPage}ページ" class="ep-page-img">
-          </div>
-        `;
-      } else {
-        info.textContent = `全 ${song.pages.length} ページ`;
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        stage.innerHTML = song.pages.map((p, i) => `
-          <div class="ep-page-wrap">
-            <div class="ep-page-caption">Page ${i + 1} / ${song.pages.length}（${p.startBar}〜${p.endBar}小節）</div>
-            <img src="${esc(p.img)}" alt="${esc(song.title)} ${i + 1}ページ" class="ep-page-img">
-          </div>
-        `).join('');
+        updatePlayhead(posToBarState(currentPosition()), true);
       }
     }
 
@@ -245,25 +339,60 @@
       return Math.min(durationSec, startOffset + (audioCtx.currentTime - startCtxTime) * speed);
     }
 
-    function updatePlayhead(barFloat) {
-      if (viewMode !== 'system') return;
-      const sys = song.systems[curSys - 1];
-      const ph = document.getElementById('ep-playhead');
-      if (!sys || !ph) return;
-      const x = calcPlayheadX(sys, barFloat);
-      ph.setAttribute('x1', x.toFixed(1));
-      ph.setAttribute('x2', x.toFixed(1));
+    function updatePlayhead(barState, snapScroll) {
+      if (viewMode === 'scroll' && song.wideScore) {
+        const ws = song.wideScore;
+        const ph = document.getElementById('ep-playhead');
+        const hl = document.getElementById('ep-scroll-hl');
+        const vp = document.getElementById('ep-scroll-viewport');
+        if (!ph || !vp) return;
+
+        const bi = Math.min(ws.barXs.length - 2, Math.max(0, barState.barIdx));
+        const x0 = ws.barXs[bi];
+        const x1 = ws.barXs[bi + 1];
+        const curX = x0 + barState.frac * (x1 - x0);
+        ph.setAttribute('x1', curX.toFixed(1));
+        ph.setAttribute('x2', curX.toFixed(1));
+
+        if (hl) {
+          hl.setAttribute('x', x0.toFixed(1));
+          hl.setAttribute('width', Math.max(1, x1 - x0).toFixed(1));
+        }
+
+        if (autoTurn || snapScroll) {
+          const svgEl = vp.querySelector('svg');
+          if (svgEl) {
+            const rect = svgEl.getBoundingClientRect();
+            if (rect.width > 0 && vp.clientWidth > 0) {
+              const curPx = ((curX - ws.vb[0]) / ws.vb[2]) * rect.width;
+              const maxScroll = Math.max(0, rect.width - vp.clientWidth);
+              const targetLeft = Math.max(0, Math.min(maxScroll, curPx - vp.clientWidth * 0.32));
+              if (snapScroll || Math.abs(targetLeft - vp.scrollLeft) > 220) {
+                vp.scrollLeft = targetLeft;
+              } else {
+                vp.scrollLeft += (targetLeft - vp.scrollLeft) * 0.14;
+              }
+            }
+          }
+        }
+      } else if (viewMode === 'system') {
+        const sys = song.systems[curSys - 1];
+        const ph = document.getElementById('ep-playhead');
+        if (!sys || !ph) return;
+        const x = calcPlayheadX(sys, barState.barFloat);
+        ph.setAttribute('x1', x.toFixed(1));
+        ph.setAttribute('x2', x.toFixed(1));
+      }
     }
 
-    function tickUI() {
+    function tickUI(snapScroll) {
       const pos = currentPosition();
       const ratio = durationSec > 0 ? Math.min(1, pos / durationSec) : 0;
       document.getElementById('ep-seek').value = Math.round(ratio * 1000);
       document.getElementById('ep-time').textContent = `${fmtTime(pos / speed)} / ${fmtTime(durationSec / speed)}`;
 
-      const secPerBar = (song.beats * 60) / song.tempo;
-      const barFloat = pos / secPerBar;
-      const bar = Math.min(song.measures, Math.max(1, Math.floor(barFloat) + 1));
+      const barState = posToBarState(pos);
+      const bar = Math.min(song.measures, Math.max(1, barState.barIdx + 1));
       let secInfo = song.sections[0];
       for (const s of song.sections) {
         if (bar >= s.start) secInfo = s;
@@ -272,24 +401,23 @@
       document.getElementById('ep-status').textContent =
         `${bar}/${song.measures}小節 ｜ ${secInfo.label} ｜ ${secInfo.key} ｜ ♪=${bpm}`;
 
-      if (autoTurn && isPlaying) {
-        if (viewMode === 'system') {
-          const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
-          if (sIdx >= 0 && sIdx + 1 !== curSys) {
-            curSys = sIdx + 1;
-            renderScoreView();
-          }
-        } else if (viewMode === 'page') {
-          const pIdx = song.pages.findIndex((p) => bar >= p.startBar && bar <= p.endBar);
-          if (pIdx >= 0 && pIdx + 1 !== curPage) {
-            curPage = pIdx + 1;
-            renderScoreView();
-          }
+      if (viewMode === 'scroll') {
+        const info = document.getElementById('ep-pg-info');
+        const prevBtn = document.getElementById('ep-prev-pg');
+        const nextBtn = document.getElementById('ep-next-pg');
+        if (info) info.textContent = `${bar} / ${song.measures} 小節`;
+        if (prevBtn) prevBtn.disabled = bar <= 1;
+        if (nextBtn) nextBtn.disabled = bar >= song.measures;
+      } else if (autoTurn && isPlaying && viewMode === 'system') {
+        const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
+        if (sIdx >= 0 && sIdx + 1 !== curSys) {
+          curSys = sIdx + 1;
+          renderScoreView();
         }
       }
-      updatePlayhead(barFloat);
+      updatePlayhead(barState, !!snapScroll);
 
-      if (isPlaying) rafId = requestAnimationFrame(tickUI);
+      if (isPlaying) rafId = requestAnimationFrame(() => tickUI(false));
     }
 
     function updatePlayBtn() {
@@ -326,7 +454,7 @@
 
       isPlaying = true;
       updatePlayBtn();
-      tickUI();
+      tickUI(true);
     }
 
     function stopPlayback() {
@@ -334,7 +462,7 @@
       startOffset = 0;
       stopSourcesOnly();
       updatePlayBtn();
-      tickUI();
+      tickUI(true);
     }
 
     function syncMuteUI() {
@@ -355,7 +483,7 @@
         isPlaying = false;
         stopSourcesOnly();
         updatePlayBtn();
-        tickUI();
+        tickUI(false);
       } else {
         await loadStems();
         startFromOffset(startOffset);
@@ -374,7 +502,7 @@
         speed = spd;
         sources.forEach((s) => { try { s.playbackRate.value = spd; } catch (e) {} });
         document.querySelectorAll('.ep-spd-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.spd) === spd));
-        tickUI();
+        tickUI(false);
       });
     });
 
@@ -409,15 +537,58 @@
       await loadStems();
       const target = ratio * durationSec;
       if (isPlaying) startFromOffset(target);
-      else { startOffset = target; tickUI(); }
+      else { startOffset = target; tickUI(true); }
     });
 
-    document.getElementById('ep-prev-pg').addEventListener('click', () => {
-      if (curSys > 1) { curSys--; renderScoreView(); }
+    document.getElementById('ep-prev-pg').addEventListener('click', async () => {
+      if (viewMode === 'scroll') {
+        const st = posToBarState(currentPosition());
+        const targetBar = Math.max(0, st.barIdx - 1);
+        const targetSec = barToSec(targetBar, 0);
+        if (isPlaying) startFromOffset(targetSec);
+        else { startOffset = targetSec; tickUI(true); }
+      } else if (curSys > 1) {
+        curSys--;
+        renderScoreView();
+      }
     });
-    document.getElementById('ep-next-pg').addEventListener('click', () => {
-      if (curSys < song.systems.length) { curSys++; renderScoreView(); }
+
+    document.getElementById('ep-next-pg').addEventListener('click', async () => {
+      if (viewMode === 'scroll') {
+        const st = posToBarState(currentPosition());
+        const targetBar = Math.min(song.measures - 1, st.barIdx + 1);
+        const targetSec = barToSec(targetBar, 0);
+        if (isPlaying) startFromOffset(targetSec);
+        else { startOffset = targetSec; tickUI(true); }
+      } else if (curSys < song.systems.length) {
+        curSys++;
+        renderScoreView();
+      }
     });
+
+    const autoBtn = document.getElementById('ep-auto-btn');
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        autoTurn = !autoTurn;
+        autoBtn.textContent = autoTurn ? '自動追従 ON' : '自動追従 OFF';
+        autoBtn.classList.toggle('active', autoTurn);
+        if (autoTurn) tickUI(true);
+      });
+    }
+
+    const modeBtn = document.getElementById('ep-mode-btn');
+    if (modeBtn) {
+      modeBtn.addEventListener('click', () => {
+        viewMode = viewMode === 'scroll' ? 'system' : 'scroll';
+        if (viewMode === 'system') {
+          const st = posToBarState(currentPosition());
+          const bar = st.barIdx + 1;
+          const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
+          if (sIdx >= 0) curSys = sIdx + 1;
+        }
+        renderScoreView();
+      });
+    }
 
     renderScoreView();
   };

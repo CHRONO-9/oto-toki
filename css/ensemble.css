@@ -281,6 +281,35 @@
   background: #ffffff;
   cursor: pointer;
 }
+.ep-scroll-wrap {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #0f766e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+}
+.ep-scroll-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+.ep-wide-svg {
+  display: block;
+  height: 460px;
+  width: auto;
+  max-width: none;
+  background: #ffffff;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .ep-wide-svg {
+    height: 310px;
+  }
+}
 .ep-page-wrap {
   width: 100%;
   max-width: 900px;

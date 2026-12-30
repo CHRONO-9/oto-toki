@@ -53,6 +53,7 @@ STAFF_LINE = (226, 222, 217)
 INTRO_SEC = 5.5
 OUTRO_SEC = 5.0
 SAMPLE_RATE = 44100
+MUSESCORE_EXE = Path(r"C:\Program Files\MuseScore 4\bin\MuseScore4.exe")
 
 
 @dataclass
@@ -86,14 +87,14 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
 
 
 def parse_path_bbox(d: str) -> tuple[float, float, float, float] | None:
-    tokens = re.findall(r"[MLmlZzHhVv]|[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", d)
+    tokens = re.findall(r"[MLmlZzHhVvCcSsQqTt]|[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", d)
     xs, ys = [], []
     cx = cy = 0.0
     cmd = None
     i = 0
     while i < len(tokens):
         t = tokens[i]
-        if t in "MLmlZzHhVv":
+        if t in "MLmlZzHhVvCcSsQqTt":
             cmd = t
             i += 1
             continue
@@ -125,6 +126,43 @@ def parse_path_bbox(d: str) -> tuple[float, float, float, float] | None:
         elif cmd == "v":
             cy += float(tokens[i])
             i += 1
+        elif cmd == "C":
+            for k in (0, 2, 4):
+                xs.append(float(tokens[i + k]))
+                ys.append(float(tokens[i + k + 1]))
+            cx, cy = float(tokens[i + 4]), float(tokens[i + 5])
+            i += 6
+            continue
+        elif cmd == "c":
+            for k in (0, 2, 4):
+                xs.append(cx + float(tokens[i + k]))
+                ys.append(cy + float(tokens[i + k + 1]))
+            cx += float(tokens[i + 4])
+            cy += float(tokens[i + 5])
+            i += 6
+            continue
+        elif cmd in ("S", "Q"):
+            for k in (0, 2):
+                xs.append(float(tokens[i + k]))
+                ys.append(float(tokens[i + k + 1]))
+            cx, cy = float(tokens[i + 2]), float(tokens[i + 3])
+            i += 4
+            continue
+        elif cmd in ("s", "q"):
+            for k in (0, 2):
+                xs.append(cx + float(tokens[i + k]))
+                ys.append(cy + float(tokens[i + k + 1]))
+            cx += float(tokens[i + 2])
+            cy += float(tokens[i + 3])
+            i += 4
+            continue
+        elif cmd == "T":
+            cx, cy = float(tokens[i]), float(tokens[i + 1])
+            i += 2
+        elif cmd == "t":
+            cx += float(tokens[i])
+            cy += float(tokens[i + 1])
+            i += 2
         else:
             i += 1
             continue
@@ -288,6 +326,132 @@ def rasterize_svgs(svg_paths: list[Path], cache_dir: Path, scale: float = 1.0) -
             imgs.append(Image.open(png_path).convert("RGB"))
         browser.close()
     return imgs
+
+
+def export_wide_svg(xml_path: Path, cache_dir: Path, n_measures: int, staves_per_sys: int = 4) -> Path:
+    """Export a single-system continuous wide SVG from MusicXML via MuseScore 4."""
+    if not MUSESCORE_EXE.exists():
+        raise RuntimeError(f"MuseScore 4 not found at {MUSESCORE_EXE}")
+
+    wide_dir = cache_dir / "wide"
+    wide_dir.mkdir(parents=True, exist_ok=True)
+    svg_page1 = wide_dir / "page-1.svg"
+    if svg_page1.exists() and svg_page1.stat().st_mtime >= xml_path.stat().st_mtime:
+        return svg_page1
+
+    # Remove old wide SVGs if regenerating
+    for old in wide_dir.glob("page-*.svg"):
+        old.unlink()
+
+    width_tenths = max(20000, n_measures * 450)
+    height_tenths = max(1200, staves_per_sys * 300)
+
+    for attempt in range(3):
+        tree = ET.parse(xml_path)
+        root = tree.getroot()
+        for c in list(root.findall("credit")):
+            root.remove(c)
+        for part in root.findall("part"):
+            for m in part.findall("measure"):
+                for pr in list(m.findall("print")):
+                    pr.attrib.pop("new-system", None)
+                    pr.attrib.pop("new-page", None)
+                    if not pr.attrib and len(pr) == 0:
+                        m.remove(pr)
+
+        pl = root.find("./defaults/page-layout")
+        if pl is not None:
+            pw_el = pl.find("page-width")
+            ph_el = pl.find("page-height")
+            if pw_el is not None:
+                pw_el.text = str(width_tenths)
+            if ph_el is not None:
+                ph_el.text = str(height_tenths)
+
+        tmp_xml = wide_dir / "wide.musicxml"
+        tree.write(tmp_xml, encoding="utf-8", xml_declaration=True)
+        svg_out = wide_dir / "page.svg"
+        r = subprocess.run([str(MUSESCORE_EXE), "-o", str(svg_out), str(tmp_xml)], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"MuseScore 4 failed: {r.stderr}")
+
+        pages = sorted(wide_dir.glob("page-*.svg"))
+        if len(pages) == 1:
+            _, systems = extract_systems_from_svg(pages[0], staves_per_sys=staves_per_sys)
+            if len(systems) == 1:
+                return pages[0]
+        # Widen and retry if it wrapped onto multiple systems or pages
+        for old in pages:
+            old.unlink()
+        width_tenths = int(width_tenths * 1.6)
+
+    raise RuntimeError("Failed to export single-system wide SVG from MuseScore 4")
+
+
+def rasterize_wide_strip(
+    svg_path: Path,
+    cache_dir: Path,
+    crop_x0: float,
+    crop_y0: float,
+    crop_x1: float,
+    crop_y1: float,
+    target_height: int,
+) -> tuple[Image.Image, float]:
+    """Rasterize a wide single-system SVG into a crisp horizontal strip PNG using chunked viewBox."""
+    strip_path = cache_dir / "wide" / "strip.png"
+    svg_w = crop_x1 - crop_x0
+    svg_h = crop_y1 - crop_y0
+    scale = target_height / svg_h
+    total_px_w = max(1, int(round(svg_w * scale)))
+
+    if strip_path.exists() and strip_path.stat().st_mtime >= svg_path.stat().st_mtime:
+        cached = Image.open(strip_path).convert("RGB")
+        if cached.height == target_height and abs(cached.width - total_px_w) <= 2:
+            return cached, scale
+
+    svg_text = svg_path.read_text(encoding="utf-8")
+    # Strip existing viewBox/width/height attributes on root <svg> so we can tile cleanly
+    svg_body = re.sub(r'(<svg\b[^>]*?)\s+(?:viewBox|width|height)="[^"]*"', r"\1", svg_text, count=3)
+
+    strip = Image.new("RGB", (total_px_w, target_height), (255, 255, 255))
+    chunk_px = 4096
+    tmp_chunk = cache_dir / "wide" / "_chunk.png"
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": chunk_px, "height": target_height}, device_scale_factor=1)
+        x_px = 0
+        while x_px < total_px_w:
+            cw = min(chunk_px, total_px_w - x_px)
+            if cw != chunk_px:
+                page.set_viewport_size({"width": cw, "height": target_height})
+            vx0 = crop_x0 + x_px / scale
+            vw = cw / scale
+            paged_svg = re.sub(
+                r"<svg\b",
+                f'<svg viewBox="{vx0:.4f} {crop_y0:.4f} {vw:.4f} {svg_h:.4f}" preserveAspectRatio="none"',
+                svg_body,
+                count=1,
+            )
+            html = (
+                "<!doctype html><html><head><style>"
+                "html,body{margin:0;padding:0;background:#fff;overflow:hidden;}"
+                f"svg{{width:{cw}px;height:{target_height}px;display:block;}}"
+                "</style></head><body>"
+                f"{paged_svg}"
+                "</body></html>"
+            )
+            page.set_content(html, wait_until="load")
+            page.screenshot(path=str(tmp_chunk), full_page=False)
+            tile = Image.open(tmp_chunk).convert("RGB")
+            strip.paste(tile, (x_px, 0))
+            x_px += cw
+        browser.close()
+
+    if tmp_chunk.exists():
+        tmp_chunk.unlink()
+    strip.save(strip_path)
+    return strip, scale
 
 
 def build_system_canvas(
@@ -543,14 +707,15 @@ def build_outro_card() -> Image.Image:
     font_headline = load_font(48, bold=True)
     font_search = load_font(38, bold=True)
     font_sub = load_font(26, bold=False)
+    font_url = load_font(26, bold=False)
 
     draw_centered_text(d, H // 2 - 175, "オトトキ  |  音の仕組みを解き学ぶ、実践音楽理論ラボ", font_kicker, ACCENT)
     draw_centered_text(d, H // 2 - 102, "楽譜のダウンロード・パート別音源はこちら", font_headline, INK)
 
-    # Search pill box: [ 🔍 検索：オトトキ   |   oto-toki.com ]
-    pill_w, pill_h = 780, 86
+    # Search pill box: [ 🔍 検索：オトトキ ]
+    pill_w, pill_h = 540, 86
     px0 = (W - pill_w) // 2
-    py0 = H // 2 - 2
+    py0 = H // 2 - 8
     d.rounded_rectangle(
         [px0, py0, px0 + pill_w, py0 + pill_h],
         radius=pill_h // 2,
@@ -560,11 +725,11 @@ def build_outro_card() -> Image.Image:
     )
 
     # Magnifying glass icon inside pill
-    gx, gy = px0 + 48, py0 + pill_h // 2 - 3
+    gx, gy = px0 + 52, py0 + pill_h // 2 - 3
     d.ellipse([gx - 13, gy - 13, gx + 13, gy + 13], outline=ACCENT, width=4)
     d.line([gx + 9, gy + 9, gx + 20, gy + 20], fill=ACCENT, width=4)
 
-    pill_text = "検索：オトトキ  （oto-toki.com）"
+    pill_text = "検索：オトトキ"
     bbox = d.textbbox((0, 0), pill_text, font=font_search)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]
@@ -574,11 +739,12 @@ def build_outro_card() -> Image.Image:
 
     draw_centered_text(
         d,
-        H // 2 + 136,
+        H // 2 + 114,
         "パート別ミュート・テンポ調整プレイヤーで練習できます",
         font_sub,
         INK_MUTED,
     )
+    draw_centered_text(d, H // 2 + 162, "https://oto-toki.com", font_url, ACCENT)
     return img
 
 
@@ -590,20 +756,21 @@ def main() -> None:
     parser.add_argument("slug", help="e.g. 001_haru_ga_kita_flute_quartet")
     parser.add_argument("--title", default=None, help="Japanese display title")
     parser.add_argument("--subtitle", default="フルート四重奏（Fl.1 / Fl.2 / Alto / Bass）")
-    parser.add_argument("--fps", type=int, default=FPS)
+    parser.add_argument("--fps", type=int, default=None, help="Frame rate (default: 30 for system, 60 for scroll)")
     parser.add_argument("--audio", default="mix.mp3", help="Audio file inside audio/<slug>/")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--no-intro-outro", action="store_true", help="Skip 3s brand intro and outro cards")
     parser.add_argument("--jingle", type=int, default=3, choices=[1, 2, 3, 4], help="Intro jingle style (1-4)")
+    parser.add_argument("--mode", choices=["system", "scroll"], default="scroll", help="system=page-by-system, scroll=continuous horizontal scroll")
     args = parser.parse_args()
+    if args.fps is None:
+        args.fps = 60 if args.mode == "scroll" else FPS
 
     slug = args.slug
     xml_path = ENSEMBLES_DIR / f"{slug}.musicxml"
     audio_path = ENSEMBLES_DIR / "audio" / slug / args.audio
-    svg_paths = sorted((ENSEMBLES_DIR / "pages" / slug).glob("page-*.svg"))
     assert xml_path.exists(), f"Missing {xml_path}"
     assert audio_path.exists(), f"Missing {audio_path}"
-    assert svg_paths, f"No SVGs found for {slug}"
 
     title = args.title or slug
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -613,66 +780,148 @@ def main() -> None:
     total_audio_sec = get_audio_duration(audio_path)
     print(f"Song: {title} | Measures: {len(timings)} | BPM: {bpm:.0f} | Audio: {total_audio_sec:.2f}s | Music end: {timings[-1][1]:.2f}s")
 
-    # Build measure boxes across all pages/systems
-    measures: list[MeasureBox] = []
-    vb_sizes: list[tuple[float, float]] = []
-    m_idx = 0
-    for p_idx, sp in enumerate(svg_paths):
-        vb_size, systems = extract_systems_from_svg(sp)
-        vb_sizes.append(vb_size)
-        for s_idx, sys_info in enumerate(systems):
-            bar_xs = sys_info["bar_xs"]
-            crop_x0 = 35.0
-            crop_x1 = min(vb_size[0] - 35.0, sys_info["x1"] + 60.0)
-            for bi in range(len(bar_xs) - 1):
-                if m_idx >= len(timings):
-                    break
-                x_left = bar_xs[bi]
-                x_right = bar_xs[bi + 1]
-                # Start cursor at first notehead for measure 1 of a system (after clef/key/time)
-                if bi == 0 and sys_info["first_note_x"] is not None:
-                    x_left = max(x_left + 10, min(sys_info["first_note_x"], x_right - 40))
-                t0, t1 = timings[m_idx]
-                measures.append(
-                    MeasureBox(
-                        measure_num=m_idx + 1,
-                        page_idx=p_idx,
-                        sys_idx=s_idx,
-                        x0=x_left,
-                        x1=x_right,
-                        y0=sys_info["y0"],
-                        y1=sys_info["y1"],
-                        sys_x0=crop_x0,
-                        sys_x1=crop_x1,
-                        start_sec=t0,
-                        end_sec=t1,
-                    )
-                )
-                m_idx += 1
-
-    print(f"Mapped {len(measures)} / {len(timings)} measure boxes across {len(svg_paths)} pages.")
-    if len(measures) != len(timings):
-        raise RuntimeError(f"Measure mismatch: SVG={len(measures)}, MusicXML={len(timings)}")
-
-    # Render high-res page PNGs
     cache_dir = ROOT_DIR / "videos" / "_cache" / slug
-    print("Rendering SVG pages via Chromium...")
-    page_imgs = rasterize_svgs(svg_paths, cache_dir, scale=1.0)
-
-    # Pre-build crisp base canvas for each unique (page_idx, sys_idx)
-    sys_canvases: dict[tuple[int, int], tuple[Image.Image, dict]] = {}
-    for mb in measures:
-        key = (mb.page_idx, mb.sys_idx)
-        if key not in sys_canvases:
-            pad_top = 85.0
-            pad_bot = 85.0
-            crop_svg = (mb.sys_x0, mb.y0 - pad_top, mb.sys_x1, mb.y1 + pad_bot)
-            sys_canvases[key] = build_system_canvas(page_imgs[mb.page_idx], vb_sizes[mb.page_idx], crop_svg)
-
     font_title = load_font(38, bold=True)
     font_sub = load_font(22, bold=False)
     font_meta = load_font(26, bold=True)
     font_foot = load_font(20, bold=False)
+
+    measures: list[MeasureBox] = []
+    if args.mode == "scroll":
+        print("Exporting continuous single-system wide SVG via MuseScore 4...")
+        wide_svg = export_wide_svg(xml_path, cache_dir, len(timings))
+        vb_size, systems = extract_systems_from_svg(wide_svg)
+        assert len(systems) == 1, f"Expected 1 system in wide SVG, got {len(systems)}"
+        sys_info = systems[0]
+        bar_xs = sys_info["bar_xs"]
+        wide_root = ET.parse(wide_svg).getroot()
+        instr_x0s = []
+        for el in wide_root.iter():
+            if el.attrib.get("class") == "InstrumentName":
+                bb = parse_path_bbox(el.attrib.get("d", ""))
+                if bb:
+                    instr_x0s.append(bb[0])
+        left_ref = min(instr_x0s) - 35.0 if instr_x0s else sys_info["x0"] - 320.0
+        crop_x0 = max(0.0, min(sys_info["x0"] - 140.0, left_ref))
+        crop_x1 = min(vb_size[0], sys_info["x1"] + 60.0)
+        crop_y0 = max(0.0, sys_info["y0"] - 200.0)
+        crop_y1 = min(vb_size[1], sys_info["y1"] + 180.0)
+
+        for bi in range(len(bar_xs) - 1):
+            if bi >= len(timings):
+                break
+            x_left = bar_xs[bi]
+            x_right = bar_xs[bi + 1]
+            if bi == 0 and sys_info["first_note_x"] is not None:
+                x_left = max(x_left + 10, min(sys_info["first_note_x"], x_right - 40))
+            t0, t1 = timings[bi]
+            measures.append(
+                MeasureBox(
+                    measure_num=bi + 1,
+                    page_idx=0,
+                    sys_idx=0,
+                    x0=x_left,
+                    x1=x_right,
+                    y0=sys_info["y0"],
+                    y1=sys_info["y1"],
+                    sys_x0=crop_x0,
+                    sys_x1=crop_x1,
+                    start_sec=t0,
+                    end_sec=t1,
+                )
+            )
+        print(f"Mapped {len(measures)} / {len(timings)} measure boxes in wide SVG.")
+        if len(measures) != len(timings):
+            raise RuntimeError(f"Measure mismatch in wide SVG: SVG={len(measures)}, MusicXML={len(timings)}")
+
+        view_w = W - STAGE_PAD_X * 2
+        view_h = STAGE_H - STAGE_PAD_Y * 2
+        print("Rasterizing wide SVG strip via Chromium...")
+        strip_img, strip_scale = rasterize_wide_strip(
+            wide_svg, cache_dir, crop_x0, crop_y0, crop_x1, crop_y1, view_h
+        )
+        dest_x = STAGE_PAD_X
+        dest_y = HEADER_H + STAGE_PAD_Y
+
+        scroll_base = Image.new("RGB", (W, H), BG_COLOR)
+        sbd = ImageDraw.Draw(scroll_base)
+        pad = 10
+        sbd.rounded_rectangle(
+            [dest_x - pad, dest_y - pad, dest_x + view_w + pad, dest_y + view_h + pad],
+            radius=12,
+            fill=CARD_BG,
+            outline=LINE_COLOR,
+            width=2,
+        )
+        sbd.rectangle([0, 0, W, HEADER_H], fill=CARD_BG)
+        sbd.line([0, HEADER_H, W, HEADER_H], fill=LINE_COLOR, width=2)
+        sbd.text((48, 18), title, font=font_title, fill=INK)
+        sbd.text((48, 66), args.subtitle, font=font_sub, fill=INK_MUTED)
+        sbd.rectangle([0, H - FOOTER_H, W, H], fill=CARD_BG)
+        sbd.line([0, H - FOOTER_H, W, H - FOOTER_H], fill=LINE_COLOR, width=2)
+        bar_x0_f, bar_x1_f = 48, W - 290
+        bar_y_f = H - FOOTER_H // 2
+        sbd.rounded_rectangle([bar_x0_f, bar_y_f - 4, bar_x1_f, bar_y_f + 4], radius=4, fill=LINE_COLOR)
+        brand = "オトトキ"
+        bb = sbd.textbbox((0, 0), brand, font=font_foot)
+        sbd.text((W - 48 - (bb[2] - bb[0]), bar_y_f - 12), brand, font=font_foot, fill=INK_MUTED)
+    else:
+        svg_paths = sorted((ENSEMBLES_DIR / "pages" / slug).glob("page-*.svg"))
+        assert svg_paths, f"No SVGs found for {slug}"
+
+        # Build measure boxes across all pages/systems
+        vb_sizes: list[tuple[float, float]] = []
+        m_idx = 0
+        for p_idx, sp in enumerate(svg_paths):
+            vb_size, systems = extract_systems_from_svg(sp)
+            vb_sizes.append(vb_size)
+            for s_idx, sys_info in enumerate(systems):
+                bar_xs = sys_info["bar_xs"]
+                crop_x0 = 35.0
+                crop_x1 = min(vb_size[0] - 35.0, sys_info["x1"] + 60.0)
+                for bi in range(len(bar_xs) - 1):
+                    if m_idx >= len(timings):
+                        break
+                    x_left = bar_xs[bi]
+                    x_right = bar_xs[bi + 1]
+                    # Start cursor at first notehead for measure 1 of a system (after clef/key/time)
+                    if bi == 0 and sys_info["first_note_x"] is not None:
+                        x_left = max(x_left + 10, min(sys_info["first_note_x"], x_right - 40))
+                    t0, t1 = timings[m_idx]
+                    measures.append(
+                        MeasureBox(
+                            measure_num=m_idx + 1,
+                            page_idx=p_idx,
+                            sys_idx=s_idx,
+                            x0=x_left,
+                            x1=x_right,
+                            y0=sys_info["y0"],
+                            y1=sys_info["y1"],
+                            sys_x0=crop_x0,
+                            sys_x1=crop_x1,
+                            start_sec=t0,
+                            end_sec=t1,
+                        )
+                    )
+                    m_idx += 1
+
+        print(f"Mapped {len(measures)} / {len(timings)} measure boxes across {len(svg_paths)} pages.")
+        if len(measures) != len(timings):
+            raise RuntimeError(f"Measure mismatch: SVG={len(measures)}, MusicXML={len(timings)}")
+
+        # Render high-res page PNGs
+        print("Rendering SVG pages via Chromium...")
+        page_imgs = rasterize_svgs(svg_paths, cache_dir, scale=1.0)
+
+        # Pre-build crisp base canvas for each unique (page_idx, sys_idx)
+        sys_canvases: dict[tuple[int, int], tuple[Image.Image, dict]] = {}
+        for mb in measures:
+            key = (mb.page_idx, mb.sys_idx)
+            if key not in sys_canvases:
+                pad_top = 85.0
+                pad_bot = 85.0
+                crop_svg = (mb.sys_x0, mb.y0 - pad_top, mb.sys_x1, mb.y1 + pad_bot)
+                sys_canvases[key] = build_system_canvas(page_imgs[mb.page_idx], vb_sizes[mb.page_idx], crop_svg)
 
     total_main_frames = int(round(total_audio_sec * args.fps))
     with_cards = not args.no_intro_outro
@@ -747,41 +996,70 @@ def main() -> None:
                 return mb
         return measures[-1]
 
-    # Pre-draw static header/footer + measure highlight cache (huge speedup: no per-frame alpha_composite)
-    frame_cache_by_measure: dict[int, tuple[Image.Image, float, float, float, float]] = {}
-    for mb in measures:
-        base, mp = sys_canvases[(mb.page_idx, mb.sys_idx)]
-        sx0 = mp["dest_x"] + (mb.x0 - mp["cx0"]) * mp["scale_x"]
-        sx1 = mp["dest_x"] + (mb.x1 - mp["cx0"]) * mp["scale_x"]
-        sy0 = mp["dest_y"] + (mb.y0 - mp["cy0"]) * mp["scale_y"] - 14
-        sy1 = mp["dest_y"] + (mb.y1 - mp["cy0"]) * mp["scale_y"] + 14
+    if args.mode == "scroll":
+        anchor_x = int(view_w * 0.32)
+        max_cam_x = max(0, strip_img.width - view_w)
+        staff_sy0 = int(round((measures[0].y0 - crop_y0) * strip_scale)) - 14
+        staff_sy1 = int(round((measures[0].y1 - crop_y0) * strip_scale)) + 14
+        staff_sy0 = max(0, staff_sy0)
+        staff_sy1 = min(view_h, staff_sy1)
+        strip_arr = np.asarray(strip_img)
+        scroll_base_arr = np.asarray(scroll_base)
+        accent_rgb_u16 = np.array(ACCENT, dtype=np.uint16)
 
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        od = ImageDraw.Draw(ov)
-        od.rectangle([sx0, sy0, sx1, sy1], fill=ACCENT_FILL)
-        m_img = Image.alpha_composite(base.convert("RGBA"), ov).convert("RGB")
-        md = ImageDraw.Draw(m_img)
+        # Precompute smoothed camera trajectory (eliminates bar-width speed jumps + subpixel jitter)
+        raw_cams = np.zeros(total_main_frames, dtype=np.float64)
+        for fi_m in range(total_main_frames):
+            t_m = fi_m / args.fps
+            mb_m = find_measure(t_m)
+            pm = min(1.0, max(0.0, (t_m - mb_m.start_sec) / max(0.001, mb_m.end_sec - mb_m.start_sec)))
+            c_px = ((mb_m.x0 - crop_x0) + (mb_m.x1 - mb_m.x0) * pm) * strip_scale
+            raw_cams[fi_m] = np.clip(c_px - anchor_x, 0.0, float(max_cam_x))
 
-        # Static Header
-        md.rectangle([0, 0, W, HEADER_H], fill=CARD_BG)
-        md.line([0, HEADER_H, W, HEADER_H], fill=LINE_COLOR, width=2)
-        md.text((48, 18), title, font=font_title, fill=INK)
-        md.text((48, 66), args.subtitle, font=font_sub, fill=INK_MUTED)
-        meta_txt = f"{mb.measure_num} / {len(measures)}小節   |   ♩= {int(round(bpm))}"
-        bbox = md.textbbox((0, 0), meta_txt, font=font_meta)
-        md.text((W - 48 - (bbox[2] - bbox[0]), 36), meta_txt, font=font_meta, fill=ACCENT)
+        sigma = max(1.0, 1.5 * args.fps)
+        half_w = int(round(3.0 * sigma))
+        kx = np.arange(-half_w, half_w + 1, dtype=np.float64)
+        kernel = np.exp(-0.5 * (kx / sigma) ** 2)
+        kernel /= kernel.sum()
+        padded = np.pad(raw_cams, (half_w, half_w), mode="edge")
+        smooth_cams = np.convolve(padded, kernel, mode="valid")
+        smooth_cams = np.clip(np.maximum.accumulate(smooth_cams), 0.0, float(max_cam_x))
+    else:
+        # Pre-draw static header/footer + measure highlight cache (huge speedup: no per-frame alpha_composite)
+        frame_cache_by_measure: dict[int, tuple[Image.Image, float, float, float, float]] = {}
+        for mb in measures:
+            base, mp = sys_canvases[(mb.page_idx, mb.sys_idx)]
+            sx0 = mp["dest_x"] + (mb.x0 - mp["cx0"]) * mp["scale_x"]
+            sx1 = mp["dest_x"] + (mb.x1 - mp["cx0"]) * mp["scale_x"]
+            sy0 = mp["dest_y"] + (mb.y0 - mp["cy0"]) * mp["scale_y"] - 14
+            sy1 = mp["dest_y"] + (mb.y1 - mp["cy0"]) * mp["scale_y"] + 14
 
-        # Static Footer frame + brand
-        md.rectangle([0, H - FOOTER_H, W, H], fill=CARD_BG)
-        md.line([0, H - FOOTER_H, W, H - FOOTER_H], fill=LINE_COLOR, width=2)
-        bar_x0, bar_x1 = 48, W - 290
-        bar_y = H - FOOTER_H // 2
-        md.rounded_rectangle([bar_x0, bar_y - 4, bar_x1, bar_y + 4], radius=4, fill=LINE_COLOR)
-        brand = "オトトキ"
-        bb = md.textbbox((0, 0), brand, font=font_foot)
-        md.text((W - 48 - (bb[2] - bb[0]), bar_y - 12), brand, font=font_foot, fill=INK_MUTED)
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            od = ImageDraw.Draw(ov)
+            od.rectangle([sx0, sy0, sx1, sy1], fill=ACCENT_FILL)
+            m_img = Image.alpha_composite(base.convert("RGBA"), ov).convert("RGB")
+            md = ImageDraw.Draw(m_img)
 
-        frame_cache_by_measure[mb.measure_num] = (m_img, sx0, sx1, sy0, sy1)
+            # Static Header
+            md.rectangle([0, 0, W, HEADER_H], fill=CARD_BG)
+            md.line([0, HEADER_H, W, HEADER_H], fill=LINE_COLOR, width=2)
+            md.text((48, 18), title, font=font_title, fill=INK)
+            md.text((48, 66), args.subtitle, font=font_sub, fill=INK_MUTED)
+            meta_txt = f"{mb.measure_num} / {len(measures)}小節   |   ♩= {int(round(bpm))}"
+            bbox = md.textbbox((0, 0), meta_txt, font=font_meta)
+            md.text((W - 48 - (bbox[2] - bbox[0]), 36), meta_txt, font=font_meta, fill=ACCENT)
+
+            # Static Footer frame + brand
+            md.rectangle([0, H - FOOTER_H, W, H], fill=CARD_BG)
+            md.line([0, H - FOOTER_H, W, H - FOOTER_H], fill=LINE_COLOR, width=2)
+            bar_x0, bar_x1 = 48, W - 290
+            bar_y = H - FOOTER_H // 2
+            md.rounded_rectangle([bar_x0, bar_y - 4, bar_x1, bar_y + 4], radius=4, fill=LINE_COLOR)
+            brand = "オトトキ"
+            bb = md.textbbox((0, 0), brand, font=font_foot)
+            md.text((W - 48 - (bb[2] - bb[0]), bar_y - 12), brand, font=font_foot, fill=INK_MUTED)
+
+            frame_cache_by_measure[mb.measure_num] = (m_img, sx0, sx1, sy0, sy1)
 
     bar_x0, bar_x1 = 48, W - 290
     bar_y = H - FOOTER_H // 2
@@ -790,13 +1068,52 @@ def main() -> None:
     def render_main_frame(fi_main: int) -> Image.Image:
         t = fi_main / args.fps
         mb = find_measure(t)
-        m_img, sx0, sx1, sy0, sy1 = frame_cache_by_measure[mb.measure_num]
-        frame = m_img.copy()
-        d = ImageDraw.Draw(frame)
-
         prog_m = min(1.0, max(0.0, (t - mb.start_sec) / max(0.001, mb.end_sec - mb.start_sec)))
-        px = sx0 + (sx1 - sx0) * prog_m
-        d.rectangle([px - 2, sy0 - 4, px + 2, sy1 + 4], fill=ACCENT)
+
+        if args.mode == "scroll":
+            mb_px0 = (mb.x0 - crop_x0) * strip_scale
+            mb_px1 = (mb.x1 - crop_x0) * strip_scale
+            cur_px = mb_px0 + (mb_px1 - mb_px0) * prog_m
+            cam_x = float(smooth_cams[min(fi_main, len(smooth_cams) - 1)])
+
+            # Fast numpy uint16 subpixel horizontal slice
+            cam_xi = int(math.floor(cam_x))
+            w1 = int(round((cam_x - cam_xi) * 256))
+            w0 = 256 - w1
+            if cam_xi + view_w + 1 <= strip_arr.shape[1]:
+                a = strip_arr[:, cam_xi : cam_xi + view_w]
+                b = strip_arr[:, cam_xi + 1 : cam_xi + view_w + 1]
+                sv = ((a.astype(np.uint16) * w0 + b.astype(np.uint16) * w1) >> 8).astype(np.uint8)
+            else:
+                x_s = max(0, strip_arr.shape[1] - view_w)
+                sv = strip_arr[:, x_s : x_s + view_w].copy()
+
+            hx0 = max(0, int(round(mb_px0 - cam_x)))
+            hx1 = min(view_w, int(round(mb_px1 - cam_x)))
+            if hx1 > hx0 and staff_sy1 > staff_sy0:
+                reg = sv[staff_sy0:staff_sy1, hx0:hx1].astype(np.uint16)
+                sv[staff_sy0:staff_sy1, hx0:hx1] = ((reg * 228 + accent_rgb_u16 * 28) >> 8).astype(np.uint8)
+
+            frame_arr = scroll_base_arr.copy()
+            frame_arr[dest_y : dest_y + view_h, dest_x : dest_x + view_w] = sv
+            frame = Image.fromarray(frame_arr)
+            d = ImageDraw.Draw(frame)
+
+            # Header measure counter
+            meta_txt = f"{mb.measure_num} / {len(measures)}小節   |   ♩= {int(round(bpm))}"
+            bbox = d.textbbox((0, 0), meta_txt, font=font_meta)
+            d.text((W - 48 - (bbox[2] - bbox[0]), 36), meta_txt, font=font_meta, fill=ACCENT)
+
+            # Playhead cursor
+            px = dest_x + (cur_px - cam_x)
+            px = max(dest_x, min(dest_x + view_w, px))
+            d.rectangle([px - 2, dest_y + staff_sy0 - 4, px + 2, dest_y + staff_sy1 + 4], fill=ACCENT)
+        else:
+            m_img, sx0, sx1, sy0, sy1 = frame_cache_by_measure[mb.measure_num]
+            frame = m_img.copy()
+            d = ImageDraw.Draw(frame)
+            px = sx0 + (sx1 - sx0) * prog_m
+            d.rectangle([px - 2, sy0 - 4, px + 2, sy1 + 4], fill=ACCENT)
 
         overall_prog = min(1.0, max(0.0, t / total_audio_sec))
         fill_x = bar_x0 + (bar_x1 - bar_x0) * overall_prog
