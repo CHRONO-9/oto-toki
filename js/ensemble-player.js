@@ -31,6 +31,9 @@
     let curSys = 1;
     let curPage = 1;
     let autoTurn = true;
+    let cachedSvgW = 0;
+    let cachedVpW = 0;
+    let lastScrollUiMs = 0;
     const svgCache = {};
 
     const shortNames = ['Fl.1', 'Fl.2', 'Alto', 'Bass'];
@@ -332,6 +335,9 @@
 
         stage.innerHTML = '';
         stage.appendChild(wrap);
+        const svgEl = vp.querySelector('svg');
+        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+        cachedVpW = vp.clientWidth;
         updatePlayhead(st, true);
       } else if (viewMode === 'system') {
         prevBtn.textContent = '◀ 前の段';
@@ -387,17 +393,25 @@
         }
 
         if (autoTurn || snapScroll) {
-          const svgEl = vp.querySelector('svg');
-          if (svgEl) {
-            const rect = svgEl.getBoundingClientRect();
-            if (rect.width > 0 && vp.clientWidth > 0) {
-              const curPx = ((curX - ws.vb[0]) / ws.vb[2]) * rect.width;
-              const maxScroll = Math.max(0, rect.width - vp.clientWidth);
-              const targetLeft = Math.max(0, Math.min(maxScroll, curPx - vp.clientWidth * 0.32));
-              if (snapScroll || Math.abs(targetLeft - vp.scrollLeft) > 220) {
-                vp.scrollLeft = targetLeft;
-              } else {
-                vp.scrollLeft += (targetLeft - vp.scrollLeft) * 0.14;
+          if (cachedSvgW <= 0 || cachedVpW <= 0) {
+            const svgEl = vp.querySelector('svg');
+            cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+            cachedVpW = vp.clientWidth;
+          }
+          if (cachedSvgW > 0 && cachedVpW > 0) {
+            const curPx = ((curX - ws.vb[0]) / ws.vb[2]) * cachedSvgW;
+            const maxScroll = Math.max(0, cachedSvgW - cachedVpW);
+            const targetLeft = Math.max(0, Math.min(maxScroll, curPx - cachedVpW * 0.32));
+            if (snapScroll || Math.abs(targetLeft - vp.scrollLeft) > 220) {
+              vp.scrollLeft = targetLeft;
+            } else {
+              const nowMs = performance.now();
+              if (nowMs - lastScrollUiMs >= 30) {
+                lastScrollUiMs = nowMs;
+                const nextLeft = vp.scrollLeft + (targetLeft - vp.scrollLeft) * 0.22;
+                if (Math.abs(nextLeft - vp.scrollLeft) >= 0.5) {
+                  vp.scrollLeft = nextLeft;
+                }
               }
             }
           }
@@ -439,7 +453,16 @@
         const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
         if (sIdx >= 0 && sIdx + 1 !== curSys) {
           curSys = sIdx + 1;
-          renderScoreView();
+          window.addEventListener('resize', () => {
+      const vp = document.getElementById('ep-scroll-viewport');
+      if (vp) {
+        const svgEl = vp.querySelector('svg');
+        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+        cachedVpW = vp.clientWidth;
+      }
+    });
+
+    renderScoreView();
         }
       }
       updatePlayhead(barState, !!snapScroll);
@@ -582,7 +605,16 @@
         } else { startOffset = targetSec; tickUI(true); }
       } else if (curSys > 1) {
         curSys--;
-        renderScoreView();
+        window.addEventListener('resize', () => {
+      const vp = document.getElementById('ep-scroll-viewport');
+      if (vp) {
+        const svgEl = vp.querySelector('svg');
+        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+        cachedVpW = vp.clientWidth;
+      }
+    });
+
+    renderScoreView();
       }
     });
 
@@ -597,7 +629,16 @@
         } else { startOffset = targetSec; tickUI(true); }
       } else if (curSys < song.systems.length) {
         curSys++;
-        renderScoreView();
+        window.addEventListener('resize', () => {
+      const vp = document.getElementById('ep-scroll-viewport');
+      if (vp) {
+        const svgEl = vp.querySelector('svg');
+        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+        cachedVpW = vp.clientWidth;
+      }
+    });
+
+    renderScoreView();
       }
     });
 
@@ -621,9 +662,27 @@
           const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
           if (sIdx >= 0) curSys = sIdx + 1;
         }
-        renderScoreView();
+        window.addEventListener('resize', () => {
+      const vp = document.getElementById('ep-scroll-viewport');
+      if (vp) {
+        const svgEl = vp.querySelector('svg');
+        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+        cachedVpW = vp.clientWidth;
+      }
+    });
+
+    renderScoreView();
       });
     }
+
+    window.addEventListener('resize', () => {
+      const vp = document.getElementById('ep-scroll-viewport');
+      if (vp) {
+        const svgEl = vp.querySelector('svg');
+        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
+        cachedVpW = vp.clientWidth;
+      }
+    });
 
     renderScoreView();
   };

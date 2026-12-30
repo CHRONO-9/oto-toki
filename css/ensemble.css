@@ -296,6 +296,7 @@
   background: #ffffff;
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 #f8fafc;
+  -webkit-overflow-scrolling: touch;
 }
 .ep-wide-svg {
   display: block;
@@ -304,6 +305,8 @@
   max-width: none;
   background: #ffffff;
   cursor: pointer;
+  will-change: transform;
+  shape-rendering: optimizeSpeed;
 }
 @media (max-width: 640px) {
   .ep-wide-svg {
