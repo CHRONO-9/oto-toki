@@ -1,1 +1,50 @@
-{}
+{
+  "001_haru_ga_kita_flute_quartet": {
+    "youtubeId": "aTVvbZ8043g",
+    "url": "https://youtu.be/aTVvbZ8043g",
+    "title": "春が来た（フルート四重奏）",
+    "privacy": "public"
+  },
+  "018_furusato_flute_quartet": {
+    "youtubeId": "fHnqiA4eRvM",
+    "url": "https://youtu.be/fHnqiA4eRvM",
+    "title": "故郷（フルート四重奏）",
+    "privacy": "public"
+  },
+  "042_kojo_no_tsuki_flute_quartet": {
+    "youtubeId": "CWOm-9HNqaE",
+    "url": "https://youtu.be/CWOm-9HNqaE",
+    "title": "荒城の月（フルート四重奏）",
+    "privacy": "public"
+  },
+  "041_hana_flute_quartet": {
+    "youtubeId": "Qj3AXRuivRA",
+    "url": "https://youtu.be/Qj3AXRuivRA",
+    "title": "花（フルート四重奏）",
+    "privacy": "public"
+  },
+  "016_fuyugeshiki_flute_quartet": {
+    "youtubeId": "X3Cgwvk0gLc",
+    "url": "https://youtu.be/X3Cgwvk0gLc",
+    "title": "冬景色（フルート四重奏）",
+    "privacy": "public"
+  },
+  "084_hanyu_no_yado_flute_quartet": {
+    "youtubeId": "fR4RQY9i1_c",
+    "url": "https://youtu.be/fR4RQY9i1_c",
+    "title": "埴生の宿（フルート四重奏）",
+    "privacy": "public"
+  },
+  "068_hamabe_no_uta_flute_quartet": {
+    "youtubeId": "5hJpYZx2eYo",
+    "url": "https://youtu.be/5hJpYZx2eYo",
+    "title": "浜辺の歌（フルート四重奏）",
+    "privacy": "public"
+  },
+  "048_akatombo_flute_quartet": {
+    "youtubeId": "2bfAk7KTg1Y",
+    "url": "https://youtu.be/2bfAk7KTg1Y",
+    "title": "赤とんぼ（フルート四重奏）",
+    "privacy": "public"
+  }
+}
