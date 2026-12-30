@@ -1203,6 +1203,18 @@ window.SOUNDHACK_ARTICLES = [
     title: "転調・借用和音・アドリブへの架け橋 — 「do」が引っ越す瞬間を味わう",
     practice: "練習：耳トレアプリ（Lv5：変化音含む）で fi・le・te の響きを聴き分け、II-V-I のガイドトーン解決を鍵盤で弾く",
     related: ["article-87", "article-74", "article-75", "article-68"]
+  },
+  {
+    id: "article-89",
+    url: "article-89.html",
+    date: "2026-12-30",
+    level: "lv5",
+    difficulty: 4,
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "リードシートは、譜面じゃなく練習の設計図だった",
+    practice: "練習：無料リードシート集から1曲選び、①ルート＋3度・7度で伴奏 ②1か所を II–V や裏コードに置換 ③最後の4小節をイントロにして弾く",
+    related: ["article-62", "article-73", "article-68", "article-88"]
   }
 ];
 
