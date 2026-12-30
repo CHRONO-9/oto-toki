@@ -2378,3 +2378,31 @@ img, canvas {
     padding-bottom: 4px;
   }
 }
+
+/* Home page wide 3-column tile layout */
+.home-wide .hero,
+.home-wide .container {
+  max-width: 1080px;
+}
+
+.home-wide .course-tile-grid,
+.home-wide .level-tile-grid,
+.home-wide .app-tile-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 960px) {
+  .home-wide .course-tile-grid,
+  .home-wide .level-tile-grid,
+  .home-wide .app-tile-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-wide .course-tile-grid,
+  .home-wide .level-tile-grid,
+  .home-wide .app-tile-grid {
+    grid-template-columns: 1fr;
+  }
+}
