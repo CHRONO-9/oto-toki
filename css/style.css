@@ -2380,9 +2380,25 @@ img, canvas {
 }
 
 /* Home page wide 3-column tile layout */
-.home-wide .hero,
+.home-wide .header-inner,
 .home-wide .container {
   max-width: 1080px;
+}
+
+.home-wide .hero {
+  max-width: 820px;
+  text-align: center;
+}
+
+.home-wide .hero-lead {
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+.home-wide .philosophy-quote {
+  max-width: 760px;
+  margin: 0 auto;
+  border-radius: 8px;
 }
 
 .home-wide .course-tile-grid,
@@ -2400,6 +2416,9 @@ img, canvas {
 }
 
 @media (max-width: 640px) {
+  .home-wide .hero {
+    text-align: left;
+  }
   .home-wide .course-tile-grid,
   .home-wide .level-tile-grid,
   .home-wide .app-tile-grid {
