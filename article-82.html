@@ -201,14 +201,16 @@
       const g = ctx.createGain();
       o.type = type || 'triangle';
       o.frequency.setValueAtTime(nFreq(midi), t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.02);
-      g.gain.setValueAtTime(vol || 0.14, Math.max(t + 0.03, t + dur - 0.05));
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      const peak = vol || 0.14;
+      g.gain.setValueAtTime(0.0008, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.018);
+      // Natural piano-like decay instead of abrupt flat cutoff
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0008, peak * 0.28), t + dur * 0.72);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.08);
       o.connect(g);
       g.connect(ctx.destination);
       o.start(t);
-      o.stop(t + dur + 0.02);
+      o.stop(t + dur + 0.12);
       aNodes.push(o);
     }
     function setStatus(msg) {
@@ -223,71 +225,85 @@
       stopExp();
       const ctx = window.getSharedAudioCtx();
       const now = ctx.currentTime + 0.05;
+      const q = 0.44; // 1 beat (~136 bpm feel for 2-bar phrase, or 8th-note = q/2)
+      const e = q;     // 1 step = 0.44s
       setStatus('① そのまま1回：伴奏も展開もなく、単音メロディだけで終わってしまいます');
-      // Melody in C: E4 G4 A4 G4 | E4 D4 C4--
+      // 2-bar phrase in C: E4 G4 A4 G4 | E4 D4 C4---
       const mel = [
-        [0.0, 0.34, 64], [0.36, 0.34, 67], [0.72, 0.34, 69], [1.08, 0.34, 67],
-        [1.44, 0.34, 64], [1.80, 0.34, 62], [2.16, 0.85, 60]
+        [0, 1.0, 64], [1, 1.0, 67], [2, 1.0, 69], [3, 1.0, 67],
+        [4, 1.0, 64], [5, 1.0, 62], [6, 2.2, 60]
       ];
-      mel.forEach(([t, d, m]) => playVoice(ctx, m, now + t, d, 'triangle', 0.16));
+      mel.forEach(([step, dur, m]) => playVoice(ctx, m, now + step * e, dur * e, 'triangle', 0.17));
     }
 
     function playConcertArc() {
       stopExp();
       const ctx = window.getSharedAudioCtx();
       const now = ctx.currentTime + 0.05;
-      const playChord = (t, d, notes, vol) => notes.forEach(m => playVoice(ctx, m, now + t, d, 'sine', vol || 0.065));
+      const e = 0.42; // unified rhythmic grid across all 5 blocks!
+      const at = (step) => step * e;
+      const playPad = (step, durSteps, notes, vol) => {
+        notes.forEach(m => playVoice(ctx, m, now + at(step), durSteps * e, 'sine', vol || 0.065));
+      };
+      const playMel = (step, durSteps, midi, vol) => {
+        playVoice(ctx, midi, now + at(step), durSteps * e, 'triangle', vol || 0.16);
+      };
 
-      // 1. Intro (0.0 - 1.5s): Dm7 -> G7 half cadence
-      schedStatus(0, '【Intro】V7（G7）の半終止で「これから始まる」期待感をつくる');
-      playChord(0.0, 0.65, [50, 57, 60, 65], 0.06); // Dm7
-      playVoice(ctx, 69, now + 0.0, 0.32, 'triangle', 0.12);
-      playVoice(ctx, 65, now + 0.34, 0.32, 'triangle', 0.12);
-      playChord(0.7, 0.78, [43, 55, 59, 62, 65], 0.065); // G7
-      playVoice(ctx, 71, now + 0.7, 0.75, 'triangle', 0.13);
+      // 1. Intro (steps 0..3): Dm7 -> G7 gentle lead-in
+      schedStatus(0, '【Intro】V7（G7）の半終止で自然に1番を呼び込む');
+      playPad(0, 2.1, [50, 57, 60, 65], 0.055); // Dm7
+      playMel(0, 1.0, 69, 0.12); // A4
+      playMel(1, 1.0, 65, 0.12); // F4
+      playPad(2, 2.1, [43, 55, 59, 62, 65], 0.06); // G7
+      playMel(2, 1.0, 67, 0.12); // G4
+      playMel(3, 1.0, 62, 0.11); // D4 -> smoothly steps to E4!
 
-      // 2. 1st Verse in C (1.6 - 4.4s): Same melody with warm C-F-G7-C backing
-      schedStatus(1600, '【1番 [A]】原調Cメジャー：同じメロディに温かい和音を添える');
-      const v1 = [
-        [1.60, 0.34, 64], [1.96, 0.34, 67], [2.32, 0.34, 69], [2.68, 0.34, 67],
-        [3.04, 0.34, 64], [3.40, 0.34, 62], [3.76, 0.72, 60]
-      ];
-      v1.forEach(([t, d, m]) => playVoice(ctx, m, now + t, d, 'triangle', 0.15));
-      playChord(1.60, 0.68, [48, 60, 64, 67], 0.06); // C
-      playChord(2.32, 0.68, [41, 57, 60, 65], 0.06); // F
-      playChord(3.04, 0.68, [43, 55, 59, 62], 0.06); // G
-      playChord(3.76, 0.72, [48, 55, 60, 64], 0.06); // C
+      // 2. 1st Verse in C (steps 4..11): Same melody with warm C - F - G7 - C
+      schedStatus(Math.round(at(4) * 1000), '【1番 [A]】原調Cメジャー：同じメロディに温かい和音を添える');
+      playPad(4, 2.1, [48, 60, 64, 67], 0.06); // C
+      playMel(4, 1.0, 64, 0.15); // E4
+      playMel(5, 1.0, 67, 0.15); // G4
+      playPad(6, 2.1, [41, 57, 60, 65], 0.06); // F
+      playMel(6, 1.0, 69, 0.15); // A4
+      playMel(7, 1.0, 67, 0.15); // G4
+      playPad(8, 2.1, [43, 55, 59, 62], 0.06); // G
+      playMel(8, 1.0, 64, 0.15); // E4
+      playMel(9, 1.0, 62, 0.15); // D4
+      playPad(10, 2.1, [48, 55, 60, 64], 0.06); // C
+      playMel(10, 1.8, 60, 0.15); // C4 (breathe slightly before bridge)
 
-      // 3. Bridge (4.6 - 6.0s): Am7 -> D7 modulation to G major!
-      schedStatus(4600, '【転調Bridge】Am7 → D7（新調へのII-V）でGメジャーへ橋渡し！');
-      playChord(4.60, 0.65, [45, 55, 60, 64], 0.065); // Am7
-      playVoice(ctx, 69, now + 4.60, 0.32, 'triangle', 0.12);
-      playVoice(ctx, 72, now + 4.94, 0.32, 'triangle', 0.12);
-      playChord(5.30, 0.75, [50, 57, 60, 66], 0.07);  // D7 (F#!)
-      playVoice(ctx, 74, now + 5.30, 0.34, 'triangle', 0.13);
-      playVoice(ctx, 78, now + 5.66, 0.34, 'triangle', 0.14);
+      // 3. Bridge (steps 12..15): Am7 -> D7 smooth voice-leading into G major
+      schedStatus(Math.round(at(12) * 1000), '【転調Bridge】Am7 → D7（新調へのII-V）で滑らかにGメジャーへ');
+      playPad(12, 2.1, [45, 55, 60, 64], 0.065); // Am7
+      playMel(12, 1.0, 64, 0.13); // E4
+      playMel(13, 1.0, 67, 0.13); // G4
+      playPad(14, 2.1, [50, 57, 60, 66], 0.07);  // D7 (F#)
+      playMel(14, 1.0, 69, 0.14); // A4
+      playMel(15, 1.0, 74, 0.15); // D5 (leads smoothly down/into B4!)
 
-      // 4. 2nd Verse Climax in G (6.1 - 8.9s): Same melody transposed UP to G major + fuller harmony!
-      schedStatus(6100, '【2番・クライマックス】新調Gメジャーへ転調！同じメロディが一段高く華やかに');
-      const v2 = [
-        [6.10, 0.34, 71], [6.46, 0.34, 74], [6.82, 0.34, 76], [7.18, 0.34, 74],
-        [7.54, 0.34, 71], [7.90, 0.34, 69], [8.26, 0.72, 67]
-      ];
-      v2.forEach(([t, d, m]) => playVoice(ctx, m, now + t, d, 'triangle', 0.17));
-      playChord(6.10, 0.68, [43, 55, 59, 62, 67], 0.07); // G
-      playChord(6.82, 0.68, [48, 55, 60, 64, 67], 0.07); // C
-      playChord(7.54, 0.68, [50, 57, 60, 66], 0.07);     // D7
-      playChord(8.26, 0.72, [43, 55, 59, 62], 0.07);     // G
+      // 4. 2nd Verse Climax in G (steps 16..23): Same melody transposed UP to G major!
+      schedStatus(Math.round(at(16) * 1000), '【2番・クライマックス】新調Gメジャーへ転調！同じメロディが一段高く華やかに');
+      playPad(16, 2.1, [43, 55, 59, 62, 67], 0.072); // G
+      playMel(16, 1.0, 71, 0.17); // B4
+      playMel(17, 1.0, 74, 0.17); // D5
+      playPad(18, 2.1, [48, 55, 60, 64, 67], 0.072); // C
+      playMel(18, 1.0, 76, 0.18); // E5
+      playMel(19, 1.0, 74, 0.17); // D5
+      playPad(20, 2.1, [50, 57, 60, 66], 0.072);     // D7
+      playMel(20, 1.0, 71, 0.17); // B4
+      playMel(21, 1.0, 69, 0.17); // A4
+      playPad(22, 2.1, [43, 55, 59, 62], 0.07);      // G
+      playMel(22, 1.8, 67, 0.16); // G4
 
-      // 5. Coda (9.1 - 11.3s): rit. cadence C -> D7 -> G
-      schedStatus(9100, '【Coda】少しテンポを落として（rit.）余韻を残して着地');
-      playChord(9.10, 0.55, [48, 55, 60, 64], 0.065); // C
-      playVoice(ctx, 76, now + 9.10, 0.52, 'triangle', 0.14);
-      playChord(9.70, 0.65, [50, 57, 60, 66], 0.065); // D7
-      playVoice(ctx, 74, now + 9.70, 0.30, 'triangle', 0.14);
-      playVoice(ctx, 78, now + 10.02, 0.32, 'triangle', 0.14);
-      playChord(10.40, 1.40, [43, 55, 59, 62, 67], 0.075); // G final
-      playVoice(ctx, 79, now + 10.40, 1.40, 'triangle', 0.16);
+      // 5. Coda (steps 24..28): Gentle ritardando cadence C -> D7 -> G
+      schedStatus(Math.round(at(24) * 1000), '【Coda】少しテンポを落として（rit.）余韻を残して着地');
+      playPad(24, 1.4, [48, 55, 60, 64], 0.065); // C
+      playMel(24, 1.2, 72, 0.15); // C5
+      playPad(25.3, 1.6, [50, 57, 60, 66], 0.065); // D7
+      playMel(25.3, 0.75, 71, 0.14); // B4
+      playMel(26.1, 0.75, 69, 0.14); // A4
+      playPad(26.9, 3.8, [43, 55, 59, 62, 67], 0.075); // G final
+      playMel(26.9, 3.8, 67, 0.16); // G4
     }
 
   </script>
