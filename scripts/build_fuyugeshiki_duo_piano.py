@@ -262,13 +262,17 @@ def render_assets_and_audio(xml_path: Path) -> None:
             for part in root.findall("part"):
                 if part.attrib["id"] == pid:
                     continue
-                for note in part.findall(".//note"):
-                    for tag in ("pitch", "chord", "tie", "notations"):
-                        el = note.find(tag)
-                        if el is not None:
-                            note.remove(el)
-                    if note.find("rest") is None:
-                        note.insert(0, ET.Element("rest"))
+                for meas in part.findall("measure"):
+                    for note in list(meas.findall("note")):
+                        if note.find("chord") is not None:
+                            meas.remove(note)
+                            continue
+                        for tag in ("pitch", "tie", "notations"):
+                            el = note.find(tag)
+                            if el is not None:
+                                note.remove(el)
+                        if note.find("rest") is None:
+                            note.insert(0, ET.Element("rest"))
             solo_xml = tmp / f"{sname}.musicxml"
             tree.write(solo_xml, encoding="utf-8", xml_declaration=True)
             wav_p = tmp / f"{sname}.wav"
