@@ -453,16 +453,7 @@
         const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
         if (sIdx >= 0 && sIdx + 1 !== curSys) {
           curSys = sIdx + 1;
-          window.addEventListener('resize', () => {
-      const vp = document.getElementById('ep-scroll-viewport');
-      if (vp) {
-        const svgEl = vp.querySelector('svg');
-        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
-        cachedVpW = vp.clientWidth;
-      }
-    });
-
-    renderScoreView();
+          renderScoreView();
         }
       }
       updatePlayhead(barState, !!snapScroll);
@@ -605,16 +596,7 @@
         } else { startOffset = targetSec; tickUI(true); }
       } else if (curSys > 1) {
         curSys--;
-        window.addEventListener('resize', () => {
-      const vp = document.getElementById('ep-scroll-viewport');
-      if (vp) {
-        const svgEl = vp.querySelector('svg');
-        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
-        cachedVpW = vp.clientWidth;
-      }
-    });
-
-    renderScoreView();
+        renderScoreView();
       }
     });
 
@@ -629,16 +611,7 @@
         } else { startOffset = targetSec; tickUI(true); }
       } else if (curSys < song.systems.length) {
         curSys++;
-        window.addEventListener('resize', () => {
-      const vp = document.getElementById('ep-scroll-viewport');
-      if (vp) {
-        const svgEl = vp.querySelector('svg');
-        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
-        cachedVpW = vp.clientWidth;
-      }
-    });
-
-    renderScoreView();
+        renderScoreView();
       }
     });
 
@@ -662,18 +635,34 @@
           const sIdx = song.systems.findIndex((s) => bar >= s.startBar && bar <= s.endBar);
           if (sIdx >= 0) curSys = sIdx + 1;
         }
-        window.addEventListener('resize', () => {
-      const vp = document.getElementById('ep-scroll-viewport');
-      if (vp) {
-        const svgEl = vp.querySelector('svg');
-        cachedSvgW = svgEl ? svgEl.getBoundingClientRect().width : 0;
-        cachedVpW = vp.clientWidth;
-      }
-    });
-
-    renderScoreView();
+        renderScoreView();
       });
     }
+
+    document.addEventListener('keydown', async (e) => {
+      if (e.isComposing) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && e.target.type !== 'range')) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (isPlaying) {
+          startOffset = currentPosition();
+          isPlaying = false;
+          stopSourcesOnly();
+          updatePlayBtn();
+          tickUI(false);
+        } else {
+          const unlockP = unlockAudioSync();
+          await unlockP;
+          await loadStems();
+          await startFromOffset(startOffset);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        stopPlayback();
+      }
+    });
 
     window.addEventListener('resize', () => {
       const vp = document.getElementById('ep-scroll-viewport');
