@@ -154,9 +154,62 @@ def fetch_ga4(creds: Credentials, property_id: str, days: int) -> dict:
         },
     ).execute()
 
+    clean_filter = {
+        "orGroup": {
+            "expressions": [
+                {
+                    "filter": {
+                        "fieldName": "country",
+                        "stringFilter": {"matchType": "EXACT", "value": "Japan"},
+                    }
+                },
+                {
+                    "filter": {
+                        "fieldName": "sessionDefaultChannelGroup",
+                        "stringFilter": {"matchType": "EXACT", "value": "Organic Search"},
+                    }
+                },
+            ]
+        }
+    }
+
+    clean_overview = service.properties().runReport(
+        property=prop,
+        body={
+            "dateRanges": date_range,
+            "dimensionFilter": clean_filter,
+            "metrics": [
+                {"name": "activeUsers"},
+                {"name": "sessions"},
+                {"name": "engagedSessions"},
+                {"name": "engagementRate"},
+                {"name": "userEngagementDuration"},
+                {"name": "screenPageViews"},
+            ],
+        },
+    ).execute()
+
+    clean_pages = service.properties().runReport(
+        property=prop,
+        body={
+            "dateRanges": date_range,
+            "dimensionFilter": clean_filter,
+            "dimensions": [{"name": "pagePath"}],
+            "metrics": [
+                {"name": "screenPageViews"},
+                {"name": "activeUsers"},
+                {"name": "userEngagementDuration"},
+            ],
+            "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}],
+            "limit": 10,
+        },
+    ).execute()
+
     return {
         "property_id": property_id,
         "overview": overview,
+        "clean_overview": clean_overview,
+        "clean_pages": clean_pages,
         "channels": channels,
         "countries": countries,
         "pages": pages,
@@ -276,6 +329,25 @@ def print_report(ga4: dict, gsc: dict, days: int) -> None:
         print(f"  セッション: {int(sess)} / エンゲージ: {int(eng_sess)} ({eng_rate * 100:.2f}%)")
         print(f"  PV: {int(pv)} / 平均エンゲージメント時間: {_fmt_sec(eng_dur, active)}")
         print(f"  イベント: {int(events)} / キーイベント: {key_ev:.0f}")
+
+    print("\n  [実質読者サマリー (Japan または Organic Search / 海外ボット除外)]")
+    co_rows = _rows(ga4.get("clean_overview", {}))
+    if not co_rows:
+        print("    データなし")
+    else:
+        mv = [float(x["value"]) for x in co_rows[0]["metricValues"]]
+        active, sess, eng_sess, eng_rate, eng_dur, pv = mv
+        print(
+            f"    アクティブユーザー: {int(active)} / セッション: {int(sess)}"
+            f" / エンゲージ: {int(eng_sess)} ({eng_rate * 100:.1f}%)"
+        )
+        print(f"    PV: {int(pv)} / 平均エンゲージメント時間: {_fmt_sec(eng_dur, active)}")
+    for r in _rows(ga4.get("clean_pages", [])):
+        p = r["dimensionValues"][0]["value"]
+        pv = int(float(r["metricValues"][0]["value"]))
+        u = int(float(r["metricValues"][1]["value"]))
+        ed = float(r["metricValues"][2]["value"])
+        print(f"      {p:<32} pv={pv:<4} users={u:<4} avg={_fmt_sec(ed, u)}")
 
     print("\n  [流入チャネル]")
     for r in _rows(ga4["channels"]):
