@@ -46,5 +46,47 @@
     "url": "https://youtu.be/2bfAk7KTg1Y",
     "title": "赤とんぼ（フルート四重奏）",
     "privacy": "public"
+  },
+  "101_amazing_grace_flute_quartet": {
+    "youtubeId": "sjWXdp9Vtyk",
+    "url": "https://youtu.be/sjWXdp9Vtyk",
+    "title": "アメイジング・グレイス（フルート四重奏）",
+    "privacy": "public"
+  },
+  "086_sakura_sakura_flute_quartet": {
+    "youtubeId": "KpEIlxoickI",
+    "url": "https://youtu.be/KpEIlxoickI",
+    "title": "さくらさくら（フルート四重奏）",
+    "privacy": "public"
+  },
+  "018_furusato_c_flute_quartet": {
+    "youtubeId": "EiAxIg2Fwjg",
+    "url": "https://youtu.be/EiAxIg2Fwjg",
+    "title": "故郷（普通のフルート4本・初級）",
+    "privacy": "public"
+  },
+  "101_amazing_grace_c_flute_quartet": {
+    "youtubeId": "L2T3ZbA204I",
+    "url": "https://youtu.be/L2T3ZbA204I",
+    "title": "アメイジング・グレイス（普通のフルート4本・初級）",
+    "privacy": "public"
+  },
+  "018_furusato_flute_duo_piano": {
+    "youtubeId": "qIVAt04VLaU",
+    "url": "https://youtu.be/qIVAt04VLaU",
+    "title": "故郷（フルート2本＋ピアノ・初級）",
+    "privacy": "public"
+  },
+  "101_amazing_grace_flute_duo_piano": {
+    "youtubeId": "U6KARvOYaY8",
+    "url": "https://youtu.be/U6KARvOYaY8",
+    "title": "アメイジング・グレイス（フルート2本＋ピアノ・初級）",
+    "privacy": "public"
+  },
+  "016_fuyugeshiki_flute_duo_piano": {
+    "youtubeId": "rIDOEu7--4E",
+    "url": "https://youtu.be/rIDOEu7--4E",
+    "title": "冬景色（フルート2本＋ピアノ・初級）",
+    "privacy": "public"
   }
 }
