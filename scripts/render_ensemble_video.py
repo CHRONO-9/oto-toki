@@ -748,6 +748,214 @@ def build_outro_card() -> Image.Image:
     return img
 
 
+def render_shorts(
+    title: str,
+    subtitle: str,
+    bpm: float,
+    fps: int,
+    audio_path: Path,
+    out_path: Path,
+    measures: list[MeasureBox],
+    strip_img: Image.Image,
+    strip_scale: float,
+    crop_x0: float,
+    crop_y0: float,
+    start_bar: int | None,
+    end_bar: int | None,
+    caption: str | None,
+) -> None:
+    """Render a vertical 1080x1920 YouTube Shorts highlight clip with smooth horizontal scroll."""
+    SW, SH = 1080, 1920
+    sb_idx = max(0, (start_bar or 1) - 1)
+    eb_idx = min(len(measures) - 1, (end_bar or len(measures)) - 1)
+    if eb_idx < sb_idx:
+        eb_idx = len(measures) - 1
+
+    t_clip_start = measures[sb_idx].start_sec
+    t_clip_end = measures[eb_idx].end_sec
+    clip_dur = max(1.0, t_clip_end - t_clip_start)
+    total_frames = int(round(clip_dur * fps))
+
+    view_w = SW - 48
+    view_h = strip_img.height
+    dest_x = 24
+    dest_y = 430
+
+    def draw_c(d: ImageDraw.ImageDraw, y: int, text: str, font, fill) -> None:
+        bb = d.textbbox((0, 0), text, font=font)
+        tw = bb[2] - bb[0]
+        d.text(((SW - tw) // 2 - bb[0], y - bb[1]), text, font=font, fill=fill)
+
+    font_kicker = load_font(20, bold=True)
+    font_brand = load_font(28, bold=True)
+    font_title = load_font(56, bold=True)
+    font_sub = load_font(25, bold=False)
+    font_meta = load_font(28, bold=True)
+    font_cap = load_font(28, bold=True)
+    font_pill = load_font(30, bold=True)
+    font_url = load_font(24, bold=False)
+    font_time = load_font(22, bold=False)
+
+    shorts_base = Image.new("RGB", (SW, SH), BG_COLOR)
+    bd = ImageDraw.Draw(shorts_base)
+
+    # Top header area (y = 70 .. 400)
+    bd.rectangle([0, 0, SW, 400], fill=CARD_BG)
+    bd.line([0, 400, SW, 400], fill=LINE_COLOR, width=2)
+    draw_c(bd, 82, "PRACTICAL MUSIC THEORY & ENSEMBLE LAB", font_kicker, ACCENT)
+    draw_c(bd, 118, "オ ト ト キ", font_brand, INK_MUTED)
+    draw_c(bd, 178, title, font_title, INK)
+    draw_c(bd, 256, subtitle, font_sub, INK_MUTED)
+
+    # Center score card
+    pad = 10
+    bd.rounded_rectangle(
+        [dest_x - pad, dest_y - pad, dest_x + view_w + pad, dest_y + view_h + pad],
+        radius=14,
+        fill=CARD_BG,
+        outline=LINE_COLOR,
+        width=2,
+    )
+
+    # Bottom guide area (y = 1325 .. 1760; keep bottom 160px clear for Shorts UI)
+    if caption:
+        cap_w, cap_h = 940, 62
+        cx0 = (SW - cap_w) // 2
+        cy0 = 1340
+        bd.rounded_rectangle([cx0, cy0, cx0 + cap_w, cy0 + cap_h], radius=12, fill=SOFT_OVAL)
+        bb = bd.textbbox((0, 0), caption, font=font_cap)
+        tw = bb[2] - bb[0]
+        th = bb[3] - bb[1]
+        bd.text((cx0 + (cap_w - tw) // 2 - bb[0], cy0 + (cap_h - th) // 2 - bb[1]), caption, font=font_cap, fill=ACCENT)
+
+    bar_x0, bar_x1 = 64, SW - 210
+    bar_y = 1445
+    bd.rounded_rectangle([bar_x0, bar_y - 4, bar_x1, bar_y + 4], radius=4, fill=LINE_COLOR)
+
+    # Search pill + URL
+    pill_w, pill_h = 430, 68
+    px0 = (SW - pill_w) // 2
+    py0 = 1510
+    bd.rounded_rectangle([px0, py0, px0 + pill_w, py0 + pill_h], radius=pill_h // 2, fill=CARD_BG, outline=ACCENT, width=3)
+    gx, gy = px0 + 44, py0 + pill_h // 2 - 2
+    bd.ellipse([gx - 11, gy - 11, gx + 11, gy + 11], outline=ACCENT, width=3)
+    bd.line([gx + 8, gy + 8, gx + 17, gy + 17], fill=ACCENT, width=3)
+    ptxt = "検索：オトトキ"
+    bb = bd.textbbox((0, 0), ptxt, font=font_pill)
+    bd.text((px0 + 76 + ((pill_w - 92) - (bb[2] - bb[0])) // 2 - bb[0], py0 + (pill_h - (bb[3] - bb[1])) // 2 - bb[1]), ptxt, font=font_pill, fill=INK)
+    draw_c(bd, 1602, "フル版＆無料PDF楽譜は  https://oto-toki.com", font_url, ACCENT)
+
+    def find_m(t: float) -> MeasureBox:
+        for mb in measures:
+            if t < mb.end_sec:
+                return mb
+        return measures[-1]
+
+    anchor_x = int(view_w * 0.32)
+    max_cam_x = max(0, strip_img.width - view_w)
+    staff_sy0 = max(0, int(round((measures[0].y0 - crop_y0) * strip_scale)) - 14)
+    staff_sy1 = min(view_h, int(round((measures[0].y1 - crop_y0) * strip_scale)) + 14)
+    strip_arr = np.asarray(strip_img)
+    shorts_base_arr = np.asarray(shorts_base)
+    accent_rgb_u16 = np.array(ACCENT, dtype=np.uint16)
+
+    raw_cams = np.zeros(total_frames, dtype=np.float64)
+    for fi in range(total_frames):
+        t = t_clip_start + fi / fps
+        mb = find_m(t)
+        pm = min(1.0, max(0.0, (t - mb.start_sec) / max(0.001, mb.end_sec - mb.start_sec)))
+        c_px = ((mb.x0 - crop_x0) + (mb.x1 - mb.x0) * pm) * strip_scale
+        raw_cams[fi] = np.clip(c_px - anchor_x, 0.0, float(max_cam_x))
+
+    sigma = max(1.0, 1.2 * fps)
+    half_w = int(round(3.0 * sigma))
+    kx = np.arange(-half_w, half_w + 1, dtype=np.float64)
+    kernel = np.exp(-0.5 * (kx / sigma) ** 2)
+    kernel /= kernel.sum()
+    padded = np.pad(raw_cams, (half_w, half_w), mode="edge")
+    smooth_cams = np.convolve(padded, kernel, mode="valid")
+    smooth_cams = np.clip(np.maximum.accumulate(smooth_cams), 0.0, float(max_cam_x))
+
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    afade = f"afade=t=in:st=0:d=0.35,afade=t=out:st={max(0.0, clip_dur - 0.75):.3f}:d=0.75"
+    cmd = [
+        ff, "-y",
+        "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{SW}x{SH}", "-r", str(fps), "-i", "-",
+        "-ss", f"{t_clip_start:.3f}", "-t", f"{clip_dur:.3f}", "-i", str(audio_path),
+        "-af", afade,
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-shortest",
+        str(out_path),
+    ]
+    print(f"Encoding Shorts ({SW}x{SH}, {total_frames} frames, {clip_dur:.1f}s, bars {sb_idx+1}-{eb_idx+1}) -> {out_path} ...")
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    assert proc.stdin is not None
+
+    blank = Image.new("RGB", (SW, SH), BG_COLOR)
+    fade_in_f = max(1, int(round(0.3 * fps)))
+    fade_out_f = max(1, int(round(0.5 * fps)))
+    total_dur_str = fmt_time(clip_dur)
+
+    for fi in range(total_frames):
+        t = t_clip_start + fi / fps
+        t_rel = fi / fps
+        mb = find_m(t)
+        pm = min(1.0, max(0.0, (t - mb.start_sec) / max(0.001, mb.end_sec - mb.start_sec)))
+        mb_px0 = (mb.x0 - crop_x0) * strip_scale
+        mb_px1 = (mb.x1 - crop_x0) * strip_scale
+        cur_px = mb_px0 + (mb_px1 - mb_px0) * pm
+        cam_x = float(smooth_cams[fi])
+
+        cam_xi = int(math.floor(cam_x))
+        w1 = int(round((cam_x - cam_xi) * 256))
+        w0 = 256 - w1
+        if cam_xi + view_w + 1 <= strip_arr.shape[1]:
+            a = strip_arr[:, cam_xi : cam_xi + view_w]
+            b = strip_arr[:, cam_xi + 1 : cam_xi + view_w + 1]
+            sv = ((a.astype(np.uint16) * w0 + b.astype(np.uint16) * w1) >> 8).astype(np.uint8)
+        else:
+            x_s = max(0, strip_arr.shape[1] - view_w)
+            sv = strip_arr[:, x_s : x_s + view_w].copy()
+
+        hx0 = max(0, int(round(mb_px0 - cam_x)))
+        hx1 = min(view_w, int(round(mb_px1 - cam_x)))
+        if hx1 > hx0 and staff_sy1 > staff_sy0:
+            reg = sv[staff_sy0:staff_sy1, hx0:hx1].astype(np.uint16)
+            sv[staff_sy0:staff_sy1, hx0:hx1] = ((reg * 228 + accent_rgb_u16 * 28) >> 8).astype(np.uint8)
+
+        frame_arr = shorts_base_arr.copy()
+        frame_arr[dest_y : dest_y + view_h, dest_x : dest_x + view_w] = sv
+        frame = Image.fromarray(frame_arr)
+        d = ImageDraw.Draw(frame)
+
+        meta_txt = f"{mb.measure_num} / {len(measures)}小節   |   ♩= {int(round(bpm))}"
+        draw_c(d, 326, meta_txt, font_meta, ACCENT)
+
+        px = dest_x + (cur_px - cam_x)
+        px = max(dest_x, min(dest_x + view_w, px))
+        d.rectangle([px - 2, dest_y + staff_sy0 - 4, px + 2, dest_y + staff_sy1 + 4], fill=ACCENT)
+
+        prog = min(1.0, max(0.0, t_rel / clip_dur))
+        fill_x = bar_x0 + (bar_x1 - bar_x0) * prog
+        d.rounded_rectangle([bar_x0, bar_y - 4, max(bar_x0 + 6, fill_x), bar_y + 4], radius=4, fill=ACCENT)
+        d.text((bar_x1 + 20, bar_y - 12), f"{fmt_time(t_rel)} / {total_dur_str}", font=font_time, fill=INK)
+
+        if fi < fade_in_f:
+            frame = Image.blend(blank, frame, fi / fade_in_f)
+        elif fi >= total_frames - fade_out_f:
+            frame = Image.blend(frame, blank, (fi - (total_frames - fade_out_f)) / fade_out_f)
+
+        proc.stdin.write(frame.tobytes())
+
+    proc.stdin.close()
+    ret = proc.wait()
+    if ret != 0:
+        raise RuntimeError(f"ffmpeg exited with code {ret}")
+    size_mb = out_path.stat().st_size / (1024 * 1024)
+    print(f"DONE SHORTS: {out_path} ({size_mb:.2f} MB)")
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -762,7 +970,13 @@ def main() -> None:
     parser.add_argument("--no-intro-outro", action="store_true", help="Skip 3s brand intro and outro cards")
     parser.add_argument("--jingle", type=int, default=3, choices=[1, 2, 3, 4], help="Intro jingle style (1-4)")
     parser.add_argument("--mode", choices=["system", "scroll"], default="scroll", help="system=page-by-system, scroll=continuous horizontal scroll")
+    parser.add_argument("--shorts", action="store_true", help="Render 1080x1920 vertical YouTube Shorts highlight")
+    parser.add_argument("--start-bar", type=int, default=None, help="Start measure (1-indexed) for --shorts")
+    parser.add_argument("--end-bar", type=int, default=None, help="End measure (1-indexed) for --shorts")
+    parser.add_argument("--caption", default=None, help="Highlight caption text for --shorts")
     args = parser.parse_args()
+    if args.shorts:
+        args.mode = "scroll"
     if args.fps is None:
         args.fps = 60 if args.mode == "scroll" else FPS
 
@@ -840,6 +1054,25 @@ def main() -> None:
         strip_img, strip_scale = rasterize_wide_strip(
             wide_svg, cache_dir, crop_x0, crop_y0, crop_x1, crop_y1, view_h
         )
+        if args.shorts:
+            shorts_out = args.out or (OUT_DIR / f"{slug}_shorts.mp4")
+            render_shorts(
+                title=title,
+                subtitle=args.subtitle,
+                bpm=bpm,
+                fps=args.fps,
+                audio_path=audio_path,
+                out_path=shorts_out,
+                measures=measures,
+                strip_img=strip_img,
+                strip_scale=strip_scale,
+                crop_x0=crop_x0,
+                crop_y0=crop_y0,
+                start_bar=args.start_bar,
+                end_bar=args.end_bar,
+                caption=args.caption,
+            )
+            return
         dest_x = STAGE_PAD_X
         dest_y = HEADER_H + STAGE_PAD_Y
 
