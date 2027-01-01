@@ -94,3 +94,16 @@ powershell -ExecutionPolicy Bypass -File .\scripts\verify-site.ps1
    - MuseScore 4 CLI は `<midi-instrument><volume>0</volume>` を無視するため、各パートの独立ステムは対象外パートの `<pitch>` を `<rest/>` に置換した一時 MusicXML から書き出す。
    - `ffmpeg` の `amix` フィルタは `[0:a][1:a][2:a][3:a]amix=inputs=4:duration=longest:normalize=0` のように入力ストリームラベルを明示する。
 
+---
+
+## 7. YouTube Shorts 公開・導線設定プロトコル（必須）
+
+YouTube Shorts の概要欄・コメント欄の外部リンクは YouTube 仕様でクリック不可のため、新規 Shorts を作成・公開する際は必ず以下を実施すること：
+
+1. **アップロード仕様（[`scripts/upload_shorts_youtube.py`](./scripts/upload_shorts_youtube.py)）**:
+   - `status.selfDeclaredMadeForKids: False`（「いいえ、子ども向けではありません」）を必ず設定する。
+   - 概要欄は「画面下の『関連動画』」からフル版へ、「プロフィールリンク／検索『オトトキ』」からWebへ誘導するテンプレート＋UTM付きURL（`utm_source=youtube&utm_medium=shorts&utm_campaign=ensemble`）を使用する。
+2. **「関連動画」の紐付け（YouTube Studio / ブラウザ必須）**:
+   - YouTube Data API v3 は Shorts の「関連動画」設定に対応していないため、アップロード後は YouTube Studio（必要なら `/browser` サブエージェント）で **対応するフル版【楽譜追い動画】を「関連動画」に設定して保存・再読み込み確認** を行う。
+
+

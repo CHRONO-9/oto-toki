@@ -92,7 +92,10 @@ def upload_short_one(youtube, item: dict, video_path: Path, full_url: str, priva
             "tags": ["Shorts", "オトトキ", "フルート", "フルート四重奏", "楽譜", "アンサンブル"],
             "categoryId": "10",
         },
-        "status": {"privacyStatus": privacy},
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+        },
     }
     media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
