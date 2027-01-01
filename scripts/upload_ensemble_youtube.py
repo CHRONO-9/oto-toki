@@ -100,14 +100,14 @@ def save_uploaded_ids(data: dict[str, dict]) -> None:
 
 def upload_one(youtube, item: dict, video_path: Path, privacy: str) -> str:
     yt_title = f"{item['fullTitle']}【楽譜追い動画】| オトトキ"[:100]
-    page_url = f"https://oto-toki.com/{item['pageUrl']}"
+    page_url = f"https://oto-toki.com/{item['pageUrl']}?utm_source=youtube&utm_medium=video&utm_campaign=ensemble"
     description = (
         f"「{item['fullTitle']}」の楽譜追い動画です。\n"
         f"編成：{item['instrumentation']}\n\n"
         f"▼ 無料PDF楽譜・パート別ミュート・テンポ調整プレイヤーはこちら\n"
         f"{page_url}\n\n"
         f"▼ オトトキ（音の仕組みを解き学ぶ、実践音楽理論ラボ）\n"
-        f"https://oto-toki.com/\n"
+        f"https://oto-toki.com/?utm_source=youtube&utm_medium=video&utm_campaign=ensemble\n"
     )
     body = {
         "snippet": {

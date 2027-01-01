@@ -76,7 +76,7 @@ def save_shorts_ids(data: dict[str, dict]) -> None:
 
 def upload_short_one(youtube, item: dict, video_path: Path, full_url: str, privacy: str) -> str:
     yt_title = f"{item['fullTitle']} #Shorts | オトトキ"[:100]
-    page_url = f"https://oto-toki.com/{item['pageUrl']}"
+    page_url = f"https://oto-toki.com/{item['pageUrl']}?utm_source=youtube&utm_medium=shorts&utm_campaign=ensemble"
     description = (
         f"「{item['fullTitle']}」の見どころショートです（楽譜スクロール付き）。\n"
         f"編成：{item['instrumentation']}\n\n"
