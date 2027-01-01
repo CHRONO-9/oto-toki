@@ -80,8 +80,8 @@ def upload_short_one(youtube, item: dict, video_path: Path, full_url: str, priva
     description = (
         f"「{item['fullTitle']}」の見どころショートです（楽譜スクロール付き）。\n"
         f"編成：{item['instrumentation']}\n\n"
-        f"▼ フル版動画はこちら\n{full_url}\n\n"
-        f"▼ 無料PDF楽譜・パート別ミュート・テンポ調整プレイヤーはこちら\n"
+        f"▼ フル版動画は画面下の「関連動画」またはこちらから\n{full_url}\n\n"
+        f"▼ 無料PDF楽譜・パート別ミュート・テンポ調整プレイヤー（プロフィールリンク／検索「オトトキ」）\n"
         f"{page_url}\n\n"
         f"#Shorts #フルート #フルート四重奏 #楽譜 #オトトキ\n"
     )
