@@ -154,6 +154,17 @@ def fetch_ga4(creds: Credentials, property_id: str, days: int) -> dict:
         },
     ).execute()
 
+    events = service.properties().runReport(
+        property=prop,
+        body={
+            "dateRanges": date_range,
+            "dimensions": [{"name": "eventName"}],
+            "metrics": [{"name": "eventCount"}, {"name": "totalUsers"}],
+            "orderBys": [{"metric": {"metricName": "eventCount"}, "desc": True}],
+            "limit": 20,
+        },
+    ).execute()
+
     clean_filter = {
         "orGroup": {
             "expressions": [
@@ -214,6 +225,7 @@ def fetch_ga4(creds: Credentials, property_id: str, days: int) -> dict:
         "countries": countries,
         "pages": pages,
         "devices": devices,
+        "events": events,
     }
 
 
@@ -382,6 +394,17 @@ def print_report(ga4: dict, gsc: dict, days: int) -> None:
         u = int(float(r["metricValues"][0]["value"]))
         s = int(float(r["metricValues"][1]["value"]))
         print(f"    {d:<10} users={u:<4} sess={s}")
+
+    custom_ev_names = {"score_download", "outbound_click", "contact_click", "solfege_play", "file_download", "click"}
+    ev_rows = _rows(ga4.get("events", {}))
+    picked = [r for r in ev_rows if r["dimensionValues"][0]["value"] in custom_ev_names]
+    if picked:
+        print("\n  [カスタム / 重要イベント]")
+        for r in picked:
+            name = r["dimensionValues"][0]["value"]
+            cnt = int(float(r["metricValues"][0]["value"]))
+            u = int(float(r["metricValues"][1]["value"]))
+            print(f"    {name:<20} count={cnt:<5} users={u}")
 
     print(f"\n## 2. Search Console ({gsc['site_url']} / {gsc['start_date']} ~ {gsc['end_date']})")
     t_rows = _rows(gsc["totals"])

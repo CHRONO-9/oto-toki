@@ -515,4 +515,111 @@
       window.initRelatedNav(articleId);
     }
   };
+
+  // Shared GA4 Custom Event Tracking (score downloads, outbound clicks, contact & playback)
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', eventName, Object.assign({
+        page_path: window.location.pathname,
+        transport_type: 'beacon'
+      }, params || {}));
+    } catch (e) {}
+  }
+  window.ototokiTrack = trackEvent;
+
+  function classifyFileCategory(path) {
+    const p = (path || '').toLowerCase();
+    if (p.includes('leadsheet')) return 'leadsheet';
+    if (p.includes('ensemble')) return 'ensemble';
+    if (p.includes('solfege')) return 'solfege';
+    return 'other';
+  }
+
+  function classifyOutboundCategory(hostname) {
+    const h = (hostname || '').toLowerCase();
+    if (h.includes('youtube.com') || h.includes('youtu.be')) return 'youtube';
+    if (h === 'x.com' || h.includes('twitter.com') || h.includes('instagram.com') || h.includes('tiktok.com') || h.includes('facebook.com')) return 'sns';
+    return 'other';
+  }
+
+  document.addEventListener('click', function (ev) {
+    const target = ev.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    // 1. 移動ド歌唱ボタン（scores.html）
+    const listenBtn = target.closest('button.score-btn-listen');
+    if (listenBtn) {
+      const id = listenBtn.id || '';
+      const songId = id.startsWith('play-btn-') ? id.slice('play-btn-'.length) : '';
+      trackEvent('solfege_play', {
+        song_id: songId,
+        link_text: (listenBtn.textContent || '').trim().slice(0, 80)
+      });
+      return;
+    }
+
+    const link = target.closest('a[href]');
+    if (!link) return;
+
+    const rawHref = (link.getAttribute('href') || '').trim();
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return;
+
+    const linkText = (link.textContent || link.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+
+    // 2. お問い合わせ（mailto: / contact.html）
+    if (rawHref.toLowerCase().startsWith('mailto:')) {
+      trackEvent('contact_click', {
+        link_type: 'mailto',
+        link_url: rawHref.slice(0, 120),
+        link_text: linkText
+      });
+      return;
+    }
+
+    let urlObj;
+    try {
+      urlObj = new URL(link.href, window.location.href);
+    } catch (e) {
+      return;
+    }
+
+    const pathLower = (urlObj.pathname || '').toLowerCase();
+
+    // 3. 楽譜・音源ダウンロード（PDF / MusicXML / XML / MP3 / MIDI / ZIP）
+    const extMatch = pathLower.match(/\.(pdf|musicxml|xml|mp3|mid|midi|zip)$/);
+    if (extMatch && !pathLower.endsWith('/sitemap.xml')) {
+      const ext = extMatch[1];
+      const parts = urlObj.pathname.split('/');
+      const fileName = decodeURIComponent(parts[parts.length - 1] || '');
+      trackEvent('score_download', {
+        file_type: ext,
+        file_category: classifyFileCategory(pathLower),
+        file_name: fileName.slice(0, 100),
+        file_url: urlObj.pathname.slice(0, 200),
+        link_text: linkText
+      });
+      return;
+    }
+
+    // 4. 外部リンククリック
+    if ((urlObj.protocol === 'http:' || urlObj.protocol === 'https:') && urlObj.hostname && urlObj.hostname !== window.location.hostname) {
+      trackEvent('outbound_click', {
+        link_domain: urlObj.hostname,
+        link_category: classifyOutboundCategory(urlObj.hostname),
+        link_url: urlObj.href.slice(0, 200),
+        link_text: linkText
+      });
+      return;
+    }
+
+    // 5. お問い合わせページ遷移
+    if (pathLower.endsWith('/contact.html') && !window.location.pathname.toLowerCase().endsWith('/contact.html')) {
+      trackEvent('contact_click', {
+        link_type: 'page',
+        link_url: urlObj.pathname,
+        link_text: linkText
+      });
+    }
+  }, true);
 })();
